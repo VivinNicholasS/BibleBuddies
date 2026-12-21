@@ -79,9 +79,25 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
+      id: 'christmas-timeline',
+      title: 'The First Christmas Timeline',
+      meta: '21 Dec 2026 · Just posted',
+      desc: 'Luke 2 & Matthew 1',
+      cat: 'study',
+      bg: '#0e223d',
+      accent: '#e4ba59',
+      tag: 'CHRISTMAS',
+      points: [
+        'Gabriel announces the good news to Mary (Luke 1:26–38).',
+        'Joseph receives God’s reassurance in a dream (Matthew 1:18–25).',
+        'Mary and Joseph journey to Bethlehem, where Jesus is born and laid in a manger (Luke 2:1–7).',
+        'Which step speaks to you most — the announcement, the dream, the journey, or the manger?'
+      ]
+    },
+    {
       id: 'abraham',
       title: "3 Reminders from Abraham's Life",
-      meta: '20 Dec 2026 · Just posted',
+      meta: '20 Dec 2026 · 1.5K views',
       desc: 'Hebrews 11:8 · Genesis 12–25 · James 2:23',
       cat: 'genesis',
       bg: '#f7efd9',
