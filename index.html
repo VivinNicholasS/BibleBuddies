@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bible Buddies — Visual Bible Stories, Study Guides &amp; Family Devotions</title>
+  <meta name="description" content="Bible stories the whole family can understand, remember and share. Visual Bible breakdowns, study guides, family trees, Kids Corner, and reading plans by @bible_buddies.official." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e223d'/%3E%3Cpath d='M6 9.5A2.5 2.5 0 0 1 8.5 7H16v17H8.5A2.5 2.5 0 0 0 6 26.5V9.5z' fill='none' stroke='%23e4ba59' stroke-width='2'/%3E%3Cpath d='M26 9.5A2.5 2.5 0 0 0 23.5 7H16v17h7.5A2.5 2.5 0 0 1 26 26.5V9.5z' fill='none' stroke='%23e4ba59' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e4ba59" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/>
+            <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5A2.5 2.5 0 0 1 22 22V5.5z"/>
+          </svg>
+        </span>
+        <span>Bible Buddies</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#daily-verse">Daily verse</a></li>
+          <li><a href="#reels">Reels</a></li>
+          <li><a href="#christmas">Christmas</a></li>
+          <li><a href="#study-guides">Study guides</a></li>
+          <li><a href="#stories">Stories</a></li>
+          <li><a href="#kids-corner">Kids Corner</a></li>
+          <li><a href="#reading-plan">Reading plan</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm nav-ig-cta" id="nav-instagram-cta">Follow on Instagram</a>
+        <button type="button" class="menu-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#daily-verse">Daily verse</a>
+      <a href="#reels">Reels</a>
+      <a href="#christmas">Christmas</a>
+      <a href="#study-guides">Study guides</a>
+      <a href="#stories">Stories</a>
+      <a href="#kids-corner">Kids Corner</a>
+      <a href="#reading-plan">Reading plan</a>
+      <a href="#about">About</a>
+      <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" style="margin-top:12px;width:100%;">Follow @bible_buddies.official ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">New Bible breakdowns every week · @bible_buddies.official</span>
+          <h1>Bible stories the whole family can <span class="serif-accent">understand, remember and share.</span></h1>
+          <p class="lead">Visual Bible stories, clear study guides and family trees — made for kids, parents, grandparents and anyone opening the Bible with fresh eyes. One question, one complete list, a verse for every point.</p>
+          <div class="hero-actions">
+            <a href="#reels" class="btn btn-primary" id="hero-watch-btn">Watch the latest reel</a>
+            <a href="#christmas" class="btn btn-outline" id="hero-devotion-btn">Start the Christmas devotion</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Featured Scripture illustration">
+          <div class="hero-card-art">
+            <img src="assets/hero_family_bible.jpg" alt="Multi-generational family reading an open glowing Bible around a wooden table" />
+          </div>
+          <div class="hero-quote-box">
+            <blockquote>“Thy word is a lamp unto my feet, and a light unto my path.”</blockquote>
+            <cite>PSALM 119:105 · KJV</cite>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Daily Bible Verse -->
+    <section class="section section-dark" id="daily-verse">
+      <div class="container daily-verse-wrap">
+        <div>
+          <span class="eyebrow">Daily Bible Verse</span>
+          <div class="daily-meta-row">
+            <div class="date-pill" id="daily-date-pill">Today · Monday, 21 December 2026</div>
+            <div class="version-pills" role="tablist" aria-label="Bible translation" id="daily-version-pills">
+              <button type="button" class="version-pill active" data-version="KJV" role="tab" aria-selected="true">KJV</button>
+              <button type="button" class="version-pill" data-version="NIV" role="tab" aria-selected="false">NIV</button>
+              <button type="button" class="version-pill" data-version="ESV" role="tab" aria-selected="false">ESV</button>
+            </div>
+          </div>
+          <blockquote class="daily-quote" id="daily-verse-text">“Trust in the LORD with all thine heart; and lean not unto thine own understanding.”</blockquote>
+          <div class="daily-ref" id="daily-verse-ref">PROVERBS 3:5 · KJV</div>
+          <div class="flex-actions">
+            <button type="button" class="btn btn-gold" id="copy-daily-verse-btn">Copy this verse</button>
+          </div>
+        </div>
+
+        <div class="daily-aside-card">
+          <h3 id="daily-verse-theme">When you can't see the whole road</h3>
+          <p id="daily-verse-note">A new verse every day — come back tomorrow for the next one, or share today's encouragement with someone walking through a big decision.</p>
+          <span class="badge badge-gold">KJV · NIV · ESV · Family-friendly daily encouragement</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reels Showcase -->
+    <section class="section" id="reels">
+      <div class="container">
+        <span class="eyebrow">Watch · @bible_buddies.official</span>
+        <h2>All our reels, <span class="serif-accent">latest first</span></h2>
+        <p class="lead">Every Bible Buddies reel in one place — 48 and counting, newest at the top. Tap any cover to preview the study notes or watch it on Instagram.</p>
+
+        <article class="featured-reel" id="featured-reel-card">
+          <div class="reel-thumb-frame" id="featured-reel-thumb" title="Preview reel notes"></div>
+          <div>
+            <div class="badge-row">
+              <span class="badge badge-gold">★ Latest reel · 20 Dec 2026</span>
+              <span class="badge badge-navy">Just posted</span>
+            </div>
+            <h3>3 Reminders from Abraham's Life</h3>
+            <p class="lead">Abraham, the Father of Faith — trust the Guide, not the map; mistakes don't cancel God's promises; surrender what we love most. Hebrews 11:8 · Genesis 12–25 · James 2:23.</p>
+            <div class="flex-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="open-featured-reel-notes">Read study notes</button>
+              <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Watch the latest reel ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="filter-bar">
+          <div class="pills" role="tablist" aria-label="Filter reels by category" id="reel-filter-pills">
+            <button type="button" class="pill active" data-filter="all">All reels</button>
+            <button type="button" class="pill" data-filter="study">Study guides</button>
+            <button type="button" class="pill" data-filter="genesis">Genesis series</button>
+            <button type="button" class="pill" data-filter="encouragement">Encouragement</button>
+            <button type="button" class="pill" data-filter="kids">Kids songs</button>
+          </div>
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="reel-search-input" placeholder='Search reels — try "Moses"...' aria-label="Search reels" />
+          </div>
+        </div>
+
+        <p class="muted-meta" id="reel-count-label">Showing 12 featured reels — newest first</p>
+        <div class="reels-grid" id="reels-grid"></div>
+        <p class="muted-meta">Newest first · List last updated 20 Dec 2026, with covers and view counts from that day.</p>
+      </div>
+    </section>
+
+    <!-- 3 Feature Pillars -->
+    <section class="section section-cream">
+      <div class="container">
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">01</div>
+              <h3>Kids Corner</h3>
+              <p>A memory verse for the week, a Bible quiz, a colour-in ark, sing-alongs and questions for parents to ask.</p>
+            </div>
+            <a href="#kids-corner" class="reel-link teal-link">Explore Kids Corner →</a>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">02</div>
+              <h3>Study guides that stick</h3>
+              <p>The Ten Commandments, the 12 Tribes, what INRI means — complete lists with scripture for every point, ready to save.</p>
+            </div>
+            <a href="#study-guides" class="reel-link teal-link">See the guides →</a>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">03</div>
+              <h3>Family trees &amp; timelines</h3>
+              <p>Follow the line from Adam to Jesus and see how every generation fits into one big, beautiful story.</p>
+            </div>
+            <a href="#family-tree" class="reel-link teal-link">Trace the family line →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seasonal / Christmas Spotlight -->
+    <section class="section section-dark" id="christmas">
+      <div class="container">
+        <span class="eyebrow" id="season-eyebrow">Christmas at Bible Buddies</span>
+        <h2 id="season-heading">4 prophecies written centuries before <span class="serif-accent">Jesus was born</span></h2>
+        <p class="lead" id="season-lead">Hundreds of years before Bethlehem, God wrote the Christmas story in advance — and kept every single promise. Tap each prophecy to see where it was fulfilled.</p>
+
+        <div class="pills" id="season-tabs">
+          <button type="button" class="pill active" data-season="christmas">Christmas · now</button>
+          <button type="button" class="pill" data-season="newyear">New Year</button>
+          <button type="button" class="pill" data-season="jesus">Life of Jesus</button>
+          <button type="button" class="pill" data-season="lent">Lent</button>
+          <button type="button" class="pill" data-season="easter">Easter</button>
+        </div>
+        <p class="season-bar-note" id="season-bar-note">Now showing: Christmas · 1–25 December · New Year, New Beginning begins 26 December</p>
+
+        <div class="season-grid">
+          <div>
+            <div class="nativity-card">
+              <img src="assets/nativity_bethlehem.jpg" alt="Starry night over Bethlehem stable manger with Mary, Joseph, baby Jesus and sheep" />
+              <div class="nativity-caption">
+                <blockquote>“For unto you is born this day in the city of David a Saviour, which is Christ the Lord.”</blockquote>
+                <cite>LUKE 2:11 · KJV</cite>
+              </div>
+            </div>
+
+            <div class="poll-box" id="prophecy-poll">
+              <h4>Which prophecy amazes you most?</h4>
+              <p>Pick one — then tell us in the comments on Instagram.</p>
+              <div class="poll-options" id="poll-options">
+                <button type="button" class="poll-btn" data-vote="0">1 · Genesis 3:15</button>
+                <button type="button" class="poll-btn" data-vote="1">2 · Isaiah 7:14</button>
+                <button type="button" class="poll-btn" data-vote="2">3 · Micah 5:2</button>
+                <button type="button" class="poll-btn" data-vote="3">4 · Isaiah 9:6</button>
+              </div>
+              <p id="poll-feedback" class="poll-feedback"></p>
+            </div>
+          </div>
+
+          <div>
+            <div class="accordion" id="prophecy-accordion">
+              <div class="accordion-item open">
+                <button type="button" class="accordion-trigger" aria-expanded="true">
+                  <span><strong class="acc-num">1</strong> Genesis 3:15 — The promised descendant crushes evil</span>
+                  <span class="accordion-chevron">▼</span>
+                </button>
+                <div class="accordion-panel">
+                  <p>In the garden, right after the fall, God promised that a descendant of the woman would one day crush the serpent's head. Christmas is where that rescue begins — a baby born to defeat evil for good.</p>
+                  <span class="badge badge-gold">Fulfilled → Galatians 4:4</span>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <span><strong class="acc-num">2</strong> Isaiah 7:14 — A virgin shall conceive &amp; bear a son</span>
+                  <span class="accordion-chevron">▼</span>
+                </button>
+                <div class="accordion-panel">
+                  <p>Seven hundred years before Bethlehem, Isaiah gave a sign: a virgin would conceive and bear a Son called Immanuel — “God with us.” God didn't stay distant; He stepped into our world.</p>
+                  <span class="badge badge-gold">Fulfilled → Matthew 1:22–23</span>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <span><strong class="acc-num">3</strong> Micah 5:2 — The ruler born in small Bethlehem</span>
+                  <span class="accordion-chevron">▼</span>
+                </button>
+                <div class="accordion-panel">
+                  <p>Micah named the exact little town of Bethlehem Ephratah centuries in advance. A Roman census moved Mary and Joseph 90 miles south just in time for Scripture to be fulfilled to the letter.</p>
+                  <span class="badge badge-gold">Fulfilled → Matthew 2:4–6 · Luke 2:4–7</span>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <span><strong class="acc-num">4</strong> Isaiah 9:6 — Son given; Wonderful Counsellor</span>
+                  <span class="accordion-chevron">▼</span>
+                </button>
+                <div class="accordion-panel">
+                  <p>“Unto us a child is born, unto us a son is given” — Wonderful Counsellor, Mighty God, Everlasting Father, Prince of Peace. Every name describes who Jesus is for your family today.</p>
+                  <span class="badge badge-gold">Fulfilled → Luke 2:11 · John 14:27</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="closing-promise">If you're waiting on God today, let Christmas remind you: His timing is never late, and His Word never fails.</p>
+            <div class="flex-actions">
+              <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">Watch the Christmas Prophecies reel ↗</a>
+              <a href="#reading-plan" class="btn btn-outline btn-sm">7-day Christmas reading plan</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Study Guides -->
+    <section class="section" id="study-guides">
+      <div class="container">
+        <span class="eyebrow">Study Guides</span>
+        <h2>One question. One complete list. <span class="serif-accent">A verse for every point.</span></h2>
+        <p class="lead">These are the breakdowns our community saves and shares most — made to be read slowly, screenshotted for your notes, and sent to one person who needs them.</p>
+
+        <div class="pills" id="guide-filter-pills">
+          <button type="button" class="pill active" data-guide-cat="all">All guides</button>
+          <button type="button" class="pill" data-guide-cat="list">Complete lists</button>
+          <button type="button" class="pill" data-guide-cat="meaning">What it means</button>
+          <button type="button" class="pill" data-guide-cat="christmas">Christmas</button>
+        </div>
+
+        <div class="cards-2" id="study-guides-grid"></div>
+      </div>
+    </section>
+
+    <!-- Stories to Read Together -->
+    <section class="section section-cream" id="stories">
+      <div class="container">
+        <span class="eyebrow">Stories to Read Together</span>
+        <h2>Five-minute stories, <span class="serif-accent">lifetime truths</span></h2>
+        <p class="lead">Read one aloud at breakfast, bedtime or family devotion. Every story ends with a memory verse, a question for little (and big) hearts, and a short prayer.</p>
+
+        <div class="cards-3" id="stories-grid"></div>
+      </div>
+    </section>
+
+    <!-- Kids Corner -->
+    <section class="section" id="kids-corner">
+      <div class="container">
+        <span class="badge badge-coral">★ Kids Corner · For ages 3–10 and their grown-ups</span>
+        <h2>Little hearts, <span class="serif-accent">big Bible adventures</span></h2>
+        <p class="lead">A cosy corner of Bible Buddies made just for children — learn a verse by heart, answer quiz questions, colour Noah's ark, sing along, and talk about God together.</p>
+
+        <div class="pills">
+          <span class="badge badge-navy">Ages 3–5 · Listen &amp; colour</span>
+          <span class="badge badge-teal">Ages 6–8 · Quiz &amp; memorise</span>
+          <span class="badge badge-gold">Ages 9–10 · Read &amp; explore</span>
+        </div>
+
+        <div class="pills">
+          <a href="#kids-memory" class="pill teal-active active">Memory verse</a>
+          <a href="#kids-quiz" class="pill">Bible quiz</a>
+          <a href="#kids-colouring" class="pill">Colouring</a>
+          <a href="#kids-singalong" class="pill">Sing-alongs</a>
+          <a href="#kids-parents" class="pill">For parents</a>
+        </div>
+
+        <div class="kids-schedule" aria-label="Our week together">
+          <div class="day-chip"><strong>Mon</strong><span>Read a story</span></div>
+          <div class="day-chip"><strong>Tue</strong><span>Learn the verse</span></div>
+          <div class="day-chip"><strong>Wed</strong><span>Sing along</span></div>
+          <div class="day-chip"><strong>Thu</strong><span>Colour the ark</span></div>
+          <div class="day-chip"><strong>Fri</strong><span>Take the quiz</span></div>
+          <div class="day-chip"><strong>Weekend</strong><span>Talk &amp; pray</span></div>
+        </div>
+
+        <!-- Memory Verse -->
+        <div class="kids-panel" id="kids-memory">
+          <span class="eyebrow teal-eyebrow">Memory Verse of the Week</span>
+          <h3>Hide God's Word in your heart</h3>
+          <p class="muted-text">A new verse every week. Read it aloud together, then hide a few words at a time until your child can say it all from memory.</p>
+
+          <div class="verse-display">
+            <span class="badge badge-gold">WEEK OF 21 DECEMBER · NEW VERSE EVERY MONDAY</span>
+            <div class="verse-words" id="memory-verse-words">“I can do all things through Christ which strengtheneth me.”</div>
+            <div class="mem-ref">PHILIPPIANS 4:13 · KJV</div>
+            <p class="mem-note"><strong>What it means:</strong> Jesus gives us strength for hard things, one step at a time.</p>
+            <p class="mem-challenge"><strong>Challenge:</strong> say it before school, practice or a tricky task.</p>
+          </div>
+
+          <div class="pills">
+            <button type="button" class="pill teal-active active" data-hide-level="0">Show all words</button>
+            <button type="button" class="pill teal-active" data-hide-level="25">Hide a few</button>
+            <button type="button" class="pill teal-active" data-hide-level="55">Hide more</button>
+            <button type="button" class="pill teal-active" data-hide-level="85">Hide almost all</button>
+            <button type="button" class="btn btn-outline btn-sm" id="copy-memory-verse-btn">Copy this verse</button>
+          </div>
+          <p class="muted-meta">Read it aloud together three times.</p>
+        </div>
+
+        <!-- Bible Quiz -->
+        <div class="kids-panel" id="kids-quiz">
+          <div class="panel-header-row">
+            <div>
+              <span class="eyebrow coral-eyebrow">Bible Quiz · 8 Questions</span>
+              <h3>How well do you know the stories?</h3>
+            </div>
+            <span class="badge badge-gold" id="quiz-score-badge">★ 0 of 8</span>
+          </div>
+          <p class="muted-text">Tap an answer for each question. Grown-ups may help — no peeking at the stories above!</p>
+
+          <div id="quiz-container" class="quiz-box">
+            <p class="quiz-q-label" id="quiz-q-label">Question 1 of 8</p>
+            <h4 id="quiz-q-text"></h4>
+            <div class="quiz-options" id="quiz-options"></div>
+            <p id="quiz-feedback" class="quiz-feedback"></p>
+            <div class="quiz-actions">
+              <a href="#stories" class="btn btn-outline btn-sm">Read the stories first</a>
+              <div class="flex-actions">
+                <button type="button" class="btn btn-teal btn-sm" id="quiz-next-btn" hidden>Next question →</button>
+                <button type="button" class="btn btn-outline btn-sm" id="quiz-reset-btn">Start over</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colouring Time -->
+        <div class="kids-panel" id="kids-colouring">
+          <span class="badge badge-coral">COLOURING TIME</span>
+          <h3>Colour Noah's ark &amp; the rainbow</h3>
+          <p class="muted-text">Pick a colour, then tap part of the picture to fill it in. When the masterpiece is finished, download it to keep or share with family.</p>
+
+          <div class="colouring-layout">
+            <div>
+              <h4>Choose a colour</h4>
+              <p class="muted-meta" id="chosen-colour-label">Colour chosen: Coral red. Now tap part of the picture.</p>
+              <div class="swatches" id="colour-swatches"></div>
+              <div class="stack-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="download-ark-btn">Download my picture</button>
+                <button type="button" class="btn btn-outline btn-sm" id="reset-ark-btn">Start again</button>
+              </div>
+              <p class="genesis-quote">“I do set my bow in the cloud...” — Genesis 9:13. The rainbow is God's promise sign.</p>
+            </div>
+
+            <div class="ark-canvas-wrap">
+              <svg id="noah-ark-svg" viewBox="0 0 640 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Noah's Ark interactive colouring picture">
+                <rect class="paintable" data-default="#f2f7fd" x="0" y="0" width="640" height="315" fill="#f2f7fd" stroke="#132238" stroke-width="2" />
+                <path class="paintable" data-default="#ffffff" d="M70 290 A250 230 0 0 1 570 290 L542 290 A222 202 0 0 0 98 290 Z" fill="#ffffff" stroke="#132238" stroke-width="2.2" />
+                <path class="paintable" data-default="#ffffff" d="M98 290 A222 202 0 0 1 542 290 L514 290 A194 174 0 0 0 126 290 Z" fill="#ffffff" stroke="#132238" stroke-width="2.2" />
+                <path class="paintable" data-default="#ffffff" d="M126 290 A194 174 0 0 1 514 290 L486 290 A166 146 0 0 0 154 290 Z" fill="#ffffff" stroke="#132238" stroke-width="2.2" />
+                <path class="paintable" data-default="#ffffff" d="M154 290 A166 146 0 0 1 486 290 L458 290 A138 118 0 0 0 182 290 Z" fill="#ffffff" stroke="#132238" stroke-width="2.2" />
+                <circle class="paintable" data-default="#ffffff" cx="545" cy="72" r="36" fill="#ffffff" stroke="#132238" stroke-width="2.4" />
+                <path class="paintable" data-default="#ffffff" d="M62 108 C42 108 32 92 42 78 C38 62 56 50 72 58 C84 44 108 48 114 66 C132 68 138 92 122 106 Z" fill="#ffffff" stroke="#132238" stroke-width="2.4" />
+                <path class="paintable" data-default="#ffffff" d="M482 146 C464 146 456 132 464 120 C462 104 478 96 492 102 C504 90 526 94 532 110 C548 112 552 134 538 146 Z" fill="#ffffff" stroke="#132238" stroke-width="2.4" />
+                <polygon class="paintable" data-default="#ffffff" points="225,180 320,136 415,180" fill="#ffffff" stroke="#132238" stroke-width="2.6" />
+                <rect class="paintable" data-default="#ffffff" x="238" y="180" width="164" height="58" fill="#ffffff" stroke="#132238" stroke-width="2.6" />
+                <rect class="paintable" data-default="#ffffff" x="304" y="196" width="32" height="42" rx="14" fill="#ffffff" stroke="#132238" stroke-width="2.2" />
+                <circle class="paintable" data-default="#ffffff" cx="268" cy="208" r="13" fill="#ffffff" stroke="#132238" stroke-width="2.2" />
+                <circle class="paintable" data-default="#ffffff" cx="372" cy="208" r="13" fill="#ffffff" stroke="#132238" stroke-width="2.2" />
+                <path class="paintable" data-default="#ffffff" d="M210 238 L206 184 C205 170 225 170 224 184 L222 238 Z" fill="#ffffff" stroke="#132238" stroke-width="2.2" />
+                <circle cx="215" cy="180" r="2.2" fill="#132238" />
+                <path class="paintable" data-default="#ffffff" d="M135 156 C148 142 168 146 176 158 C186 152 198 156 196 164 C182 172 160 176 140 168 Z" fill="#ffffff" stroke="#132238" stroke-width="2.2" />
+                <path class="paintable" data-default="#ffffff" d="M168 238 H472 L438 326 H202 Z" fill="#ffffff" stroke="#132238" stroke-width="2.8" />
+                <path class="paintable" data-default="#e6f2fa" d="M0 315 Q40 296 80 315 T160 315 T240 315 T320 315 T400 315 T480 315 T560 315 T640 315 V420 H0 Z" fill="#e6f2fa" stroke="#132238" stroke-width="2.5" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sing & Worship -->
+        <div class="kids-panel" id="kids-singalong">
+          <span class="eyebrow coral-eyebrow">Sing &amp; Worship</span>
+          <h3>Kids sing-alongs from Bible Buddies</h3>
+          <p class="muted-text">Press play, sing loudly, and dance like David danced. Each one opens on Instagram.</p>
+          <div class="cards-3">
+            <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="story-card">
+              <div>
+                <span class="badge badge-gold">Kids sing-along &amp; worship</span>
+                <h3>Walking with Jesus</h3>
+                <p>An upbeat family chorus celebrating walking with Jesus every day of the week.</p>
+              </div>
+              <span class="reel-link">Sing along ↗</span>
+            </a>
+            <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="story-card">
+              <div>
+                <span class="badge badge-teal">Sunday school songs</span>
+                <h3>Kids Worship Sing-Along</h3>
+                <p>Acoustic guitar sing-along perfect for morning drives and Sunday school warm-ups.</p>
+              </div>
+              <span class="reel-link">Sing along ↗</span>
+            </a>
+            <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="story-card">
+              <div>
+                <span class="badge badge-coral">Songs for kids</span>
+                <h3>Bible Animation Sing-Along</h3>
+                <p>Bright countryside animation with joyful worship lyrics little ones pick up fast.</p>
+              </div>
+              <span class="reel-link">Sing along ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- For Parents & Grandparents -->
+        <div class="kids-panel parents-banner" id="kids-parents">
+          <div class="cards-2 align-center">
+            <div>
+              <span class="eyebrow gold-eyebrow">For Parents &amp; Grandparents</span>
+              <h3>One question, one prayer, five minutes</h3>
+              <p>You don't need a lesson plan. Ask today's question at breakfast, in the car or at bedtime, listen well, then pray the short prayer together.</p>
+              <div class="flex-actions">
+                <a href="#stories" class="btn btn-gold btn-sm">Read a bedtime story</a>
+                <a href="#reading-plan" class="btn btn-outline btn-sm light-outline">14-day bedtime plan</a>
+              </div>
+            </div>
+            <div class="parents-prompt-card">
+              <blockquote id="parent-prompt-q">“What is the best gift you have ever received? What gift did God give at Christmas?”</blockquote>
+              <p id="parent-prompt-prayer"><strong>Pray together:</strong> “Thank You, God, for sending Jesus — the best gift of all.”</p>
+              <p class="prompt-ref" id="parent-prompt-ref">Read together: Luke 2:11 · John 3:16</p>
+              <div class="flex-actions">
+                <button type="button" class="btn btn-gold btn-sm" id="next-parent-prompt-btn">Another question</button>
+                <button type="button" class="btn btn-outline btn-sm light-outline" id="copy-parent-prompt-btn">Copy question &amp; prayer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bible Family Tree -->
+    <section class="section section-cream" id="family-tree">
+      <div class="container">
+        <span class="eyebrow">Bible Family Tree</span>
+        <h2>One family line, <span class="serif-accent">from Adam to Jesus</span></h2>
+        <p class="lead">The Bible is not a pile of separate stories — it's one family story. Tap a name to see their place in the line that leads to Bethlehem.</p>
+
+        <div class="tree-track" id="family-tree-track" role="tablist" aria-label="Biblical lineage from Adam to Jesus"></div>
+        <div class="tree-detail" id="family-tree-detail"></div>
+      </div>
+    </section>
+
+    <!-- 7-Day Christmas Reading Plan -->
+    <section class="section section-dark" id="reading-plan">
+      <div class="container">
+        <span class="eyebrow">7-Day Christmas Reading Plan</span>
+        <h2>Walk to Bethlehem <span class="serif-accent">in seven days</span></h2>
+        <p class="lead">One short reading a day for the week of Christmas — perfect for family devotion around the table. Mark each day as you read it.</p>
+
+        <div class="panel-header-row">
+          <span class="gold-label" id="christmas-plan-progress-text">0 of 7 days read</span>
+          <button type="button" class="btn btn-outline btn-sm" id="reset-christmas-plan-btn">Reset progress</button>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-fill" id="christmas-plan-progress-bar"></div>
+        </div>
+
+        <div id="christmas-plan-list"></div>
+      </div>
+    </section>
+
+    <!-- 10 Reading Plans Directory -->
+    <section class="section" id="all-reading-plans">
+      <div class="container">
+        <span class="eyebrow">Reading Plans Directory</span>
+        <h2>10 different reading plans <span class="serif-accent">to choose from</span></h2>
+        <p class="lead">Finished this season's seven days, or starting somewhere else entirely? Pick a plan by the time you have and the theme on your heart — open it, read one portion a day, and mark each one off as you go.</p>
+
+        <div class="pills" id="plan-filter-pills">
+          <button type="button" class="pill active" data-plan-cat="all">All 10 plans</button>
+          <button type="button" class="pill" data-plan-cat="7">7 days</button>
+          <button type="button" class="pill" data-plan-cat="10-14">10–14 days</button>
+          <button type="button" class="pill" data-plan-cat="long">3 weeks or more</button>
+          <button type="button" class="pill" data-plan-cat="family">For families</button>
+        </div>
+
+        <div class="plans-grid" id="plans-directory-grid"></div>
+
+        <div class="kids-panel active-plan-panel" id="active-plan-panel">
+          <div class="panel-header-row">
+            <div>
+              <span class="eyebrow teal-eyebrow" id="active-plan-eyebrow">PLAN 1 OF 10 · 7 DAYS · 10 MINUTES A DAY</span>
+              <h3 id="active-plan-title">First Steps with Jesus</h3>
+            </div>
+            <div class="flex-actions">
+              <span class="badge badge-teal" id="active-plan-progress-label">0 of 7 days read</span>
+              <button type="button" class="btn btn-outline btn-sm" id="copy-active-plan-btn">Copy this plan</button>
+            </div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-fill teal-fill" id="active-plan-progress-bar"></div>
+          </div>
+          <div id="active-plan-days"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Family Resources -->
+    <section class="section section-cream">
+      <div class="container">
+        <span class="eyebrow">Free Family Resources</span>
+        <h2>More for your <span class="serif-accent">Christmas table</span></h2>
+        <p class="lead">Three free resources we checked and loved for families this season — each opens on its own site.</p>
+
+        <div class="cards-3">
+          <article class="story-card">
+            <div>
+              <span class="story-meta">Kids Bible Daily</span>
+              <h3>Christmas Eve Devotion for Families</h3>
+              <p>A free 15-minute, six-step Luke 2 devotion for ages 3–10, readable on the page with a printable one-page plan. No sign-up needed.</p>
+            </div>
+            <a href="https://kidsbibledaily.com/" target="_blank" rel="noopener noreferrer" class="reel-link">Open the devotion ↗</a>
+          </article>
+
+          <article class="story-card">
+            <div>
+              <span class="story-meta">CSB</span>
+              <h3>6-Day Family Advent Devotional</h3>
+              <p>A free downloadable PDF with six daily devotions, each centred on a person in the nativity story — a gentle way to count down to Christmas.</p>
+            </div>
+            <a href="https://csbible.com/" target="_blank" rel="noopener noreferrer" class="reel-link">Download the PDF ↗</a>
+          </article>
+
+          <article class="story-card">
+            <div>
+              <span class="story-meta">Creative Bible Study</span>
+              <h3>Christmas Bible Study for Kids</h3>
+              <p>Five free web lessons for children at home or in class, built around the five senses — see, hear, taste, touch and smell the Christmas story.</p>
+            </div>
+            <a href="https://www.creativebiblestudy.com/" target="_blank" rel="noopener noreferrer" class="reel-link">See the lessons ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & FAQ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="cards-2 about-grid">
+          <div>
+            <span class="eyebrow">About Bible Buddies</span>
+            <h2>Opening the Bible together, <span class="serif-accent">one story at a time</span></h2>
+            <p class="lead">Bible Buddies shares visual Bible stories, family trees and clear study guides — made so a child can follow along and a grandparent can savour every detail.</p>
+            <p class="muted-text">Whether you're reading to your kids at bedtime, leading a family devotion, or studying on your own with a cup of tea, there's a seat for you here. Come as you are — bring your questions.</p>
+            <div class="flex-actions">
+              <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Follow @bible_buddies.official</a>
+              <a href="#study-guides" class="btn btn-outline btn-sm">Start with a study guide</a>
+            </div>
+          </div>
+
+          <div class="kids-panel">
+            <h3>What you'll find here</h3>
+            <ul class="about-list">
+              <li><strong>Visual Bible stories</strong> — warm illustrations that help every age picture the scene.</li>
+              <li><strong>Study guides</strong> — one question, one complete list, scripture for every point.</li>
+              <li><strong>Family trees</strong> — see how Adam, Abraham, David and Jesus connect.</li>
+              <li><strong>Family devotions</strong> — short readings with a question and a prayer for the table.</li>
+              <li><strong>Kids Corner</strong> — a weekly memory verse, Bible quiz, colouring, sing-alongs and parent prompts.</li>
+              <li><strong>Worship &amp; encouragement</strong> — verses to carry through waiting seasons.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-wrapper">
+          <span class="eyebrow">Questions</span>
+          <h2>Good questions, <span class="serif-accent">honest answers</span></h2>
+          <div class="accordion faq-list" id="faq-accordion">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Who is Bible Buddies for?</span>
+                <span class="accordion-chevron">▼</span>
+              </button>
+              <div class="accordion-panel">
+                Families, parents, grandparents, Sunday school teachers, and anyone opening Scripture with fresh eyes. Every breakdown is written clearly enough for a child to follow while remaining grounded in the biblical text.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Which Bible translation do you quote?</span>
+                <span class="accordion-chevron">▼</span>
+              </button>
+              <div class="accordion-panel">
+                Our daily verses and weekly memory verses use the classic King James Version (KJV), paired with plain-English explanations and discussion prompts so younger readers understand every phrase.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>How do I use this with my family?</span>
+                <span class="accordion-chevron">▼</span>
+              </button>
+              <div class="accordion-panel">
+                Pick one 5-minute rhythm: read a story at breakfast or bedtime, ask the parent question in the car, practice the memory verse together three times, or follow a 7-day reading plan around the dinner table.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Where do new breakdowns appear first?</span>
+                <span class="accordion-chevron">▼</span>
+              </button>
+              <div class="accordion-panel">
+                New visual reels and study carousels launch first on Instagram at <strong>@bible_buddies.official</strong>, and are added right here to the Reels &amp; Study Guides library.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Join Banner -->
+    <section class="section section-dark join-banner">
+      <div class="container">
+        <span class="eyebrow">Join the family</span>
+        <h2>One Bible breakdown, <span class="serif-accent">every week</span></h2>
+        <p class="lead">Follow Bible Buddies on Instagram for visual stories and study guides you can save, share, and read with the people you love.</p>
+        <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Follow @bible_buddies.official ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong class="footer-brand">Bible Buddies</strong>
+          <p class="footer-quote">“Thy word is a lamp unto my feet, and a light unto my path.” — Psalm 119:105</p>
+        </div>
+        <div class="footer-links">
+          <a href="#daily-verse">Daily verse</a>
+          <a href="#reels">Reels</a>
+          <a href="#christmas">Christmas</a>
+          <a href="#study-guides">Study guides</a>
+          <a href="#stories">Stories</a>
+          <a href="#kids-corner">Kids Corner</a>
+          <a href="#reading-plan">Reading plan</a>
+          <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        </div>
+      </div>
+      <p class="footer-copy">Bible Buddies · @bible_buddies.official · Visual Bible stories for the whole family.</p>
+    </div>
+  </footer>
+
+  <!-- Shared Modal -->
+  <div class="modal-backdrop" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
