@@ -1047,6 +1047,31 @@
       ]
     },
     {
+      id: "hero-traits",
+      title: "7 Powerful Traits to Live By",
+      meta: "17 Oct 2026 · Photo post",
+      desc: "Build, pray, fight, love",
+      cat: "kids",
+      bg: "#f2ead9",
+      accent: "#c45531",
+      tag: "BIBLE HEROES",
+      url: "https://www.instagram.com/p/DemVhzsEocx/",
+      detail: [
+        "The Bible is full of real people who did amazing things with God's help — and we can learn their hero-qualities for our lives today. This post shares seven powerful traits to live by every single day.",
+        "Build like Noah, who got to work on the ark when God gave him a big, tricky job (Genesis 6:22). Pray like Hannah, who poured out her heart to God and would not give up (1 Samuel 1:10–20). Fight like David, who faced Goliath with God's courage even though he was small (1 Samuel 17).",
+        "Be courageous like Esther, who risked her life to save her people (Esther 4:16). Lead like Moses, guiding God's people with humility (Numbers 12:3). Be faithful like Ruth, whose loyalty and love became part of Jesus' own family story (Ruth 1:16–17).",
+        "But the most important trait of all — the one that makes everything else special — is to love like Jesus. He shows us how to love everyone, every single day. He is our biggest hero of all."
+      ],
+      verse: "“A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.” — John 13:34 (KJV)",
+      question: "Which hero do you want to be like — 1. Noah, 2. Hannah, 3. David, 4. Esther, 5. Moses, 6. Ruth, or 7. Jesus?",
+      points: [
+        "Build like Noah — obey God, even on big jobs (Genesis 6:22).",
+        "Pray like Hannah — never stop talking to God (1 Samuel 1).",
+        "Fight like David — God's courage beats every giant (1 Samuel 17).",
+        "Love like Jesus — the greatest trait of all (John 13:34)."
+      ]
+    },
+    {
       id: "the-great-flood",
       title: "The Great Flood — Genesis 7",
       meta: "15 Oct 2026 · 2.7K views",
@@ -1191,6 +1216,31 @@
       ]
     },
     {
+      id: "genesis-1",
+      title: "Genesis 1 — God Creates the World",
+      meta: "4 Oct 2026 · Photo post",
+      desc: "Genesis 1 · Creation",
+      cat: "genesis",
+      bg: "#13463d",
+      accent: "#f0c76e",
+      tag: "CREATION",
+      url: "https://www.instagram.com/p/DeGWszdEuSz/",
+      detail: [
+        "In the beginning God created the heaven and the earth (Genesis 1:1). This colourful post celebrates the first chapter of the Bible — the story of how God made everything, day by day, and called it good.",
+        "God spoke light into darkness, separated sky and sea, and filled the earth with plants, sun, moon and stars. Then came birds in the sky, fish in the sea, and animals of every kind on the land (Genesis 1:3–25).",
+        "Finally, God made people in His own image — the crown of His creation — and blessed them (Genesis 1:26–28). On the seventh day, God rested and made the day holy (Genesis 2:2–3).",
+        "Every sunrise, every animal, every star reminds us: we have a Creator who made the world with purpose and love — and He made you on purpose too."
+      ],
+      verse: "“In the beginning God created the heaven and the earth.” — Genesis 1:1 (KJV)",
+      question: "Which creation day is your favourite — 1. light, 2. sky and sea, 3. land and plants, 4. sun and stars, 5. birds and fish, or 6. animals and people?",
+      points: [
+        "Day 1–3: light, sky, sea, land and plants (Genesis 1:3–13).",
+        "Day 4: sun, moon and stars (Genesis 1:14–19).",
+        "Day 5–6: birds, fish, animals — and people in God's image (Genesis 1:20–31).",
+        "Day 7: God rested and blessed the day (Genesis 2:2–3)."
+      ]
+    },
+    {
       id: "walking-with-jesus-kids",
       title: "Walking with Jesus — Kids Sing-Along",
       meta: "23 Jul 2026 · 397 views",
@@ -1308,7 +1358,7 @@
         </ul>
       </div>
       ${reel.question ? `<p style="color:var(--heading);font-weight:700;margin:16px 0;">${reel.question}</p>` : ''}
-      <a href="${reel.url || 'https://www.instagram.com/bible_buddies.official/'}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Watch this reel on Instagram ↗</a>
+      <a href="${reel.url || 'https://www.instagram.com/bible_buddies.official/'}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View on Instagram ↗</a>
     `);
   }
 
