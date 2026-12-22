@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
   <div class="verse-ticker" aria-label="Daily Bible verse"><div class="verse-ticker-track" id="verse-ticker-track">Daily Bible Verse</div></div>
@@ -44,6 +44,8 @@
           <button type="button" class="btn btn-outline btn-sm" id="top-menu-btn" aria-expanded="false" aria-haspopup="true">Menu ▾</button>
           <div class="top-menu-panel" id="top-menu-panel" hidden>
             <a href="#family-tree">Bible Family Tree</a>
+      <a href="#spotlight">Women / Men of the Bible</a>
+            <a href="#spotlight">Women / Men of the Bible</a>
             <a href="#about">About</a>
           </div>
         </div>
@@ -426,41 +428,14 @@
       </div>
     </section>
 
-    <!-- Free Family Resources -->
-    <section class="section section-cream">
+    <!-- Women / Men of the Bible Spotlight -->
+    <section class="section section-cream" id="spotlight">
       <div class="container">
-        <span class="eyebrow">Free Family Resources</span>
-        <h2>More for your <span class="serif-accent">Christmas table</span></h2>
-        <p class="lead">Three free resources we checked and loved for families this season — each opens on its own site.</p>
-
-        <div class="cards-3">
-          <article class="story-card">
-            <div>
-              <span class="story-meta">Kids Bible Daily</span>
-              <h3>Christmas Eve Devotion for Families</h3>
-              <p>A free 15-minute, six-step Luke 2 devotion for ages 3–10, readable on the page with a printable one-page plan. No sign-up needed.</p>
-            </div>
-            <a href="https://kidsbibledaily.com/" target="_blank" rel="noopener noreferrer" class="reel-link">Open the devotion ↗</a>
-          </article>
-
-          <article class="story-card">
-            <div>
-              <span class="story-meta">CSB</span>
-              <h3>6-Day Family Advent Devotional</h3>
-              <p>A free downloadable PDF with six daily devotions, each centred on a person in the nativity story — a gentle way to count down to Christmas.</p>
-            </div>
-            <a href="https://csbible.com/" target="_blank" rel="noopener noreferrer" class="reel-link">Download the PDF ↗</a>
-          </article>
-
-          <article class="story-card">
-            <div>
-              <span class="story-meta">Creative Bible Study</span>
-              <h3>Christmas Bible Study for Kids</h3>
-              <p>Five free web lessons for children at home or in class, built around the five senses — see, hear, taste, touch and smell the Christmas story.</p>
-            </div>
-            <a href="https://www.creativebiblestudy.com/" target="_blank" rel="noopener noreferrer" class="reel-link">See the lessons ↗</a>
-          </article>
-        </div>
+        <span class="eyebrow">Women / Men of the Bible Spotlight</span>
+        <h2>One life, <span class="serif-accent">one lesson</span> — every week</h2>
+        <p class="lead">Each week we spotlight one woman or man of the Bible — their story, their key verse, and the lesson their life still teaches us today. Tap any name to explore.</p>
+        <div class="pills" id="spotlight-pills"></div>
+        <div class="kids-panel" id="spotlight-card" style="margin-top:18px;"></div>
       </div>
     </section>
 
@@ -590,6 +565,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

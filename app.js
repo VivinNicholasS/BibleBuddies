@@ -2451,6 +2451,41 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.hidden = true; });
   })();
 
+
+  // Women / Men of the Bible Spotlight — new person every week
+  (function spotlight() {
+    const people = [
+      { name: 'Ruth', tag: 'Woman of the Bible · Loyalty', ref: 'Ruth 1:16', verse: '\u201cWhither thou goest, I will go; and where thou lodgest, I will lodge: thy people shall be my people, and thy God my God.\u201d', story: 'When famine and loss left Naomi empty, her daughter-in-law Ruth refused to leave her. Ruth left her own land, gleaned in the fields of Bethlehem to feed them both, and trusted the God of Israel. God honoured her loyalty — she became the great-grandmother of King David, and an ancestor of Jesus Himself.', lesson: 'Loyalty and kindness in hard seasons are never wasted. God writes faithful people into His biggest story.' },
+      { name: 'David', tag: 'Man of the Bible · Courage', ref: '1 Samuel 17:45', verse: '\u201cThou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts.\u201d', story: 'A young shepherd boy faced the giant Goliath when a whole army was afraid. David had no armour and no sword — only a sling, five smooth stones, and unshakable trust in God. One stone later, Israel was free, and David went on to become Israel\u2019s greatest king.', lesson: 'God does not need our size or strength — He asks for our trust. The battle belongs to the Lord.' },
+      { name: 'Esther', tag: 'Woman of the Bible · Bravery', ref: 'Esther 4:14', verse: '\u201cAnd who knoweth whether thou art come to the kingdom for such a time as this?\u201d', story: 'Queen Esther risked her own life by approaching the king uninvited to plead for her people, who faced destruction. After three days of fasting and prayer, she spoke up — and God turned a decree of death into a day of deliverance and celebration.', lesson: 'God places us where we are for a purpose. Courage, backed by prayer, can save many.' },
+      { name: 'Moses', tag: 'Man of the Bible · Leadership', ref: 'Exodus 14:14', verse: '\u201cThe LORD shall fight for you, and ye shall hold your peace.\u201d', story: 'Moses led Israel out of slavery in Egypt, through the Red Sea on dry ground, and through forty years in the wilderness. He was not a confident speaker, yet God used him to give the Ten Commandments and to teach a nation to trust God day by day.', lesson: 'God uses willing hearts, not perfect people. Stand still, and see the salvation of the Lord.' },
+      { name: 'Mary', tag: 'Woman of the Bible · Surrender', ref: 'Luke 1:38', verse: '\u201cBehold the handmaid of the Lord; be it unto me according to thy word.\u201d', story: 'A young woman in Nazareth received the angel Gabriel\u2019s astonishing message: she would bear the Son of God. Mary\u2019s answer was simple surrender — \u201cbe it unto me according to thy word\u201d — and through her obedience, the Saviour of the world was born in Bethlehem.', lesson: 'A surrendered \u201cyes\u201d to God can change the world. Trust His word, even when you cannot see the whole road.' },
+      { name: 'Abraham', tag: 'Man of the Bible · Faith', ref: 'Hebrews 11:8', verse: '\u201cBy faith Abraham, when he was called to go out into a place which he should after receive for an inheritance, obeyed; and he went out, not knowing whither he went.\u201d', story: 'Abraham left his home and family at God\u2019s call, trusting a promise he could not yet see: descendants as many as the stars. Through waiting, mistakes and surrender, he became the father of faith — and through his line, Jesus came to bless all nations.', lesson: 'Faith means trusting the Guide, not the map. Step out, and God will show the way.' },
+      { name: 'Hannah', tag: 'Woman of the Bible · Prayer', ref: '1 Samuel 1:27', verse: '\u201cFor this child I prayed; and the LORD hath given me my petition which I asked of him.\u201d', story: 'Hannah prayed through years of sorrow and tears, pouring out her heart to God at Shiloh. God answered with a son, Samuel, whom she dedicated back to the Lord. Samuel grew up to be a great prophet who anointed kings.', lesson: 'Honest, persistent prayer moves heaven. God hears the cry of a broken heart.' },
+      { name: 'Peter', tag: 'Man of the Bible · Restoration', ref: 'John 21:17', verse: '\u201cLord, thou knowest all things; thou knowest that I love thee. Jesus saith unto him, Feed my sheep.\u201d', story: 'Peter walked on water, confessed Jesus as the Christ — and then denied Him three times. But the risen Jesus restored him by the sea, asking three times, \u201cLovest thou me?\u201d Peter went on to preach at Pentecost, when three thousand believed in one day.', lesson: 'Failure is not final with Jesus. He restores, forgives, and sends us again.' }
+    ];
+    const pillsEl = $('#spotlight-pills'), card = $('#spotlight-card');
+    if (!pillsEl || !card) return;
+    const weekIdx = Math.floor(Date.now() / (7 * 86400000)) % people.length;
+    function show(i) {
+      const p = people[i];
+      pillsEl.querySelectorAll('.pill').forEach((b, j) => b.classList.toggle('active', j === i));
+      card.innerHTML = '<span class="eyebrow">' + (i === weekIdx ? 'Spotlight of the week · ' : '') + p.tag + '</span>' +
+        '<h3 style="margin:6px 0;">' + p.name + '</h3>' +
+        '<p>' + p.story + '</p>' +
+        '<blockquote class="daily-quote" style="font-size:1.15rem;">' + p.verse + '</blockquote>' +
+        '<div class="daily-ref">' + p.ref.toUpperCase() + ' · KJV</div>' +
+        '<p style="margin-top:14px;"><strong>Lesson for us:</strong> ' + p.lesson + '</p>';
+    }
+    people.forEach((p, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pill'; b.textContent = p.name + (i === weekIdx ? ' ★' : '');
+      b.addEventListener('click', () => show(i));
+      pillsEl.appendChild(b);
+    });
+    show(weekIdx);
+  })();
+
   renderPlansDirectory();
   renderActivePlan();
 })();
