@@ -2206,6 +2206,85 @@
     });
   });
 
+  // Kids Christian songs — lyrics with playable music
+  const kidsSongs = [
+    { title: 'Jesus Loves Me', ref: 'John 3:16 · classic children’s hymn', tempo: 0.42,
+      lyrics: ['Jesus loves me, this I know,', 'for the Bible tells me so.', 'Little ones to Him belong;', 'they are weak, but He is strong.', '', 'Yes, Jesus loves me!', 'Yes, Jesus loves me!', 'Yes, Jesus loves me!', 'The Bible tells me so.'],
+      notes: 'E4 G4 G4 A4 G4 E4 D4 E4 E4 G4 G4 A4 G4 E4 D4 C4-2 G4 G4 A4 G4 E4 D4 E4 G4 G4 A4 G4 E4 D4 C4-2' },
+    { title: 'This Little Light of Mine', ref: 'Matthew 5:16 · traditional', tempo: 0.36,
+      lyrics: ['This little light of mine,', 'I’m gonna let it shine.', 'This little light of mine,', 'I’m gonna let it shine.', 'This little light of mine,', 'I’m gonna let it shine,', 'let it shine, let it shine, let it shine!'],
+      notes: 'C4 E4 G4 E4 A4 G4 E4 D4 C4 E4 G4 E4 A4 G4 E4 D4 C4 E4 G4 E4 A4 G4 E4 D4 C4 D4 E4 D4 C4-2' },
+    { title: 'He’s Got the Whole World in His Hands', ref: 'Psalm 95:4 · traditional spiritual', tempo: 0.36,
+      lyrics: ['He’s got the whole world in His hands,', 'He’s got the whole world in His hands,', 'He’s got the whole world in His hands,', 'He’s got the whole world in His hands.', '', 'He’s got the little tiny baby in His hands…', 'He’s got you and me, brother, in His hands…', 'He’s got everybody here in His hands…'],
+      notes: 'C4 E4 G4 G4 A4 G4 E4 D4 E4 C4 E4 G4 G4 A4 G4 E4 D4 C4 E4 G4 G4 A4 G4 E4 D4 E4 D4 C4-2' },
+    { title: 'Deep and Wide', ref: 'John 7:38 · traditional', tempo: 0.38,
+      lyrics: ['Deep and wide, deep and wide,', 'there’s a fountain flowing deep and wide.', 'Deep and wide, deep and wide,', 'there’s a fountain flowing deep and wide.'],
+      notes: 'C4 E4 G4 C5 B4 A4 G4 E4 F4 A4 G4 E4 D4 C4-2 C4 E4 G4 C5 B4 A4 G4 E4 F4 A4 G4 E4 D4 C4-2' },
+    { title: 'Jesus Loves the Little Children', ref: 'Matthew 19:14 · classic children’s hymn', tempo: 0.4,
+      lyrics: ['Jesus loves the little children,', 'all the children of the world.', 'Red and yellow, black and white,', 'they are precious in His sight.', 'Jesus loves the little children of the world.'],
+      notes: 'C4 E4 G4 G4 A4 A4 G4 E4 F4 A4 A4 G4 E4 D4 E4 G4 G4 A4 A4 G4 E4 D4 C4-2' },
+    { title: 'Away in a Manger', ref: 'Luke 2:7 · Christmas carol', tempo: 0.46,
+      lyrics: ['Away in a manger, no crib for a bed,', 'the little Lord Jesus laid down His sweet head.', 'The stars in the bright sky looked down where He lay,', 'the little Lord Jesus, asleep on the hay.'],
+      notes: 'C4 F4 F4 G4 A4 G4 F4 E4 F4 G4 A4 B4 A4 G4 F4 E4 D4 F4 F4 G4 A4 G4 F4 E4 D4 C4-2' }
+  ];
+  const NOTE_FREQ = { C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.0, A4:440.0, B4:493.88, C5:523.25, D5:587.33, E5:659.25 };
+  let songCtx = null, songTimer = null, playingSongIdx = -1;
+  function stopSong() {
+    if (songTimer) { clearTimeout(songTimer); songTimer = null; }
+    playingSongIdx = -1;
+    $$('.play-song-btn').forEach(b => { b.textContent = '▶ Play the music'; });
+  }
+  function playSong(idx) {
+    if (playingSongIdx === idx) { stopSong(); return; }
+    stopSong();
+    const song = kidsSongs[idx];
+    songCtx = songCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (songCtx.state === 'suspended') songCtx.resume();
+    playingSongIdx = idx;
+    const btn = $$('.play-song-btn')[idx];
+    if (btn) btn.textContent = '■ Stop the music';
+    const seq = song.notes.split(' ').map(tok => {
+      const [note, beats] = tok.split('-');
+      return { freq: NOTE_FREQ[note], beats: beats ? Number(beats) : 1 };
+    });
+    let i = 0;
+    const step = () => {
+      if (playingSongIdx !== idx) return;
+      if (i >= seq.length) { stopSong(); return; }
+      const { freq, beats } = seq[i++];
+      const dur = song.tempo * beats;
+      const osc = songCtx.createOscillator();
+      const gain = songCtx.createGain();
+      osc.type = 'triangle'; osc.frequency.value = freq;
+      const t = songCtx.currentTime;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.22, t + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.95);
+      osc.connect(gain); gain.connect(songCtx.destination);
+      osc.start(t); osc.stop(t + dur);
+      songTimer = setTimeout(step, dur * 1000);
+    };
+    step();
+  }
+  const songsEl = $('#kids-songs');
+  if (songsEl) {
+    songsEl.innerHTML = kidsSongs.map((song, idx) => `
+      <article class="story-card">
+        <div>
+          <span class="badge badge-teal">Kids Christian song</span>
+          <h3>${song.title}</h3>
+          <p class="muted-meta">${song.ref}</p>
+          <p style="white-space:pre-line;line-height:1.7;">${song.lyrics.join('\n')}</p>
+        </div>
+        <button type="button" class="btn btn-teal btn-sm play-song-btn" data-song="${idx}">▶ Play the music</button>
+      </article>`).join('');
+    $$('.play-song-btn', songsEl).forEach(btn => {
+      btn.addEventListener('click', () => playSong(Number(btn.dataset.song)));
+    });
+  }
+
+});
+
   renderPlansDirectory();
   renderActivePlan();
 })();
