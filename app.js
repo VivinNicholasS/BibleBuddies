@@ -2403,10 +2403,17 @@
       if (key === 0) { if(pq) pq.textContent = '“' + weekTheme.sunPrayer + '”'; if(pp) pp.innerHTML = '<strong>Theme of the week:</strong> ' + weekTheme.theme; if(pr) pr.textContent = 'Verse of the week: ' + weekTheme.ref; }
       if (key === 6) { if(pq) pq.textContent = '“' + weekTheme.satTalk + '”'; if(pp) pp.innerHTML = '<strong>Pray together:</strong> “' + weekTheme.satPrayer + '”'; if(pr) pr.textContent = 'Story: ' + weekTheme.storyRef + ' · Verse: ' + weekTheme.ref; }
     }
+    const todayKidsDay = new Date().getDay();
     $$('.day-chip[data-kids-day]').forEach(chip => {
-      chip.addEventListener('click', () => selectKidsDay(Number(chip.dataset.kidsDay)));
+      const chipDay = Number(chip.dataset.kidsDay);
+      if (chipDay > todayKidsDay) {
+        chip.disabled = true;
+        chip.title = 'Come back on this day';
+      } else {
+        chip.addEventListener('click', () => selectKidsDay(chipDay));
+      }
     });
-    selectKidsDay(0);
+    selectKidsDay(todayKidsDay);
   })();
 
   renderPlansDirectory();
