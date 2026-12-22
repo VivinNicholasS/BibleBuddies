@@ -2494,8 +2494,12 @@
         '<p style="margin-top:14px;"><strong>Lesson for us:</strong> ' + p.lesson + '</p>' +
         '<p class="muted-text" style="margin-top:10px;">A new ' + (label.indexOf('Woman') > -1 ? 'woman' : 'man') + ' is spotlighted every week.</p>';
     }
-    render($('#spotlight-woman'), women[(week + 6) % women.length], 'Woman of the week');
-    render($('#spotlight-man'), men[(week + 6) % men.length], 'Man of the week');
+    const now = new Date();
+    const christmasWeek = now.getMonth() === 11 && now.getDate() >= 20 && now.getDate() <= 26;
+    const woman = christmasWeek ? women.find(x => x.name.indexOf('Mary (Mother') === 0) : women[(week + 6) % women.length];
+    const man = christmasWeek ? men.find(x => x.name === 'Joseph (NT)') : men[(week + 6) % men.length];
+    render($('#spotlight-woman'), woman, 'Woman of the week');
+    render($('#spotlight-man'), man, 'Man of the week');
   })();
 
   renderPlansDirectory();
