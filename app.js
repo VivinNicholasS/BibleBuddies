@@ -1372,7 +1372,7 @@
     { id: 'prayer', name: 'Prayer & Hope', blurb: 'For waiting seasons, hard days and anyone who needs to keep praying.' },
     { id: 'kids', name: 'Kids', blurb: 'Sing-alongs and worship songs for little hearts.' }
   ];
-  let activeReelCat = null;
+  let activeReelCat = 'study';
   let reelQuery = '';
 
   function reelCard(r) {
@@ -1405,7 +1405,7 @@
         </div>`;
     }).join('');
     $('#reel-count-label').textContent = activeReelCat
-      ? `Showing ${shown} reel${shown === 1 ? '' : 's'} in ${reelCategories.find(c => c.id === activeReelCat).name} — tap the category again to see every section`
+      ? `Showing ${shown} reel${shown === 1 ? '' : 's'} in ${reelCategories.find(c => c.id === activeReelCat).name} — tap another category to switch`
       : `${reels.length} reels in ${reelCategories.length} categories — newest first in each`;
     const grid = $('#reels-grid');
     grid.innerHTML = sections || `<div style="grid-column:1/-1;padding:30px;text-align:center;background:var(--surface);border-radius:16px;border:1px solid var(--border);">No reels matched "${reelQuery}". Try "Moses", "Abraham", or "Christmas".</div>`;
@@ -1419,10 +1419,8 @@
 
   $$('#reel-filter-pills .pill').forEach(btn => {
     btn.addEventListener('click', () => {
-      const wasActive = btn.classList.contains('active');
       $$('#reel-filter-pills .pill').forEach(b => b.classList.remove('active'));
-      if (wasActive) { activeReelCat = null; }
-      else { btn.classList.add('active'); activeReelCat = btn.dataset.filter; }
+      btn.classList.add('active'); activeReelCat = btn.dataset.filter;
       renderReels();
     });
   });

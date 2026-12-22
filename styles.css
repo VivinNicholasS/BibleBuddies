@@ -649,8 +649,8 @@ h3 {
 
 .reels-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
 }
 
 .reel-card {
@@ -682,34 +682,32 @@ h3 {
 }
 
 .reel-card-body {
-  padding: 15px 16px 18px;
+  padding: 9px 10px 11px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .reel-meta {
-  font-size: 12px;
+  font-size: 10.5px;
   color: var(--muted);
   margin-bottom: 6px;
   font-weight: 500;
 }
 
 .reel-card-body h3 {
-  font-size: 1.05rem;
-  margin-bottom: 6px;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  margin-bottom: 4px;
   color: var(--heading);
 }
 
 .reel-card-body p {
-  font-size: 13.5px;
-  color: var(--muted);
-  margin: 0 0 12px;
-  flex: 1;
+  display: none;
 }
 
 .reel-link {
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--coral);
 }
@@ -1500,7 +1498,7 @@ h3 {
 }
 
 @media (max-width: 1024px) {
-  .reels-grid { grid-template-columns: repeat(2, 1fr); }
+  .reels-grid { grid-template-columns: repeat(4, 1fr); }
   .nav-links { display: none; }
   .menu-toggle { display: inline-flex; }
   .hero-grid, .daily-verse-wrap, .season-grid, .colouring-layout, .featured-reel {
@@ -1513,7 +1511,7 @@ h3 {
     grid-template-columns: 1fr;
   }
   .kids-schedule { grid-template-columns: repeat(2, 1fr); }
-  .reels-grid { grid-template-columns: 1fr; }
+  .reels-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .section { padding: 52px 0; }
   .reading-day-row { flex-direction: column; align-items: flex-start; }
 }
