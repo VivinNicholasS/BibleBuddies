@@ -2494,8 +2494,8 @@
         '<p style="margin-top:14px;"><strong>Lesson for us:</strong> ' + p.lesson + '</p>' +
         '<p class="muted-text" style="margin-top:10px;">A new ' + (label.indexOf('Woman') > -1 ? 'woman' : 'man') + ' is spotlighted every week.</p>';
     }
-    render($('#spotlight-woman'), women[week % women.length], 'Woman of the week');
-    render($('#spotlight-man'), men[week % men.length], 'Man of the week');
+    render($('#spotlight-woman'), women[(week + 2) % women.length], 'Woman of the week');
+    render($('#spotlight-man'), men[(week + 10) % men.length], 'Man of the week');
   })();
 
   renderPlansDirectory();
