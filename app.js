@@ -87,6 +87,16 @@
       bg: '#0e223d',
       accent: '#e4ba59',
       tag: 'CHRISTMAS',
+      url: 'https://www.instagram.com/reel/DhNpKYFP9mE/',
+      detail: [
+        'Every step from Nazareth to Bethlehem was guided by God’s hand — even when the road looked uncertain. The first Christmas did not happen by chance: each step was planned by God long before, and each person had to trust Him one step at a time.',
+        'It began in Nazareth, where the angel Gabriel visited Mary with astonishing news: she would conceive and bear a son, and call His name Jesus (Luke 1:26–38). Mary’s answer was simple faith — “Be it unto me according to thy word.”',
+        'Joseph, troubled and unsure, was reassured by God in a dream: “Fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost” (Matthew 1:18–25). Joseph obeyed, trusting God’s word over his own understanding.',
+        'Then came the long journey. Because of the Roman census, Mary and Joseph travelled to Bethlehem, the city of David — exactly where the prophet Micah had said the Ruler of Israel would be born (Micah 5:2). There, in humble surroundings, Jesus was born and laid in a manger (Luke 2:1–7).',
+        'If your current season feels confusing or heavy, remember how the first Christmas unfolded: God was working behind every step, every detour, and every quiet act of obedience. He is guiding your steps today too.'
+      ],
+      verse: '“And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger.” — Luke 2:7 (KJV)',
+      question: 'Which step speaks to you most — 1. Gabriel’s announcement, 2. Joseph’s dream, 3. the journey to Bethlehem, or 4. the manger?',
       points: [
         'Gabriel announces the good news to Mary (Luke 1:26–38).',
         'Joseph receives God’s reassurance in a dream (Matthew 1:18–25).',
@@ -301,13 +311,16 @@
       <span class="badge badge-gold">${reel.meta}</span>
       <h2 id="modal-title" style="color:var(--heading);">${reel.title}</h2>
       <p style="color:var(--teal);font-weight:700;font-size:14px;">${reel.desc}</p>
+      ${(reel.detail || []).map(par => `<p style="color:var(--ink);line-height:1.65;margin:12px 0;">${par}</p>`).join('')}
+      ${reel.verse ? `<div style="background:var(--bg);border-left:4px solid var(--gold, #e4ba59);border-radius:10px;padding:14px 16px;margin:16px 0;color:var(--ink);font-style:italic;">${reel.verse}</div>` : ''}
       <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0;">
         <strong style="display:block;margin-bottom:10px;color:var(--heading);">Key Bible Breakdown Notes</strong>
         <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;color:var(--ink);">
           ${reel.points.map(p => `<li>${p}</li>`).join('')}
         </ul>
       </div>
-      <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Watch on Instagram @bible_buddies.official ↗</a>
+      ${reel.question ? `<p style="color:var(--heading);font-weight:700;margin:16px 0;">${reel.question}</p>` : ''}
+      <a href="${reel.url || 'https://www.instagram.com/bible_buddies.official/'}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Watch this reel on Instagram ↗</a>
     `);
   }
 
