@@ -2260,28 +2260,28 @@
   // Kids Christian songs — lyrics with real, freely-licensed recordings
   const kidsSongs = [
     { title: 'Jesus Loves Me', ref: 'John 3:16 · classic children’s hymn',
-      audio: 'https://archive.org/download/jamendo-520513/01-2030669-James%20R%20Palmer-Jesus%20Loves%20Me%20This%20I%20Know%20-%20Fun.mp3',
-      credit: 'Sung by James R Palmer · CC BY-NC-ND 3.0',
+      audio: (window.BB_SONGS||{})['jesus-loves-me'],
+      credit: 'Sung for Bible Buddies · words & tune public domain',
       lyrics: ['Jesus loves me, this I know,','for the Bible tells me so.','Little ones to Him belong;','they are weak, but He is strong.','','Yes, Jesus loves me!','Yes, Jesus loves me!','Yes, Jesus loves me!','The Bible tells me so.'] },
     { title: 'This Little Light of Mine', ref: 'Matthew 5:16 · traditional',
-      audio: 'https://archive.org/download/jamendo-623780/01-2298796-Charlie%20Mosbrook-This%20Little%20Light%20of%20Mine.mp3',
-      credit: 'Sung by Charlie Mosbrook · CC BY-NC-ND 3.0',
+      audio: (window.BB_SONGS||{})['this-little-light'],
+      credit: 'Sung for Bible Buddies · words & tune public domain',
       lyrics: ['This little light of mine,','I’m gonna let it shine.','This little light of mine,','I’m gonna let it shine.','This little light of mine,','I’m gonna let it shine,','let it shine, let it shine, let it shine!'] },
     { title: 'He’s Got the Whole World in His Hands', ref: 'Psalm 95:4 · traditional spiritual',
-      audio: 'https://archive.org/download/hes-got-the-whole-world-in-his-hands/He%27s%20Got%20the%20Whole%20World%20In%20His%20Hands.mp3',
-      credit: 'Derek Piotr, April & Phil Margera · CC BY-NC-SA 4.0',
+      audio: (window.BB_SONGS||{})['whole-world'],
+      credit: 'Sung for Bible Buddies · words & tune public domain',
       lyrics: ['He’s got the whole world in His hands,','He’s got the whole world in His hands,','He’s got the whole world in His hands,','He’s got the whole world in His hands.','','He’s got the little tiny baby in His hands…','He’s got you and me, brother, in His hands…','He’s got everybody here in His hands…'] },
     { title: 'Away in a Manger', ref: 'Luke 2:7 · Christmas carol',
-      audio: 'https://archive.org/download/jamendo-634820/01-2320739-Bobby%20Cole-Away%20in%20a%20Manger%20_Traditional%20Festive%20Christmas%20Holiday%20Music%20Male%20Vocal_.mp3',
-      credit: 'Sung by Bobby Cole · CC BY-NC-ND 3.0',
+      audio: (window.BB_SONGS||{})['away-in-a-manger'],
+      credit: 'Sung for Bible Buddies · words & tune public domain',
       lyrics: ['Away in a manger, no crib for a bed,','the little Lord Jesus laid down His sweet head.','The stars in the bright sky looked down where He lay,','the little Lord Jesus, asleep on the hay.'] },
     { title: 'Go Tell It on the Mountain', ref: 'Luke 2:10 · traditional spiritual',
-      audio: 'https://archive.org/download/jamendo-466050/01-1908606-lesfm-Go%20Tell%20It%20On%20The%20Mountain.mp3',
-      credit: 'lesfm · CC BY-NC-ND 3.0',
+      audio: (window.BB_SONGS||{})['go-tell-it'],
+      credit: 'Sung for Bible Buddies · words & tune public domain',
       lyrics: ['Go tell it on the mountain,','over the hills and everywhere;','go tell it on the mountain,','that Jesus Christ is born!','','While shepherds kept their watching','o’er silent flocks by night,','behold throughout the heavens','there shone a holy light.'] },
     { title: 'Joy to the World', ref: 'Psalm 98 · Christmas hymn',
-      audio: 'https://archive.org/download/PUBLICDOMAINJoytotheWorld/joytotheworld.mp3',
-      credit: 'Public domain recording · CC BY 2.5',
+      audio: (window.BB_SONGS||{})['joy-to-the-world'],
+      credit: 'Sung for Bible Buddies · words & tune public domain',
       lyrics: ['Joy to the world, the Lord is come!','Let earth receive her King;','let every heart prepare Him room,','and heaven and nature sing,','and heaven and nature sing,','and heaven, and heaven and nature sing.'] }
   ];
   const songsEl = $('#kids-songs');
@@ -2295,7 +2295,7 @@
           <div class="lyrics-scroll" aria-label="Lyrics for ${song.title}">${song.lyrics.filter(l => l.trim()).map(l => `<div class="lyric-line">${l}</div>`).join('')}</div>
         </div>
         <audio controls preload="none" style="width:100%;" src="${song.audio}"></audio>
-        <p class="muted-meta">${song.credit} · via Internet Archive</p>
+        <p class="muted-meta">${song.credit}</p>
       </article>`).join('');
     // Only one song plays at a time; lyrics scroll up karaoke-style as it plays
     $$('audio', songsEl).forEach(player => {
@@ -2308,7 +2308,7 @@
       });
       player.addEventListener('timeupdate', () => {
         if (!player.duration || !lines.length) return;
-        const secondsPerLine = 3.4;
+        const secondsPerLine = player.duration / lines.length;
         const idx = Math.floor(player.currentTime / secondsPerLine) % lines.length;
         if (idx === currentLine) return;
         currentLine = idx;
