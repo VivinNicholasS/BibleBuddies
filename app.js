@@ -2197,37 +2197,6 @@
     });
   });
 
-  // Kids week: Sunday to Saturday tabs, Sunday selected by default
-  (function kidsWeek() {
-    const days = {
-      0: { name: 'Sunday', title: 'Talk & pray', text: 'Start the week talking and praying together. Ask the question below at breakfast, in the car or at bedtime, listen well, then pray the short prayer together.', link: '#kids-parents', cta: 'Talk & pray together', panel: 'kids-parents' },
-      1: { name: 'Monday', title: 'Read a story', text: 'Read a Bible story together. Read it aloud, ask what happened first, next and last, and let your child retell it in their own words.', link: '#stories', cta: 'Read a story', panel: null },
-      2: { name: 'Tuesday', title: 'Learn the verse', text: 'Verse day. Read the Memory Verse of the Day below aloud three times, then hide a few words at a time until your child can say it from memory.', link: '#kids-memory', cta: 'Learn the verse', panel: 'kids-memory' },
-      3: { name: 'Wednesday', title: 'Sing along', text: 'Singing day. Press play on the Song of the Day below, follow the lyrics together, and sing loudly — dance like David danced!', link: '#kids-singalong', cta: 'Sing along', panel: 'kids-singalong' },
-      4: { name: 'Thursday', title: "Colour today's picture", text: "Colouring day. Pick a colour and tap part of today's picture below to fill it in, then download the finished masterpiece to keep or share.", link: '#kids-colouring', cta: "Colour today's picture", panel: 'kids-colouring' },
-      5: { name: 'Friday', title: 'Take the quiz', text: 'Quiz day. Answer the 8 Bible questions below together and earn stars — grown-ups may help, but no peeking!', link: '#kids-quiz', cta: 'Take the quiz', panel: 'kids-quiz' },
-      6: { name: 'Saturday', title: 'Talk & pray', text: 'End the week talking and praying together. Ask the question below, listen well, then pray the short prayer together and thank God for the week.', link: '#kids-parents', cta: 'Talk & pray together', panel: 'kids-parents' }
-    };
-    function selectKidsDay(key) {
-      const day = days[key];
-      $$('.day-chip[data-kids-day]').forEach(chip => {
-        const selected = Number(chip.dataset.kidsDay) === key;
-        chip.classList.toggle('today', selected);
-        chip.classList.toggle('active', selected);
-        chip.setAttribute('aria-selected', selected ? 'true' : 'false');
-      });
-      const detail = $('#kids-day-detail');
-      if (detail) detail.innerHTML = `<span class="badge badge-gold">${day.name}</span><h3 style="margin:10px 0 6px;">${day.title}</h3><p class="muted-text" style="margin:0 0 14px;">${day.text}</p><a href="${day.link}" class="btn btn-primary btn-sm">${day.cta}</a>`;
-      ['kids-memory','kids-quiz','kids-colouring','kids-singalong','kids-parents'].forEach(id => {
-        const panel = document.getElementById(id);
-        if (panel) panel.style.display = (day.panel === id) ? '' : 'none';
-      });
-    }
-    $$('.day-chip[data-kids-day]').forEach(chip => {
-      chip.addEventListener('click', () => selectKidsDay(Number(chip.dataset.kidsDay)));
-    });
-    selectKidsDay(0);
-  })();
 
   renderPlansDirectory();
         renderActivePlan();
@@ -2336,6 +2305,109 @@
     });
   }
 
+
+  // Kids weekly theme: one verse, story, song, picture and quiz for the whole week
+  const kidsWeekThemes = [
+    { theme:'Noah and the Rainbow', verse:'I do set my bow in the cloud, and it shall be for a token of the covenant.', ref:'GENESIS 9:13', meaning:'God keeps His promises. The rainbow reminds us He always will.', challenge:'look for a rainbow or draw one and thank God for His promises.',
+      storyTitle:'Noah Trusts God', storyRef:'Genesis 6–9', story:['God told Noah to build a big ark because a flood was coming. Noah obeyed, even though it had never rained like that before.','Noah gathered his family and the animals, two by two, and God shut them safely inside. Rain fell and water covered the earth, but God remembered Noah.','When the water went down, Noah built an altar and thanked God. Then God put a beautiful rainbow in the sky — His promise sign for everyone to see.'],
+      song:2, scene:0, sunPrayer:'Dear God, thank You for this new week. Help us trust Your promises like Noah did, every single day. Amen.',
+      quiz:[['Who built the ark?',['Moses','Noah','David'],1,'Noah obeyed God and built the ark.'],['How many of each animal went into the ark?',['Two by two','Ten each','Only one'],0,'The animals came two by two.'],['What sign did God put in the sky?',['A star','A rainbow','A cloud shaped like a boat'],1,'The rainbow is God’s promise sign (Genesis 9:13).'],['What did Noah do when he left the ark?',['Built an altar and thanked God','Went to sleep','Built a tower'],0,'Noah worshipped and thanked God first.'],['What is our verse this week about?',['God’s rainbow promise','A king’s crown','A lost sheep'],0,'Genesis 9:13 — God set His bow in the cloud.']],
+      satTalk:'What promise of God did you remember this week? Where did you see God keep His word?', satPrayer:'Thank You, God, for this week and for keeping every promise. We are grateful for the week coming — help us trust You in it. Amen.' },
+    { theme:'God Made Everything', verse:'In the beginning God created the heaven and the earth.', ref:'GENESIS 1:1', meaning:'God made everything — the sky, the sea, the animals and you!', challenge:'name five things God made and thank Him for each one.',
+      storyTitle:'God Creates the World', storyRef:'Genesis 1–2', story:['In the beginning, God created the heavens and the earth. He said, “Let there be light,” and there was light!','Day by day God made the sky, the seas, plants, the sun and moon, birds, fish and animals. Everything He made was good.','Then God made people in His own image and rested on the seventh day. He looked at everything He had made, and it was very good.'],
+      song:2, scene:1, sunPrayer:'Dear God, thank You for this new week and for making our beautiful world. Help us enjoy and look after Your creation. Amen.',
+      quiz:[['Who created the heaven and the earth?',['God','Adam','Noah'],0,'In the beginning God created everything (Genesis 1:1).'],['What did God say first?',['Let there be rain','Let there be light','Let there be animals'],1,'God said, “Let there be light.”'],['On which day did God rest?',['The first day','The third day','The seventh day'],2,'God rested on the seventh day.'],['How did God say His creation was?',['Very good','Too small','Not finished'],0,'God saw everything He made, and it was very good.'],['Who is made in God’s image?',['Only kings','People — including you!','Nobody'],1,'God made people in His own image.']],
+      satTalk:'What was your favourite thing God made that you noticed this week?', satPrayer:'Thank You, God, for this week and for everything You made. We are grateful for the week coming — help us care for Your world. Amen.' },
+    { theme:'David the Brave Shepherd', verse:'Be strong and of a good courage; be not afraid.', ref:'JOSHUA 1:9', meaning:'God is with you wherever you go, so you can be brave like David.', challenge:'say the verse when something feels scary this week.',
+      storyTitle:'David and Goliath', storyRef:'1 Samuel 17', story:['David was a young shepherd who loved God. A giant soldier named Goliath was frightening Israel’s army, and nobody dared to fight him.','David said, “The LORD who rescued me from the lion and the bear will rescue me from this giant.” He took his sling and five smooth stones from the stream.','David ran towards Goliath, swung his sling, and the stone struck the giant down. God gave the victory — David was brave because God was with him.'],
+      song:1, scene:2, sunPrayer:'Dear God, thank You for this new week. Make us brave like David, because You are always with us. Amen.',
+      quiz:[['What was David’s job?',['A shepherd','A king','A fisherman'],0,'David looked after his father’s sheep.'],['Who was the giant?',['Samson','Goliath','Pharaoh'],1,'Goliath frightened the whole army.'],['How many smooth stones did David pick?',['Five','Twelve','One hundred'],0,'David picked five smooth stones (1 Samuel 17:40).'],['What did David use?',['A sword','A sling','A bow'],1,'David trusted God with his sling.'],['Why could David be brave?',['He was the biggest','God was with him','He was not scared of anything'],1,'Our verse says God is with us — be strong and courageous.']],
+      satTalk:'When did you need to be brave this week? How did God help you?', satPrayer:'Thank You, God, for this week and for being with us in scary moments. We are grateful for the week coming — make us brave in it. Amen.' },
+    { theme:'Jonah and the Big Fish', verse:'Salvation is of the LORD.', ref:'JONAH 2:9', meaning:'God rescues us. Even inside the big fish, Jonah prayed and God heard him.', challenge:'pray to God whenever you need help this week.',
+      storyTitle:'Jonah Runs, God Rescues', storyRef:'Jonah 1–3', story:['God told Jonah to go to the city of Nineveh, but Jonah ran away on a ship going the other way. A great storm came, and Jonah knew it was because he had disobeyed.','Jonah was thrown into the sea, and God sent a huge fish to swallow him. Inside the fish for three days, Jonah prayed to God.','God made the fish spit Jonah onto dry land. This time Jonah obeyed, went to Nineveh, and the people listened to God and changed their ways.'],
+      song:0, scene:3, sunPrayer:'Dear God, thank You for this new week. Help us obey You quickly, and thank You that You always hear our prayers. Amen.',
+      quiz:[['Where did God send Jonah?',['Nineveh','Bethlehem','Egypt'],0,'God sent Jonah to Nineveh.'],['What did Jonah do first?',['Obeyed at once','Ran away on a ship','Hid in a cave'],1,'Jonah tried to run from God.'],['What swallowed Jonah?',['A whale shark','A huge fish','A sea monster'],1,'God sent a great fish (Jonah 1:17).'],['How long was Jonah inside the fish?',['Three days','One hour','Forty days'],0,'Jonah was inside for three days and nights.'],['What did Jonah do inside the fish?',['Slept','Prayed to God','Sang a song'],1,'Jonah prayed, and God heard him.']],
+      satTalk:'Was there a time this week you needed God’s help? What happened when you prayed?', satPrayer:'Thank You, God, for this week and for hearing our prayers. We are grateful for the week coming — help us obey You in it. Amen.' },
+    { theme:'Baby Jesus Is Born', verse:'For unto you is born this day in the city of David a Saviour, which is Christ the Lord.', ref:'LUKE 2:11', meaning:'Jesus the Saviour was born for you — the best good news ever!', challenge:'tell someone the good news about Jesus this week.',
+      storyTitle:'The First Christmas', storyRef:'Luke 2 · Matthew 1', story:['Mary and Joseph travelled from Nazareth to Bethlehem because Caesar ordered everyone to be counted. The town was full, and there was no room for them to stay.','In Bethlehem, Mary’s baby was born. She wrapped Him in cloths and laid Him in a manger — a feeding box for animals. His name was Jesus, just as the angel had said.','That night, angels appeared to shepherds in the fields with wonderful news: “For unto you is born this day a Saviour, which is Christ the Lord.” The shepherds hurried to see baby Jesus and praised God.'],
+      song:3, scene:4, sunPrayer:'Dear God, thank You for this new week and for sending Jesus to be our Saviour. Help us share the good news with joy. Amen.',
+      quiz:[['Where was baby Jesus born?',['Nazareth','Bethlehem','Jerusalem'],1,'Jesus was born in Bethlehem (Luke 2).'],['Where did Mary lay baby Jesus?',['In a cradle','In a manger','In a basket'],1,'She laid Him in a manger.'],['Who heard the angels’ good news first?',['Kings','Shepherds','Soldiers'],1,'Angels appeared to shepherds in the fields.'],['What does our verse call Jesus?',['A Saviour, Christ the Lord','A carpenter','A shepherd boy'],0,'Luke 2:11 — a Saviour, which is Christ the Lord.'],['What did the shepherds do after seeing Jesus?',['Went home quietly','Praised God and told everyone','Fell asleep'],1,'They glorified and praised God.']],
+      satTalk:'What part of the Christmas story did you love most this week? Who can we tell about Jesus?', satPrayer:'Thank You, God, for this week and for the gift of Jesus. We are grateful for the week coming — help us shine His light in it. Amen.' },
+    { theme:'Moses and the Red Sea', verse:'The LORD shall fight for you, and ye shall hold your peace.', ref:'EXODUS 14:14', meaning:'God fights for His people. We can be still and trust Him.', challenge:'when you feel stuck this week, pray and trust God to make a way.',
+      storyTitle:'God Makes a Way Through the Sea', storyRef:'Exodus 14', story:['God’s people had escaped from Egypt, but Pharaoh’s army chased after them. In front of them was the Red Sea, and behind them were the soldiers. They were trapped!','Moses told the people, “Do not be afraid. The LORD shall fight for you.” Then Moses stretched out his hand over the sea.','God sent a strong wind all night and made a dry path through the water, with walls of sea on both sides. God’s people walked through safely — God had made a way!'],
+      song:4, scene:5, sunPrayer:'Dear God, thank You for this new week. When things look impossible, help us remember that You make a way. Amen.',
+      quiz:[['Who led God’s people out of Egypt?',['Moses','David','Jonah'],0,'Moses led Israel out of Egypt.'],['What was in front of the people?',['A mountain','The Red Sea','A desert only'],1,'The Red Sea blocked their way.'],['What did Moses stretch over the sea?',['His hand','A sword','A flag'],0,'Moses stretched out his hand (Exodus 14:21).'],['How did God dry the path?',['With the sun','With a strong wind all night','With fire'],1,'God sent a strong east wind.'],['What does our verse promise?',['We must fight alone','The LORD shall fight for you','Run away fast'],1,'Exodus 14:14 — the LORD shall fight for you.']],
+      satTalk:'When did God make a way for you this week, even when it looked impossible?', satPrayer:'Thank You, God, for this week and for making a way for us. We are grateful for the week coming — we trust You in it. Amen.' },
+    { theme:'Daniel and the Lions', verse:'My God hath sent his angel, and hath shut the lions’ mouths.', ref:'DANIEL 6:22', meaning:'God protected Daniel because Daniel trusted Him and kept praying.', challenge:'pray to God every day this week, like Daniel did.',
+      storyTitle:'Daniel in the Lions’ Den', storyRef:'Daniel 6', story:['Daniel loved God and prayed to Him three times every day. Some jealous men tricked the king into making a law that nobody could pray to anyone except the king.','Daniel kept praying to God anyway. So he was thrown into a den full of hungry lions, and a stone was rolled over the entrance.','In the morning the king hurried to the den — and Daniel was alive! God had sent His angel and shut the lions’ mouths. Daniel trusted God, and God protected him.'],
+      song:1, scene:6, sunPrayer:'Dear God, thank You for this new week. Help us pray to You every day and trust You like Daniel did. Amen.',
+      quiz:[['How many times a day did Daniel pray?',['Once','Three times','Never'],1,'Daniel prayed three times a day.'],['Why was Daniel thrown to the lions?',['He kept praying to God','He stole food','He ran away'],0,'Daniel would not stop praying to God.'],['Who shut the lions’ mouths?',['The king','God’s angel','Daniel himself'],1,'God sent His angel (Daniel 6:22).'],['How did the king feel in the morning?',['Angry','Very glad Daniel was alive','Sleepy'],1,'The king was overjoyed.'],['What can we learn from Daniel?',['Hide when things are hard','Keep praying and trust God','Never pray'],1,'Daniel trusted God and kept praying.']],
+      satTalk:'How did praying to God help you this week? What are you thankful for?', satPrayer:'Thank You, God, for this week and for protecting us. We are grateful for the week coming — help us keep praying in it. Amen.' }
+  ];
+  const weekIndex = Math.floor(Date.now() / (7 * 86400000)) % kidsWeekThemes.length;
+  const weekTheme = kidsWeekThemes[weekIndex];
+  // Apply the weekly theme to the panels
+  if (memBadge) memBadge.textContent = 'VERSE OF THE WEEK · ' + weekTheme.theme.toUpperCase();
+  if (memRef) memRef.textContent = weekTheme.ref + ' · KJV';
+  if (memNote) memNote.innerHTML = '<strong>What it means:</strong> ' + weekTheme.meaning;
+  if (memChallenge) memChallenge.innerHTML = '<strong>Challenge:</strong> ' + weekTheme.challenge;
+  memWords.length = 0; weekTheme.verse.split(' ').forEach(w => memWords.push(w));
+  renderMemoryWords(0);
+  quizQuestions.length = 0; weekTheme.quiz.forEach(q => quizQuestions.push({ q:q[0], opts:q[1], ans:q[2], exp:q[3] }));
+  quizIdx = 0; quizScore = 0; renderQuiz();
+  const quizEyebrow = $('#kids-quiz .eyebrow'); if (quizEyebrow) quizEyebrow.textContent = 'Bible Quiz · 5 Questions · ' + weekTheme.theme;
+  const scene = colouringScenes[weekTheme.scene];
+  arkSvgEl.innerHTML = scene.svg; bindPaintable();
+  if (colTitle) colTitle.textContent = scene.title;
+  if (colQuote) colQuote.textContent = scene.quote;
+  if (colBadge) colBadge.textContent = 'COLOURING TIME · PICTURE OF THE WEEK · ' + weekTheme.theme.toUpperCase();
+  if (songsEl) {
+    const song = kidsSongs[weekTheme.song];
+    songsEl.innerHTML = `<article class="story-card"><div><span class="badge badge-teal">Song of the Week · ${weekTheme.theme}</span><h3>${song.title}</h3><p class="muted-meta">${song.ref}</p><p style="white-space:pre-line;line-height:1.7;">${song.lyrics.join('\n')}</p></div><audio controls preload="none" style="width:100%;" src="${song.audio}"></audio><p class="muted-meta">${song.credit} · via Internet Archive</p></article>`;
+  }
+  const singHeading = $('#kids-singalong h3'); if (singHeading) singHeading.textContent = 'Song of the Week';
+  const memHeading = $('#kids-memory .eyebrow'); if (memHeading) memHeading.textContent = 'Memory Verse of the Week';
+
+  (function kidsWeek() {
+    const days = {
+      0: { name:'Sunday', title:'Talk & pray — start of the week', panel:'kids-parents',
+           body:`<p class="muted-text">This week's theme is <strong>${weekTheme.theme}</strong>. Begin the week together with this prayer:</p><blockquote style="font-size:1.15rem;line-height:1.7;">“${weekTheme.sunPrayer}”</blockquote>`, cta:'Talk & pray together', link:'#kids-parents' },
+      1: { name:'Monday', title:'Learn the verse of the week', panel:'kids-memory',
+           body:`<blockquote style="font-size:1.25rem;line-height:1.7;">“${weekTheme.verse}”</blockquote><p class="muted-meta">${weekTheme.ref} · KJV</p><p class="muted-text"><strong>What it means:</strong> ${weekTheme.meaning}</p><p class="muted-text">Practise it below with hide-the-words, a few words at a time, all week long.</p>`, cta:'Practise the verse', link:'#kids-memory' },
+      2: { name:'Tuesday', title:'Read a story — ' + weekTheme.storyTitle, panel:null,
+           body:`<p class="muted-meta">${weekTheme.storyRef} · based on this week's verse (${weekTheme.ref})</p>` + weekTheme.story.map(function(p){ return '<p class="muted-text" style="line-height:1.8;">' + p + '</p>'; }).join('') + `<p class="muted-text"><strong>Remember:</strong> “${weekTheme.verse}” — ${weekTheme.ref}</p>`, cta:'Read more stories', link:'#stories' },
+      3: { name:'Wednesday', title:'Sing along — song of the week', panel:'kids-singalong',
+           body:`<p class="muted-text">This week's song goes with our story, <strong>${weekTheme.storyTitle}</strong>. Press play below, follow the lyrics together, and sing loudly!</p>`, cta:'Sing along', link:'#kids-singalong' },
+      4: { name:'Thursday', title:"Colour today's picture", panel:'kids-colouring',
+           body:`<p class="muted-text">This week's colouring picture is from our story, <strong>${weekTheme.storyTitle}</strong>. Pick a colour and tap part of the picture below to fill it in, then download your masterpiece.</p>`, cta:"Colour the picture", link:'#kids-colouring' },
+      5: { name:'Friday', title:'Take the quiz — 5 questions', panel:'kids-quiz',
+           body:`<p class="muted-text">Five questions about this week's story, <strong>${weekTheme.storyTitle}</strong>, and our verse (${weekTheme.ref}). Answer together below and earn stars!</p>`, cta:'Take the quiz', link:'#kids-quiz' },
+      6: { name:'Saturday', title:'Talk & pray — end of the week', panel:'kids-parents',
+           body:`<p class="muted-text"><strong>Discuss together:</strong> ${weekTheme.satTalk}</p><p class="muted-text">Our story was <strong>${weekTheme.storyTitle}</strong> (${weekTheme.storyRef}) and our verse was “${weekTheme.verse}” (${weekTheme.ref}).</p><blockquote style="font-size:1.15rem;line-height:1.7;">“${weekTheme.satPrayer}”</blockquote>`, cta:'Talk & pray together', link:'#kids-parents' }
+    };
+    function selectKidsDay(key) {
+      const day = days[key];
+      $$('.day-chip[data-kids-day]').forEach(chip => {
+        const selected = Number(chip.dataset.kidsDay) === key;
+        chip.classList.toggle('today', selected);
+        chip.classList.toggle('active', selected);
+        chip.setAttribute('aria-selected', selected ? 'true' : 'false');
+      });
+      const detail = $('#kids-day-detail');
+      if (detail) detail.innerHTML = `<span class="badge badge-gold">${day.name} · ${weekTheme.theme}</span><h3 style="margin:10px 0 6px;">${day.title}</h3>${day.body}<a href="${day.link}" class="btn btn-primary btn-sm">${day.cta}</a>`;
+      ['kids-memory','kids-quiz','kids-colouring','kids-singalong','kids-parents'].forEach(id => {
+        const panel = document.getElementById(id);
+        if (panel) panel.style.display = (day.panel === id) ? '' : 'none';
+      });
+      const pq = $('#parent-prompt-q'), pp = $('#parent-prompt-prayer'), pr = $('#parent-prompt-ref');
+      if (key === 0) { if(pq) pq.textContent = '“' + weekTheme.sunPrayer + '”'; if(pp) pp.innerHTML = '<strong>Theme of the week:</strong> ' + weekTheme.theme; if(pr) pr.textContent = 'Verse of the week: ' + weekTheme.ref; }
+      if (key === 6) { if(pq) pq.textContent = '“' + weekTheme.satTalk + '”'; if(pp) pp.innerHTML = '<strong>Pray together:</strong> “' + weekTheme.satPrayer + '”'; if(pr) pr.textContent = 'Story: ' + weekTheme.storyRef + ' · Verse: ' + weekTheme.ref; }
+    }
+    $$('.day-chip[data-kids-day]').forEach(chip => {
+      chip.addEventListener('click', () => selectKidsDay(Number(chip.dataset.kidsDay)));
+    });
+    selectKidsDay(0);
+  })();
 
   renderPlansDirectory();
   renderActivePlan();
