@@ -2148,7 +2148,58 @@
     $$('.open-plan-btn', grid).forEach(btn => {
       btn.addEventListener('click', () => {
         openPlanId = btn.dataset.planId;
-        renderPlansDirectory();
+        function renderActivePlan() {
+    const plan = allPlans.find(p => p.id === openPlanId) || allPlans[0];
+    const planIdx = allPlans.indexOf(plan) + 1;
+    const doneArr = planProgress[plan.id] || [];
+    $('#active-plan-eyebrow').textContent = `PLAN ${planIdx} OF ${allPlans.length} · ${plan.badge} · ${plan.meta.toUpperCase()}`;
+    $('#active-plan-title').textContent = plan.title;
+    $('#active-plan-progress-label').textContent = `${doneArr.length} of ${plan.days.length} portions read`;
+    $('#active-plan-progress-bar').style.width = `${Math.round((doneArr.length / plan.days.length) * 100)}%`;
+
+    const container = $('#active-plan-days');
+    container.innerHTML = plan.days.map(([title, ref], idx) => {
+      const isDone = doneArr.includes(idx);
+      return `
+        <div class="reading-day-row ${isDone ? 'completed' : ''}">
+          <div>
+            <span style="font-size:11.5px;font-weight:700;letter-spacing:0.08em;color:var(--teal);">PORTION ${idx + 1} · ${ref}</span>
+            <h4 style="margin:3px 0 0;font-size:1.05rem;color:var(--heading);">${title}</h4>
+          </div>
+          <button type="button" class="btn ${isDone ? 'btn-teal' : 'btn-outline'} btn-sm plan-day-toggle" data-idx="${idx}">
+            ${isDone ? '✓ Read' : 'Mark read'}
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    $$('.plan-day-toggle', container).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        const cur = planProgress[plan.id] || [];
+        planProgress[plan.id] = cur.includes(idx) ? cur.filter(x => x !== idx) : [...cur, idx];
+        localStorage.setItem('bb_plans_done', JSON.stringify(planProgress));
+        renderActivePlan();
+      });
+    });
+  }
+
+  $('#copy-active-plan-btn').addEventListener('click', () => {
+    const plan = allPlans.find(p => p.id === openPlanId) || allPlans[0];
+    const txt = `${plan.title} (${plan.badge})\n` + plan.days.map(([t, r], i) => `${i + 1}. ${t} — ${r}`).join('\n');
+    copyText(txt, 'Reading plan copied!');
+  });
+
+  $$('#plan-filter-pills .pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('#plan-filter-pills .pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activePlanFilter = btn.dataset.planCat;
+      renderPlansDirectory();
+    });
+  });
+
+  renderPlansDirectory();
         renderActivePlan();
         $('#active-plan-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
@@ -2206,69 +2257,36 @@
     });
   });
 
-  // Kids Christian songs — lyrics with playable music
+  // Kids Christian songs — lyrics with real, freely-licensed recordings
   const kidsSongs = [
-    { title: 'Jesus Loves Me', ref: 'John 3:16 · classic children’s hymn', tempo: 0.42,
-      lyrics: ['Jesus loves me, this I know,', 'for the Bible tells me so.', 'Little ones to Him belong;', 'they are weak, but He is strong.', '', 'Yes, Jesus loves me!', 'Yes, Jesus loves me!', 'Yes, Jesus loves me!', 'The Bible tells me so.'],
-      notes: 'E4 G4 G4 A4 G4 E4 D4 E4 E4 G4 G4 A4 G4 E4 D4 C4-2 G4 G4 A4 G4 E4 D4 E4 G4 G4 A4 G4 E4 D4 C4-2' },
-    { title: 'This Little Light of Mine', ref: 'Matthew 5:16 · traditional', tempo: 0.36,
-      lyrics: ['This little light of mine,', 'I’m gonna let it shine.', 'This little light of mine,', 'I’m gonna let it shine.', 'This little light of mine,', 'I’m gonna let it shine,', 'let it shine, let it shine, let it shine!'],
-      notes: 'C4 E4 G4 E4 A4 G4 E4 D4 C4 E4 G4 E4 A4 G4 E4 D4 C4 E4 G4 E4 A4 G4 E4 D4 C4 D4 E4 D4 C4-2' },
-    { title: 'He’s Got the Whole World in His Hands', ref: 'Psalm 95:4 · traditional spiritual', tempo: 0.36,
-      lyrics: ['He’s got the whole world in His hands,', 'He’s got the whole world in His hands,', 'He’s got the whole world in His hands,', 'He’s got the whole world in His hands.', '', 'He’s got the little tiny baby in His hands…', 'He’s got you and me, brother, in His hands…', 'He’s got everybody here in His hands…'],
-      notes: 'C4 E4 G4 G4 A4 G4 E4 D4 E4 C4 E4 G4 G4 A4 G4 E4 D4 C4 E4 G4 G4 A4 G4 E4 D4 E4 D4 C4-2' },
-    { title: 'Deep and Wide', ref: 'John 7:38 · traditional', tempo: 0.38,
-      lyrics: ['Deep and wide, deep and wide,', 'there’s a fountain flowing deep and wide.', 'Deep and wide, deep and wide,', 'there’s a fountain flowing deep and wide.'],
-      notes: 'C4 E4 G4 C5 B4 A4 G4 E4 F4 A4 G4 E4 D4 C4-2 C4 E4 G4 C5 B4 A4 G4 E4 F4 A4 G4 E4 D4 C4-2' },
-    { title: 'Jesus Loves the Little Children', ref: 'Matthew 19:14 · classic children’s hymn', tempo: 0.4,
-      lyrics: ['Jesus loves the little children,', 'all the children of the world.', 'Red and yellow, black and white,', 'they are precious in His sight.', 'Jesus loves the little children of the world.'],
-      notes: 'C4 E4 G4 G4 A4 A4 G4 E4 F4 A4 A4 G4 E4 D4 E4 G4 G4 A4 A4 G4 E4 D4 C4-2' },
-    { title: 'Away in a Manger', ref: 'Luke 2:7 · Christmas carol', tempo: 0.46,
-      lyrics: ['Away in a manger, no crib for a bed,', 'the little Lord Jesus laid down His sweet head.', 'The stars in the bright sky looked down where He lay,', 'the little Lord Jesus, asleep on the hay.'],
-      notes: 'C4 F4 F4 G4 A4 G4 F4 E4 F4 G4 A4 B4 A4 G4 F4 E4 D4 F4 F4 G4 A4 G4 F4 E4 D4 C4-2' }
+    { title: 'Jesus Loves Me', ref: 'John 3:16 · classic children’s hymn',
+      audio: 'https://archive.org/download/jamendo-520513/01-2030669-James%20R%20Palmer-Jesus%20Loves%20Me%20This%20I%20Know%20-%20Fun.mp3',
+      credit: 'Sung by James R Palmer · CC BY-NC-ND 3.0',
+      lyrics: ['Jesus loves me, this I know,','for the Bible tells me so.','Little ones to Him belong;','they are weak, but He is strong.','','Yes, Jesus loves me!','Yes, Jesus loves me!','Yes, Jesus loves me!','The Bible tells me so.'] },
+    { title: 'This Little Light of Mine', ref: 'Matthew 5:16 · traditional',
+      audio: 'https://archive.org/download/jamendo-623780/01-2298796-Charlie%20Mosbrook-This%20Little%20Light%20of%20Mine.mp3',
+      credit: 'Sung by Charlie Mosbrook · CC BY-NC-ND 3.0',
+      lyrics: ['This little light of mine,','I’m gonna let it shine.','This little light of mine,','I’m gonna let it shine.','This little light of mine,','I’m gonna let it shine,','let it shine, let it shine, let it shine!'] },
+    { title: 'He’s Got the Whole World in His Hands', ref: 'Psalm 95:4 · traditional spiritual',
+      audio: 'https://archive.org/download/hes-got-the-whole-world-in-his-hands/He%27s%20Got%20the%20Whole%20World%20In%20His%20Hands.mp3',
+      credit: 'Derek Piotr, April & Phil Margera · CC BY-NC-SA 4.0',
+      lyrics: ['He’s got the whole world in His hands,','He’s got the whole world in His hands,','He’s got the whole world in His hands,','He’s got the whole world in His hands.','','He’s got the little tiny baby in His hands…','He’s got you and me, brother, in His hands…','He’s got everybody here in His hands…'] },
+    { title: 'Away in a Manger', ref: 'Luke 2:7 · Christmas carol',
+      audio: 'https://archive.org/download/jamendo-634820/01-2320739-Bobby%20Cole-Away%20in%20a%20Manger%20_Traditional%20Festive%20Christmas%20Holiday%20Music%20Male%20Vocal_.mp3',
+      credit: 'Sung by Bobby Cole · CC BY-NC-ND 3.0',
+      lyrics: ['Away in a manger, no crib for a bed,','the little Lord Jesus laid down His sweet head.','The stars in the bright sky looked down where He lay,','the little Lord Jesus, asleep on the hay.'] },
+    { title: 'Go Tell It on the Mountain', ref: 'Luke 2:10 · traditional spiritual',
+      audio: 'https://archive.org/download/jamendo-466050/01-1908606-lesfm-Go%20Tell%20It%20On%20The%20Mountain.mp3',
+      credit: 'lesfm · CC BY-NC-ND 3.0',
+      lyrics: ['Go tell it on the mountain,','over the hills and everywhere;','go tell it on the mountain,','that Jesus Christ is born!','','While shepherds kept their watching','o’er silent flocks by night,','behold throughout the heavens','there shone a holy light.'] },
+    { title: 'Joy to the World', ref: 'Psalm 98 · Christmas hymn',
+      audio: 'https://archive.org/download/PUBLICDOMAINJoytotheWorld/joytotheworld.mp3',
+      credit: 'Public domain recording · CC BY 2.5',
+      lyrics: ['Joy to the world, the Lord is come!','Let earth receive her King;','let every heart prepare Him room,','and heaven and nature sing,','and heaven and nature sing,','and heaven, and heaven and nature sing.'] }
   ];
-  const NOTE_FREQ = { C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.0, A4:440.0, B4:493.88, C5:523.25, D5:587.33, E5:659.25 };
-  let songCtx = null, songTimer = null, playingSongIdx = -1;
-  function stopSong() {
-    if (songTimer) { clearTimeout(songTimer); songTimer = null; }
-    playingSongIdx = -1;
-    $$('.play-song-btn').forEach(b => { b.textContent = '▶ Play the music'; });
-  }
-  function playSong(idx) {
-    if (playingSongIdx === idx) { stopSong(); return; }
-    stopSong();
-    const song = kidsSongs[idx];
-    songCtx = songCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if (songCtx.state === 'suspended') songCtx.resume();
-    playingSongIdx = idx;
-    const btn = $$('.play-song-btn')[idx];
-    if (btn) btn.textContent = '■ Stop the music';
-    const seq = song.notes.split(' ').map(tok => {
-      const [note, beats] = tok.split('-');
-      return { freq: NOTE_FREQ[note], beats: beats ? Number(beats) : 1 };
-    });
-    let i = 0;
-    const step = () => {
-      if (playingSongIdx !== idx) return;
-      if (i >= seq.length) { stopSong(); return; }
-      const { freq, beats } = seq[i++];
-      const dur = song.tempo * beats;
-      const osc = songCtx.createOscillator();
-      const gain = songCtx.createGain();
-      osc.type = 'triangle'; osc.frequency.value = freq;
-      const t = songCtx.currentTime;
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.22, t + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.95);
-      osc.connect(gain); gain.connect(songCtx.destination);
-      osc.start(t); osc.stop(t + dur);
-      songTimer = setTimeout(step, dur * 1000);
-    };
-    step();
-  }
   const songsEl = $('#kids-songs');
   if (songsEl) {
-    songsEl.innerHTML = kidsSongs.map((song, idx) => `
+    songsEl.innerHTML = kidsSongs.map(song => `
       <article class="story-card">
         <div>
           <span class="badge badge-teal">Kids Christian song</span>
@@ -2276,12 +2294,17 @@
           <p class="muted-meta">${song.ref}</p>
           <p style="white-space:pre-line;line-height:1.7;">${song.lyrics.join('\n')}</p>
         </div>
-        <button type="button" class="btn btn-teal btn-sm play-song-btn" data-song="${idx}">▶ Play the music</button>
+        <audio controls preload="none" style="width:100%;" src="${song.audio}"></audio>
+        <p class="muted-meta">${song.credit} · via Internet Archive</p>
       </article>`).join('');
-    $$('.play-song-btn', songsEl).forEach(btn => {
-      btn.addEventListener('click', () => playSong(Number(btn.dataset.song)));
+    // Only one song plays at a time
+    $$('audio', songsEl).forEach(player => {
+      player.addEventListener('play', () => {
+        $$('audio', songsEl).forEach(other => { if (other !== player) other.pause(); });
+      });
     });
   }
+
 
   renderPlansDirectory();
   renderActivePlan();
