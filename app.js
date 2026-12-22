@@ -113,6 +113,16 @@
       bg: '#f7efd9',
       accent: '#0e223d',
       tag: 'FATHER OF FAITH',
+      url: "https://www.instagram.com/reel/DhLEVlIPlXk/",
+      detail: [
+        "Abraham is called the father of faith — not because his life was easy, but because he kept trusting God through every season of it. This reel shares three reminders from his story for anyone walking by faith today.",
+        "First, trust the Guide, not the map. When God called Abraham to leave his country, he obeyed and went out, not knowing where he was going (Hebrews 11:8; Genesis 12:1–4). Faith does not need the whole route explained — it needs confidence in the One who leads.",
+        "Second, mistakes do not cancel God's promises. Abraham stumbled more than once, yet God's covenant with him stood firm (Genesis 15; Genesis 17). Our detours do not have the final word over God's faithfulness.",
+        "Third, surrender what you love most. On Mount Moriah, Abraham placed Isaac on the altar, trusting that God would provide — and God did, with a ram in the thicket (Genesis 22:1–14). Abraham named the place Jehovah-jireh: the LORD will provide.",
+        "Whatever step of faith is in front of you today, Abraham's life says the same thing three ways: God can be trusted."
+      ],
+      verse: "“By faith Abraham, when he was called to go out into a place which he should after receive for an inheritance, obeyed; and he went out, not knowing whither he went.” — Hebrews 11:8 (KJV)",
+      question: "Which reminder do you need most today — 1. stepping out in faith, 2. grace after mistakes, or 3. surrender?",
       points: [
         '1. Trust the Guide, not the map — Abraham obeyed before knowing where he was going (Hebrews 11:8).',
         '2. Mistakes do not cancel God’s promises — God’s faithfulness outlasted Abraham’s detours.',
@@ -128,6 +138,16 @@
       bg: '#0e223d',
       accent: '#e4ba59',
       tag: 'CHRISTMAS',
+      url: "https://www.instagram.com/reel/DhIflk-Pt5J/",
+      detail: [
+        "Hundreds of years before Bethlehem, God wrote the Christmas story in advance — and kept every single promise. This reel looks at four Old Testament prophecies that were fulfilled in Jesus.",
+        "In the Garden of Eden, after the fall, God promised that the seed of the woman would crush the serpent's head (Genesis 3:15). In the fullness of time, God sent forth His Son, born of a woman (Galatians 4:4).",
+        "Through Isaiah, God promised a virgin-born son called Immanuel — God with us (Isaiah 7:14). Matthew tells us this was fulfilled in Jesus: “they shall call his name Emmanuel, which being interpreted is, God with us” (Matthew 1:22–23).",
+        "Micah named the very town: “But thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel” (Micah 5:2) — and Jesus was born in Bethlehem (Luke 2:4–7).",
+        "And Isaiah saw the child Himself: “For unto us a child is born, unto us a son is given… and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace” (Isaiah 9:6). Christmas is proof that God keeps His word."
+      ],
+      verse: "“For unto us a child is born, unto us a son is given… and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.” — Isaiah 9:6 (KJV)",
+      question: "Which prophecy amazes you most — 1. Genesis 3:15, 2. Isaiah 7:14, 3. Micah 5:2, or 4. Isaiah 9:6?",
       points: [
         'Genesis 3:15 — Promised seed who crushes evil (Galatians 4:4).',
         'Isaiah 7:14 — Virgin-born Immanuel, God with us (Matthew 1:23).',
@@ -144,6 +164,15 @@
       bg: '#144c63',
       accent: '#f7d58b',
       tag: 'HE PARTED IT',
+      url: "https://www.instagram.com/reel/DhDc5syv-jt/",
+      detail: [
+        "Stop praying only for God to remove the sea — sometimes the miracle is watching Him walk you through it. This reel is for anyone standing between a problem behind them and an impossible sea in front of them.",
+        "Israel stood trapped: Pharaoh's army behind, the Red Sea ahead. Moses told the people, “Fear ye not, stand still, and see the salvation of the LORD” (Exodus 14:13). Then God parted the waters, and Israel walked through on dry ground (Exodus 14:21–22).",
+        "God did not airlift them over the sea. He made a road through the middle of it — and the very waters that threatened them became the place of their deliverance.",
+        "The same God promises, “Behold, I will do a new thing… I will even make a way in the wilderness, and rivers in the desert” (Isaiah 43:19). Your sea is not the end of your story."
+      ],
+      verse: "“Fear ye not, stand still, and see the salvation of the LORD, which he will shew to you to day.” — Exodus 14:13 (KJV)",
+      question: "What sea are you facing — 1. fear, 2. waiting, 3. a closed door, or 4. something else?",
       points: [
         'Sometimes God does not remove the sea — He parts it so you walk through on dry ground.',
         'Stand still and see the salvation of the LORD (Exodus 14:13).'
@@ -158,6 +187,15 @@
       bg: '#5c3c1e',
       accent: '#f3d085',
       tag: '8 LESSONS',
+      url: "https://www.instagram.com/reel/Dg-TRBSPxem/",
+      detail: [
+        "Moses told God he wasn't qualified — and still led a nation to freedom. This reel shares eight lessons from Moses for anyone who feels too weak, too slow of speech, or too ordinary for what God is asking.",
+        "At the burning bush, Moses argued with God: “Who am I, that I should go unto Pharaoh?” God's answer was not a list of Moses' strengths, but a promise: “Certainly I will be with thee” (Exodus 3:11–12). God's presence, not our résumé, is the qualification.",
+        "God asked Moses, “What is that in thine hand?” (Exodus 4:2). A simple shepherd's staff, surrendered to God, became the instrument of miracles. God loves to use ordinary things placed in His hands.",
+        "Moses' story also teaches persistence through setbacks, intercession for others, and finishing well even when we only see the promise from a distance (Deuteronomy 34:1–5). Feeling unqualified is often exactly where God's calling begins."
+      ],
+      verse: "“And he said, Certainly I will be with thee.” — Exodus 3:12 (KJV)",
+      question: "Which lesson do you need — 1. God is with me, 2. use what is in my hand, 3. don't give up, or 4. pray for others?",
       points: [
         'God calls ordinary, reluctant people and says “Certainly I will be with thee” (Exodus 3:12).',
         'What is in your hand? God uses simple staff-sized obedience.'
@@ -172,6 +210,15 @@
       bg: '#1b3554',
       accent: '#e4ba59',
       tag: "GOD'S TIMING",
+      url: "https://www.instagram.com/reel/Dg0ACK6Pk9f/",
+      detail: [
+        "Different people. Different seasons. Same faithful God. This reel looks at six waiting stories in the Bible — Abraham, Hannah, Joseph, David, Daniel and Ruth — and the God who kept every promise in His time.",
+        "Abraham waited decades for Isaac. Hannah wept and prayed for a child before Samuel was born (1 Samuel 1). Joseph waited through pit and prison. David was anointed king long before he wore the crown. Daniel waited in exile, and Ruth waited in loss before redemption came.",
+        "None of their waiting seasons were wasted. God was preparing people, places and timing that they could not see — and He was faithful in every single story.",
+        "If you are waiting today, you are in good company. “I wait for the LORD, my soul doth wait, and in his word do I hope” (Psalm 130:5). Delay is not denial when God is the one keeping the calendar."
+      ],
+      verse: "“I wait for the LORD, my soul doth wait, and in his word do I hope.” — Psalm 130:5 (KJV)",
+      question: "Which waiting story speaks to you — 1. Abraham, 2. Hannah, 3. Joseph, 4. David, 5. Daniel, or 6. Ruth?",
       points: [
         'Abraham, Hannah, Joseph, David, Daniel, Ruth — six waiting seasons, one covenant-keeping God.',
         '“I wait for the LORD, my soul doth wait, and in his word do I hope.” (Psalm 130:5)'
@@ -186,6 +233,15 @@
       bg: '#f2ead9',
       accent: '#c45531',
       tag: 'JESUS MIRACLES',
+      url: "https://www.instagram.com/reel/Dg0AHnzvO18/",
+      detail: [
+        "He didn't stop doing miracles when the Gospels ended. The same Jesus who calmed storms, healed the sick and raised the dead is alive and at work today.",
+        "In the Gospels, Jesus saw people with compassion before He acted with power. He saw the widow, the leper, the blind and the broken — and He restored them. He still sees, He still acts, He still restores.",
+        "“Jesus Christ the same yesterday, and to day, and for ever” (Hebrews 13:8). His character has not changed, His power has not faded, and His heart toward you has not cooled.",
+        "Bring Him the need you have been carrying quietly. The Jesus of the Bible is the Jesus of today."
+      ],
+      verse: "“Jesus Christ the same yesterday, and to day, and for ever.” — Hebrews 13:8 (KJV)",
+      question: "What miracle are you trusting Jesus for — 1. healing, 2. provision, 3. restoration, or 4. a breakthrough?",
       points: [
         'He saw the need with compassion, showed His power in love, and brought lasting hope.',
         'Jesus Christ the same yesterday, and to day, and for ever (Hebrews 13:8).'
@@ -200,6 +256,15 @@
       bg: '#18304d',
       accent: '#e4ba59',
       tag: 'PIT → PALACE',
+      url: "https://www.instagram.com/reel/Dgu2eymPDCS/",
+      detail: [
+        "Send this to someone stuck in a waiting season: what looks like a delay is never a denial with God. Joseph's story moves from promise to pit, prison, pause — and finally palace.",
+        "Joseph received dreams from God as a young man (Genesis 37), then was sold by his brothers, falsely accused, and forgotten in prison. Even the cupbearer he helped forgot him for two full years (Genesis 40:23; 41:1).",
+        "But God was using every hidden year to prepare character strong enough for the calling. When Pharaoh dreamed, Joseph was ready — and in one day he moved from prison to palace (Genesis 41).",
+        "Joseph could later say, “Ye thought evil against me; but God meant it unto good” (Genesis 50:20). Your forgotten pause may be God's preparation room."
+      ],
+      verse: "“But as for you, ye thought evil against me; but God meant it unto good.” — Genesis 50:20 (KJV)",
+      question: "Where are you right now — 1. the promise, 2. the pit, 3. the pause, or 4. the palace?",
       points: [
         'Promise → Pit → Prison → Pause → Palace.',
         'God used every hidden year to prepare character strong enough for the calling.'
@@ -214,6 +279,15 @@
       bg: '#13463d',
       accent: '#f0c76e',
       tag: 'GALATIANS 5:22',
+      url: "https://www.instagram.com/reel/Dgps4ODPBdy/",
+      detail: [
+        "Be honest — out of all nine fruits of the Spirit, which one is God stretching in you the most right now? Paul lists them in Galatians 5:22–23: love, joy, peace, longsuffering, gentleness, goodness, faith, meekness and temperance.",
+        "These are called the fruit of the Spirit, not the works of the flesh — they grow as we abide in Christ and walk in the Spirit, not by straining in our own strength (Galatians 5:16, 25).",
+        "Notice it is one fruit with nine flavours: the Spirit produces the whole character of Jesus in us, not just the parts we find easy. The fruit we lack most often shows where God is pruning and growing us.",
+        "Against such there is no law. Ask the Holy Spirit today to grow His fruit in the exact place you feel weakest."
+      ],
+      verse: "“But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance: against such there is no law.” — Galatians 5:22–23 (KJV)",
+      question: "Which fruit is God growing in you — love, joy, peace, patience, gentleness, goodness, faith, meekness, or self-control?",
       points: [
         'Love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance — nine facets of one Spirit-filled life.'
       ]
@@ -227,6 +301,15 @@
       bg: '#123a31',
       accent: '#e4ba59',
       tag: 'STUDY CHART',
+      url: "https://www.instagram.com/reel/DgkjUxwvrjT/",
+      detail: [
+        "All apostles were disciples — but not all disciples were apostles. This study reel explains the difference between two words we often use as if they mean the same thing.",
+        "A disciple (Greek: mathetes) is a learner — a follower who sits at the feet of a teacher and becomes like him. Jesus called many disciples, and His final commission was to make disciples of all nations (Matthew 28:19).",
+        "An apostle (Greek: apostolos) is one who is sent out — a commissioned messenger. Jesus chose twelve apostles from among His disciples and sent them to preach and heal (Luke 6:13; Mark 3:14).",
+        "Every believer is called to be a disciple first: learning, following, obeying. From that place of following, God sends us out with His message. Which one are you growing in today?"
+      ],
+      verse: "“And when it was day, he called unto him his disciples: and of them he chose twelve, whom also he named apostles.” — Luke 6:13 (KJV)",
+      question: "Did you know the difference — 1. yes, clearly, 2. roughly, or 3. this is new to me?",
       points: [
         'Disciple (mathetes): a learner/follower of Jesus.',
         'Apostle (apostolos): a sent-out messenger commissioned by Christ.'
@@ -241,6 +324,15 @@
       bg: '#233044',
       accent: '#e4ba59',
       tag: '12 + PAUL',
+      url: "https://www.instagram.com/reel/DgfZwHEPf1F/",
+      detail: [
+        "Jesus didn't pick flawless people — He picked doubters, hotheads and quiet servants. This reel looks at the twelve apostles, and Paul, and the lessons their ordinary lives teach us.",
+        "Peter was impulsive, Thomas doubted, Matthew was a tax collector, Simon was a zealot, and James and John wanted fire from heaven. Yet Jesus called them, trained them, and changed the world through them.",
+        "Paul, who once persecuted the church, became the apostle to the Gentiles by grace (1 Corinthians 15:9–10). If God could use them, He can use you.",
+        "Grace does not look for perfect people; it makes ordinary followers bold. Your background is not a barrier to God's calling."
+      ],
+      verse: "“But by the grace of God I am what I am: and his grace which was bestowed upon me was not in vain.” — 1 Corinthians 15:10 (KJV)",
+      question: "Which follower do you relate to — 1. Peter, 2. Thomas, 3. Matthew, 4. John, or 5. Paul?",
       points: [
         'Jesus chose fishermen, tax collectors, doubters, and zealots — reminding us grace makes ordinary followers bold.'
       ]
@@ -254,6 +346,15 @@
       bg: '#281d38',
       accent: '#f3cf7a',
       tag: 'KEEP PRAYING',
+      url: "https://www.instagram.com/reel/DgaQKFFvKEF/",
+      detail: [
+        "If you've been tempted to stop praying lately, pause and read all nine of these. God still answers prayer — and Scripture is full of witnesses.",
+        "Elijah prayed and rain stopped and started (James 5:17–18). Hannah prayed through tears and received Samuel (1 Samuel 1). Hezekiah prayed and God added fifteen years to his life (2 Kings 20). Daniel prayed and angels were sent (Daniel 10).",
+        "The early church prayed and prison doors opened for Peter (Acts 12). Paul prayed and sang in prison, and an earthquake set captives free (Acts 16). Again and again, prayer moved what people could not.",
+        "Your whispered prayer is heard by the same God. Do not stop now — the answer may be closer than you think."
+      ],
+      verse: "“The effectual fervent prayer of a righteous man availeth much.” — James 5:16 (KJV)",
+      question: "Which prayer story encourages you — 1. Elijah, 2. Hannah, 3. Hezekiah, 4. Daniel, or 5. the early church?",
       points: [
         'Elijah, Hannah, Hezekiah, Daniel, Paul, the Early Church — nine witnesses that God hears every whispered prayer.'
       ]
@@ -267,6 +368,15 @@
       bg: '#0e223d',
       accent: '#ffffff',
       tag: 'BLESSING',
+      url: "https://www.instagram.com/reel/DgY5oD5yzBQ/",
+      detail: [
+        "Hello, December! A new month, and the month we celebrate the greatest gift ever given — Emmanuel, God with us.",
+        "December can be busy and noisy, but it is also an invitation to slow down and wonder again at the manger: God became flesh and dwelt among us (John 1:14).",
+        "May this month bring quiet wonder, peace around your family table, and fresh awe at Jesus — the reason for the season. May your home be filled with His presence and your heart with His peace.",
+        "“For unto you is born this day in the city of David a Saviour, which is Christ the Lord” (Luke 2:11). Merry Christmas from Bible Buddies!"
+      ],
+      verse: "“For unto you is born this day in the city of David a Saviour, which is Christ the Lord.” — Luke 2:11 (KJV)",
+      question: "What are you praying for this December — 1. peace, 2. family, 3. healing, or 4. a fresh start?",
       points: [
         'May December bring quiet wonder, peace around your family table, and fresh awe at Emmanuel — God with us.'
       ]
