@@ -1574,3 +1574,5 @@ h1,h2,h3{position:relative}
 h1::after,h2::after{content:"❄";position:absolute;margin-left:10px;font-size:.55em;color:#bfe3ff;text-shadow:0 0 8px rgba(150,205,255,.9);animation:snow-twinkle 2.6s ease-in-out infinite}
 @keyframes snow-twinkle{0%,100%{opacity:.45;transform:translateY(0) rotate(0deg)}50%{opacity:1;transform:translateY(3px) rotate(25deg)}}
 @media (prefers-reduced-motion:reduce){.snowfall{display:none}h1::after,h2::after{animation:none}}
+.spotlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:820px){.spotlight-grid{grid-template-columns:1fr}}
