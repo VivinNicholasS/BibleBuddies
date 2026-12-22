@@ -1599,17 +1599,58 @@
     });
   });
 
-  // Kids Memory Verse
-  const memVerseRaw = 'I can do all things through Christ which strengtheneth me.';
+  // Kids Memory Verse — a new verse every day
+  const kidsVerses = [
+    ['I can do all things through Christ which strengtheneth me.','PHILIPPIANS 4:13','Jesus gives us strength for hard things, one step at a time.','say it before school, practice or a tricky task.'],
+    ['Thy word is a lamp unto my feet, and a light unto my path.','PSALM 119:105','God’s Word shows us where to walk, like a torch in the dark.','say it when you need to make a good choice.'],
+    ['Be strong and of a good courage; be not afraid.','JOSHUA 1:9','God is with you wherever you go, so you can be brave.','say it when something feels scary.'],
+    ['The LORD is my shepherd; I shall not want.','PSALM 23:1','Jesus looks after us like a shepherd looks after his sheep.','say it at bedtime and rest.'],
+    ['Rejoice in the Lord alway: and again I say, Rejoice.','PHILIPPIANS 4:4','We can be glad because God loves us, every day.','say it with a big smile this morning.'],
+    ['Let all that ye do be done with love.','1 CORINTHIANS 16:14','Everything we do can show God’s love to others.','say it before helping someone today.'],
+    ['God is our refuge and strength, a very present help in trouble.','PSALM 46:1','God is our safe place and He is always near.','say it when you feel worried.'],
+    ['Trust in the LORD with all thine heart.','PROVERBS 3:5','We can trust God completely, even when we don’t understand.','say it when plans change.'],
+    ['For God so loved the world, that he gave his only begotten Son.','JOHN 3:16','God loved us so much that He sent Jesus for us.','say it and thank God for Jesus.'],
+    ['I will praise thee; for I am fearfully and wonderfully made.','PSALM 139:14','God made you carefully and wonderfully — on purpose!','say it looking in the mirror.'],
+    ['Be ye kind one to another, tenderhearted, forgiving one another.','EPHESIANS 4:32','Kind hearts and quick forgiveness make families happy.','say it before you speak to a friend.'],
+    ['The heavens declare the glory of God.','PSALM 19:1','The sky itself tells everyone how great God is.','say it when you look up at the sky.'],
+    ['Jesus said, Suffer little children to come unto me.','MATTHEW 19:14','Jesus welcomes children — He loves to have you near.','say it when you pray today.'],
+    ['Give thanks unto the LORD; for he is good.','PSALM 107:1','God is good, and His love never ends.','name three things to thank God for.'],
+    ['Let your light so shine before men.','MATTHEW 5:16','Your good deeds can shine like a light for Jesus.','do one shining good deed today.'],
+    ['The fruit of the Spirit is love, joy, peace.','GALATIANS 5:22','God’s Spirit grows good fruit in our hearts.','ask God to grow one fruit in you.'],
+    ['Cast thy burden upon the LORD, and he shall sustain thee.','PSALM 55:22','Give your worries to God — He will carry you.','tell God one worry in prayer.'],
+    ['He hath made every thing beautiful in his time.','ECCLESIASTES 3:11','God makes things beautiful at just the right time.','say it while you wait for something.'],
+    ['Lo, I am with you alway, even unto the end of the world.','MATTHEW 28:20','Jesus promises to be with us always — never alone!','say it when you go somewhere new.'],
+    ['Sing unto the LORD a new song.','PSALM 96:1','God loves to hear us sing to Him with joy.','sing your favourite worship song today.'],
+    ['Children, obey your parents in the Lord: for this is right.','EPHESIANS 6:1','Obeying Mum and Dad pleases God.','obey quickly and cheerfully today.'],
+    ['The LORD bless thee, and keep thee.','NUMBERS 6:24','God watches over you and keeps you safe.','say it as a blessing over your family.'],
+    ['Faith is the substance of things hoped for.','HEBREWS 11:1','Faith trusts God for things we cannot see yet.','trust God for one unseen thing today.'],
+    ['Pray without ceasing.','1 THESSALONIANS 5:17','We can talk to God all day, anywhere.','pray at three different times today.'],
+    ['Let every thing that hath breath praise the LORD.','PSALM 150:6','Everything that breathes can praise God — that’s you!','praise God out loud right now.'],
+    ['God is love; and he that dwelleth in love dwelleth in God.','1 JOHN 4:16','God is love, and His love lives in us.','show love to someone who needs it.'],
+    ['Wait on the LORD: be of good courage.','PSALM 27:14','Waiting with courage — God will strengthen your heart.','wait patiently without complaining today.'],
+    ['I am the good shepherd: the good shepherd giveth his life for the sheep.','JOHN 10:11','Jesus, our Good Shepherd, gave His life for us.','thank Jesus for loving you that much.'],
+    ['Be still, and know that I am God.','PSALM 46:10','Quiet hearts remember that God is in control.','sit still and think about God for one minute.'],
+    ['The joy of the LORD is your strength.','NEHEMIAH 8:10','God’s joy makes us strong inside.','share your joy with someone sad today.'],
+    ['For unto you is born this day a Saviour, which is Christ the Lord.','LUKE 2:11','Jesus the Saviour was born for you — good news of great joy!','tell someone the good news today.']
+  ];
+  function dayOfYear(d) { return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000); }
+  const todayKidsVerse = kidsVerses[(dayOfYear(new Date()) - 1) % kidsVerses.length];
+  const memVerseRaw = todayKidsVerse[0];
   const memWords = memVerseRaw.split(' ');
+  const memBadge = $('#memory-verse-badge');
+  if (memBadge) memBadge.textContent = 'TODAY · ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }).toUpperCase() + ' · NEW VERSE EVERY DAY';
+  const memRef = $('#memory-verse-ref'); if (memRef) memRef.textContent = todayKidsVerse[1] + ' · KJV';
+  const memNote = $('#memory-verse-note'); if (memNote) memNote.innerHTML = '<strong>What it means:</strong> ' + todayKidsVerse[2];
+  const memChallenge = $('#memory-verse-challenge'); if (memChallenge) memChallenge.innerHTML = '<strong>Challenge:</strong> ' + todayKidsVerse[3];
   function renderMemoryWords(hidePercent) {
     const countToHide = Math.floor((memWords.length * hidePercent) / 100);
-    const order = [2, 6, 8, 1, 4, 7, 3, 5, 9, 0];
+    const order = memWords.map((_, i) => (i * 7 + 3) % memWords.length);
     const hiddenSet = new Set(order.slice(0, countToHide));
     $('#memory-verse-words').innerHTML = '“' + memWords.map((w, i) =>
       hiddenSet.has(i) ? `<span class="word-blank" aria-hidden="true">${w}</span>` : w
     ).join(' ') + '”';
   }
+  renderMemoryWords(0);
 
   $$('#kids-memory [data-hide-level]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1620,7 +1661,7 @@
   });
 
   $('#copy-memory-verse-btn').addEventListener('click', () => {
-    copyText(`“${memVerseRaw}” — Philippians 4:13 (KJV)`, 'Memory verse copied!');
+    copyText(`“${memVerseRaw}” — ${todayKidsVerse[1]} (KJV)`, 'Memory verse copied!');
   });
 
   // Kids Quiz
@@ -1723,11 +1764,85 @@
     });
   });
 
-  $$('#noah-ark-svg .paintable').forEach(shape => {
-    shape.addEventListener('click', () => {
-      shape.setAttribute('fill', activeColour.hex);
+  // A new colouring picture every day
+  const P = 'class="paintable" data-default="#ffffff" fill="#ffffff" stroke="#132238" stroke-width="2.4"';
+  const colouringScenes = [
+    { title: "Colour Noah's ark & the rainbow", quote: '“I do set my bow in the cloud...” — Genesis 9:13. The rainbow is God’s promise sign.', svg: null },
+    { title: 'Colour God’s creation', quote: '“In the beginning God created the heaven and the earth.” — Genesis 1:1', svg: `
+      <rect class="paintable" data-default="#f2f7fd" x="0" y="0" width="640" height="420" fill="#f2f7fd" stroke="#132238" stroke-width="2"/>
+      <circle ${P} cx="110" cy="90" r="48"/><circle ${P} cx="530" cy="80" r="30"/>
+      <path ${P} d="M250 110 C230 110 220 92 232 80 C228 62 250 50 266 60 C280 44 308 50 314 70 C334 72 340 98 322 110 Z"/>
+      <path ${P} d="M0 330 Q160 270 320 330 T640 330 V420 H0 Z"/>
+      <path ${P} d="M300 340 L320 240 L340 340 Z"/><circle ${P} cx="320" cy="205" r="55"/>
+      <circle ${P} cx="150" cy="345" r="16"/><circle ${P} cx="480" cy="350" r="16"/><circle ${P} cx="540" cy="330" r="13"/>
+      <path ${P} d="M90 220 q18 -18 36 0 q18 -18 36 0 l-8 14 h-56 Z"/><path ${P} d="M430 190 q16 -16 32 0 q16 -16 32 0 l-7 12 h-50 Z"/>` },
+    { title: 'Colour David & Goliath', quote: '“The battle is the LORD’s.” — 1 Samuel 17:47. God gives courage to the small!', svg: `
+      <rect class="paintable" data-default="#f2f7fd" x="0" y="0" width="640" height="420" fill="#f2f7fd" stroke="#132238" stroke-width="2"/>
+      <circle ${P} cx="560" cy="70" r="38"/>
+      <path ${P} d="M0 350 Q180 300 360 350 T640 350 V420 H0 Z"/>
+      <circle ${P} cx="180" cy="270" r="26"/><path ${P} d="M150 350 L160 296 H200 L210 350 Z"/>
+      <path ${P} d="M205 310 L262 272 L270 284 L216 326 Z"/><circle ${P} cx="282" cy="262" r="13"/>
+      <circle ${P} cx="470" cy="150" r="42"/><path ${P} d="M415 350 L430 192 H510 L525 350 Z"/>
+      <path ${P} d="M425 230 L350 290 L362 308 L438 256 Z"/><path ${P} d="M512 230 L575 300 L558 314 L500 254 Z"/>
+      <rect ${P} x="428" y="108" width="84" height="22" rx="8"/>` },
+    { title: 'Colour Jonah & the big fish', quote: '“Now the LORD had prepared a great fish to swallow up Jonah.” — Jonah 1:17', svg: `
+      <rect class="paintable" data-default="#e6f2fa" x="0" y="0" width="640" height="420" fill="#e6f2fa" stroke="#132238" stroke-width="2"/>
+      <path ${P} d="M0 90 Q40 70 80 90 T160 90 T240 90 T320 90 T400 90 T480 90 T560 90 T640 90 V0 H0 Z"/>
+      <path ${P} d="M90 260 C170 160 420 150 520 250 C420 350 170 360 90 260 Z"/>
+      <path ${P} d="M520 250 L600 185 L592 250 L600 315 Z"/>
+      <circle cx="185" cy="238" r="9" fill="#132238"/>
+      <path ${P} d="M300 300 C330 335 390 335 415 300 C390 322 330 322 300 300 Z"/>
+      <circle ${P} cx="140" cy="140" r="14"/><circle ${P} cx="480" cy="130" r="18"/><circle ${P} cx="530" cy="165" r="11"/>
+      <path ${P} d="M0 385 Q40 365 80 385 T160 385 T240 385 T320 385 T400 385 T480 385 T560 385 T640 385 V420 H0 Z"/>` },
+    { title: 'Colour baby Jesus in the manger', quote: '“For unto you is born this day a Saviour, which is Christ the Lord.” — Luke 2:11', svg: `
+      <rect class="paintable" data-default="#f7efd9" x="0" y="0" width="640" height="420" fill="#f7efd9" stroke="#132238" stroke-width="2"/>
+      <path ${P} d="M320 40 l14 34 37 3 -28 24 9 36 -32 -20 -32 20 9 -36 -28 -24 37 -3 Z"/>
+      <path ${P} d="M120 190 L320 110 L520 190 L495 190 L320 132 L145 190 Z"/>
+      <rect ${P} x="170" y="190" width="26" height="170"/><rect ${P} x="444" y="190" width="26" height="170"/>
+      <path ${P} d="M215 300 H425 L400 360 H240 Z"/>
+      <path ${P} d="M240 360 L225 395 M400 360 L415 395" stroke-width="7"/>
+      <circle ${P} cx="320" cy="272" r="34"/>
+      <path ${P} d="M255 300 C285 272 355 272 385 300 C350 318 290 318 255 300 Z"/>
+      <circle ${P} cx="130" cy="330" r="26"/><circle ${P} cx="515" cy="330" r="26"/>` },
+    { title: 'Colour Moses & the Red Sea', quote: '“Fear ye not, stand still, and see the salvation of the LORD.” — Exodus 14:13', svg: `
+      <rect class="paintable" data-default="#f2f7fd" x="0" y="0" width="640" height="420" fill="#f2f7fd" stroke="#132238" stroke-width="2"/>
+      <circle ${P} cx="320" cy="70" r="36"/>
+      <path ${P} d="M0 420 V150 C70 120 130 150 150 220 C165 280 150 350 190 420 Z"/>
+      <path ${P} d="M640 420 V150 C570 120 510 150 490 220 C475 280 490 350 450 420 Z"/>
+      <path ${P} d="M190 420 C240 360 400 360 450 420 Z"/>
+      <circle ${P} cx="320" cy="250" r="24"/><path ${P} d="M292 360 L300 274 H340 L348 360 Z"/>
+      <path ${P} d="M340 285 L410 215 L420 226 L352 300 Z"/>
+      <rect ${P} x="408" y="180" width="12" height="180" rx="6"/>` },
+    { title: 'Colour Daniel & the lions', quote: '“My God hath sent his angel, and hath shut the lions’ mouths.” — Daniel 6:22', svg: `
+      <rect class="paintable" data-default="#f7efd9" x="0" y="0" width="640" height="420" fill="#f7efd9" stroke="#132238" stroke-width="2"/>
+      <path ${P} d="M0 360 Q320 320 640 360 V420 H0 Z"/>
+      <circle ${P} cx="320" cy="215" r="26"/><path ${P} d="M292 360 L300 241 H340 L348 360 Z"/>
+      <path ${P} d="M300 265 L255 300 L266 314 L306 286 Z"/><path ${P} d="M340 265 L385 300 L374 314 L334 286 Z"/>
+      <circle ${P} cx="150" cy="300" r="52"/><circle ${P} cx="150" cy="300" r="34"/>
+      <path ${P} d="M185 330 L265 345 L260 368 L180 358 Z"/>
+      <circle ${P} cx="500" cy="305" r="46"/><circle ${P} cx="500" cy="305" r="29"/>
+      <path ${P} d="M468 335 L395 350 L400 372 L472 362 Z"/>
+      <circle cx="138" cy="292" r="4" fill="#132238"/><circle cx="162" cy="292" r="4" fill="#132238"/>
+      <circle cx="490" cy="298" r="4" fill="#132238"/><circle cx="512" cy="298" r="4" fill="#132238"/>` }
+  ];
+  const arkSvgEl = $('#noah-ark-svg');
+  colouringScenes[0].svg = arkSvgEl.innerHTML;
+  const todayScene = colouringScenes[(dayOfYear(new Date()) - 1) % colouringScenes.length];
+  arkSvgEl.innerHTML = todayScene.svg;
+  arkSvgEl.setAttribute('aria-label', todayScene.title + ' — interactive colouring picture');
+  const colTitle = $('#colouring-title'); if (colTitle) colTitle.textContent = todayScene.title;
+  const colQuote = $('#colouring-quote'); if (colQuote) colQuote.textContent = todayScene.quote;
+  const colBadge = $('#colouring-badge');
+  if (colBadge) colBadge.textContent = 'COLOURING TIME · TODAY · NEW PICTURE EVERY DAY';
+
+  function bindPaintable() {
+    $$('#noah-ark-svg .paintable').forEach(shape => {
+      shape.addEventListener('click', () => {
+        shape.setAttribute('fill', activeColour.hex);
+      });
     });
-  });
+  }
+  bindPaintable();
 
   $('#reset-ark-btn').addEventListener('click', () => {
     $$('#noah-ark-svg .paintable').forEach(shape => {
