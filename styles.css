@@ -649,8 +649,8 @@ h3 {
 
 .reels-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
 }
 
 .reel-card {
@@ -1525,3 +1525,9 @@ h3 {
 html, body {
   overflow-x: clip;
 }
+
+.day-chip{font:inherit;color:inherit;text-align:center;cursor:pointer}
+.day-chip:disabled{opacity:.45;cursor:not-allowed}
+.day-chip.today{outline:2px solid var(--gold);background:rgba(228,186,89,.16)}
+.day-chip.today strong{color:var(--gold)}
+.kids-day-detail{margin:18px 0 4px;padding:20px 22px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface)}
