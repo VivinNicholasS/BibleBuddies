@@ -1895,15 +1895,15 @@
 
   // Family Tree
   const familyLine = [
-    { name: 'Adam', ref: 'Genesis 2–3', text: 'The first man, formed by God in His image. Right after the fall, God promised a descendant of Eve would defeat evil (Genesis 3:15).' },
-    { name: 'Noah', ref: 'Genesis 6–9', text: 'Preserved through the flood in faith, carrying forward the promised family line with a rainbow covenant.' },
-    { name: 'Abraham', ref: 'Genesis 12:1–3', text: 'Called out in faith with God’s covenant promise: “In thee shall all families of the earth be blessed.”' },
-    { name: 'Isaac', ref: 'Genesis 21–22', text: 'The child of promise born in Abraham and Sarah’s old age — a reminder that nothing is too hard for the Lord.' },
-    { name: 'Jacob', ref: 'Genesis 28 · 35', text: 'Renamed Israel; father of the twelve tribes through whom God shaped His covenant nation.' },
-    { name: 'Judah', ref: 'Genesis 49:10', text: 'Received the royal promise: “The sceptre shall not depart from Judah” — the tribe of King David and Jesus.' },
-    { name: 'David', ref: '2 Samuel 7:12–16', text: 'Shepherd boy turned king, promised an everlasting throne and a righteous kingdom that will never end.' },
-    { name: 'Mary & Joseph', ref: 'Matthew 1 · Luke 1–2', text: 'Faithful descendants of David in Nazareth, called to raise the promised Messiah in humble obedience.' },
-    { name: 'Jesus', ref: 'Luke 2:11', text: 'The promised descendant of Adam, Abraham, Judah and David — born in Bethlehem, announced to shepherds: “A Saviour, which is Christ the Lord.” Every promise, kept.' }
+    { name: 'Adam', ref: 'Genesis 2–3', text: 'The first man, formed by God in His image. Right after the fall, God promised a descendant of Eve would defeat evil (Genesis 3:15).', family: [{label:'Wife', value:'Eve — “the mother of all living” (Genesis 3:20)'}, {label:'Children', value:'Cain, Abel and Seth, and other sons and daughters (Genesis 4:1–2; 5:4)'}, {label:'Line continues through', value:'Seth → Enosh → … → Noah (Genesis 5)'}] },
+    { name: 'Noah', ref: 'Genesis 6–9', text: 'Preserved through the flood in faith, carrying forward the promised family line with a rainbow covenant.', family: [{label:'Wife', value:'His wife, who entered the ark with him (Genesis 7:13)'}, {label:'Children', value:'Shem, Ham and Japheth (Genesis 6:10)'}, {label:'Line continues through', value:'Shem → … → Abraham (Genesis 11:10–26)'}] },
+    { name: 'Abraham', ref: 'Genesis 12:1–3', text: 'Called out in faith with God’s covenant promise: “In thee shall all families of the earth be blessed.”', family: [{label:'Wife', value:'Sarah (Genesis 11:29)'}, {label:'Children', value:'Ishmael (by Hagar, Genesis 16) and Isaac, the child of promise (Genesis 21)'}, {label:'Line continues through', value:'Isaac (Genesis 17:19)'}] },
+    { name: 'Isaac', ref: 'Genesis 21–22', text: 'The child of promise born in Abraham and Sarah’s old age — a reminder that nothing is too hard for the Lord.', family: [{label:'Parents', value:'Abraham and Sarah (Genesis 21:1–3)'}, {label:'Wife', value:'Rebekah (Genesis 24)'}, {label:'Children', value:'Twin sons Esau and Jacob (Genesis 25:24–26)'}, {label:'Line continues through', value:'Jacob (Genesis 28)'}] },
+    { name: 'Jacob', ref: 'Genesis 28 · 35', text: 'Renamed Israel; father of the twelve tribes through whom God shaped His covenant nation.', family: [{label:'Parents', value:'Isaac and Rebekah'}, {label:'Wives', value:'Leah and Rachel (Genesis 29)'}, {label:'Children', value:'Twelve sons — Reuben, Simeon, Levi, Judah, Dan, Naphtali, Gad, Asher, Issachar, Zebulun, Joseph and Benjamin — and a daughter, Dinah (Genesis 35:23–26)'}, {label:'Line continues through', value:'Judah (Genesis 49:10)'}] },
+    { name: 'Judah', ref: 'Genesis 49:10', text: 'Received the royal promise: “The sceptre shall not depart from Judah” — the tribe of King David and Jesus.', family: [{label:'Parents', value:'Jacob and Leah (Genesis 29:35)'}, {label:'Children', value:'Er, Onan and Shelah; and Perez and Zerah by Tamar (Genesis 38)'}, {label:'Line continues through', value:'Perez → Hezron → … → Boaz → Obed → Jesse → David (Ruth 4:18–22)'}] },
+    { name: 'David', ref: '2 Samuel 7:12–16', text: 'Shepherd boy turned king, promised an everlasting throne and a righteous kingdom that will never end.', family: [{label:'Father', value:'Jesse of Bethlehem (1 Samuel 16)'}, {label:'Wives', value:'Including Michal, Abigail and Bathsheba (2 Samuel 3; 11)'}, {label:'Children', value:'Many sons and daughters, including Amnon, Absalom and Solomon (2 Samuel 3:2–5; 5:14)'}, {label:'Line continues through', value:'Solomon and the kings of Judah down to Joseph (Matthew 1:6–16)'}] },
+    { name: 'Mary & Joseph', ref: 'Matthew 1 · Luke 1–2', text: 'Faithful descendants of David in Nazareth, called to raise the promised Messiah in humble obedience.', family: [{label:'Joseph', value:'Descendant of David; son of Jacob (Matthew 1:16)'}, {label:'Mary', value:'Found favour with God; cousin of Elizabeth (Luke 1:28–36)'}, {label:'Children', value:'Jesus, and later James, Joses, Simon, Judas and sisters (Matthew 13:55–56)'}] },
+    { name: 'Jesus', ref: 'Luke 2:11', text: 'The promised descendant of Adam, Abraham, Judah and David — born in Bethlehem, announced to shepherds: “A Saviour, which is Christ the Lord.” Every promise, kept.', family: [{label:'Mother', value:'Mary (Luke 1:31)'}, {label:'Earthly father', value:'Joseph, of the house of David (Luke 2:4)'}, {label:'Family', value:'Brothers James, Joses, Simon and Judas, and sisters (Matthew 13:55–56)'}, {label:'Promise', value:'Descendant of Adam, Abraham, Judah and David — every promise kept (Luke 2:11)'}] }
   ];
 
   let activeTreeIdx = familyLine.length - 1;
@@ -1918,7 +1918,8 @@
     $('#family-tree-detail').innerHTML = `
       <span class="badge badge-gold">${cur.ref}</span>
       <h3 style="font-size:1.5rem;color:var(--heading);">${cur.name}</h3>
-      <p style="margin:0;color:var(--muted);font-size:15.5px;">${cur.text}</p>
+      <p style="margin:0 0 16px;color:var(--muted);font-size:15.5px;">${cur.text}</p>
+      <div style="display:grid;gap:10px;">${(cur.family || []).map(f => `<div style="border:1px solid var(--border);border-radius:12px;padding:12px 16px;background:var(--surface);"><strong style="color:var(--heading);">${f.label}:</strong> <span style="color:var(--muted);">${f.value}</span></div>`).join('')}</div>
     `;
 
     $$('.tree-node', track).forEach(btn => {
