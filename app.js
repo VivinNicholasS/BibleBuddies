@@ -2292,15 +2292,34 @@
           <span class="badge badge-teal">Kids Christian song</span>
           <h3>${song.title}</h3>
           <p class="muted-meta">${song.ref}</p>
-          <p style="white-space:pre-line;line-height:1.7;">${song.lyrics.join('\n')}</p>
+          <div class="lyrics-scroll" aria-label="Lyrics for ${song.title}">${song.lyrics.filter(l => l.trim()).map(l => `<div class="lyric-line">${l}</div>`).join('')}</div>
         </div>
         <audio controls preload="none" style="width:100%;" src="${song.audio}"></audio>
         <p class="muted-meta">${song.credit} · via Internet Archive</p>
       </article>`).join('');
-    // Only one song plays at a time
+    // Only one song plays at a time; lyrics scroll up karaoke-style as it plays
     $$('audio', songsEl).forEach(player => {
+      const card = player.closest('.story-card');
+      const box = card.querySelector('.lyrics-scroll');
+      const lines = $$('.lyric-line', box);
+      let currentLine = -1;
       player.addEventListener('play', () => {
         $$('audio', songsEl).forEach(other => { if (other !== player) other.pause(); });
+      });
+      player.addEventListener('timeupdate', () => {
+        if (!player.duration || !lines.length) return;
+        const secondsPerLine = 3.4;
+        const idx = Math.floor(player.currentTime / secondsPerLine) % lines.length;
+        if (idx === currentLine) return;
+        currentLine = idx;
+        lines.forEach((l, i) => l.classList.toggle('active', i === idx));
+        const line = lines[idx];
+        box.scrollTo({ top: line.offsetTop - box.clientHeight / 2 + line.clientHeight / 2, behavior: 'smooth' });
+      });
+      player.addEventListener('ended', () => {
+        currentLine = -1;
+        lines.forEach(l => l.classList.remove('active'));
+        box.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
   }
