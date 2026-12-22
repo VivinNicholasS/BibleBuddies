@@ -2283,8 +2283,6 @@
     });
   }
 
-});
-
   renderPlansDirectory();
   renderActivePlan();
 })();
