@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
 
@@ -316,12 +316,13 @@
         </div>
 
         <div class="kids-schedule" aria-label="Our week together" role="tablist">
-          <button type="button" class="day-chip" data-kids-day="1" role="tab"><strong>Mon</strong><span>Read a story</span></button>
-          <button type="button" class="day-chip" data-kids-day="2" role="tab"><strong>Tue</strong><span>Learn the verse</span></button>
-          <button type="button" class="day-chip" data-kids-day="3" role="tab"><strong>Wed</strong><span>Sing along</span></button>
-          <button type="button" class="day-chip" data-kids-day="4" role="tab"><strong>Thu</strong><span>Colour today's picture</span></button>
-          <button type="button" class="day-chip" data-kids-day="5" role="tab"><strong>Fri</strong><span>Take the quiz</span></button>
-          <button type="button" class="day-chip" data-kids-day="0" role="tab"><strong>Weekend</strong><span>Talk &amp; pray</span></button>
+          <button type="button" class="day-chip today active" data-kids-day="0" role="tab" aria-selected="true"><strong>Sun</strong><span>Talk &amp; pray</span></button>
+          <button type="button" class="day-chip" data-kids-day="1" role="tab" aria-selected="false"><strong>Mon</strong><span>Read a story</span></button>
+          <button type="button" class="day-chip" data-kids-day="2" role="tab" aria-selected="false"><strong>Tue</strong><span>Learn the verse</span></button>
+          <button type="button" class="day-chip" data-kids-day="3" role="tab" aria-selected="false"><strong>Wed</strong><span>Sing along</span></button>
+          <button type="button" class="day-chip" data-kids-day="4" role="tab" aria-selected="false"><strong>Thu</strong><span>Colour today's picture</span></button>
+          <button type="button" class="day-chip" data-kids-day="5" role="tab" aria-selected="false"><strong>Fri</strong><span>Take the quiz</span></button>
+          <button type="button" class="day-chip" data-kids-day="6" role="tab" aria-selected="false"><strong>Sat</strong><span>Talk &amp; pray</span></button>
         </div>
         <div class="kids-day-detail" id="kids-day-detail"></div>
 
@@ -674,6 +675,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

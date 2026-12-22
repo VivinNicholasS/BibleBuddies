@@ -2197,33 +2197,36 @@
     });
   });
 
-  // Kids week: only today's activity is accessible and selected
+  // Kids week: Sunday to Saturday tabs, Sunday selected by default
   (function kidsWeek() {
     const days = {
-      1: { name: 'Monday', title: 'Read a story', text: 'Start the week with a Bible story together. Read it aloud, ask what happened first, next and last, and let your child retell it in their own words.', link: '#stories', cta: 'Read today\'s story', panel: null },
-      2: { name: 'Tuesday', title: 'Learn the verse', text: 'Today is verse day. Read the Memory Verse of the Day below aloud three times, then hide a few words at a time until your child can say it from memory.', link: '#kids-memory', cta: 'Learn today\'s verse', panel: 'kids-memory' },
-      3: { name: 'Wednesday', title: 'Sing along', text: 'Today is singing day. Press play on the Song of the Day below, follow the lyrics together, and sing loudly — dance like David danced!', link: '#kids-singalong', cta: 'Sing today\'s song', panel: 'kids-singalong' },
-      4: { name: 'Thursday', title: "Colour today's picture", text: 'Today is colouring day. Pick a colour and tap part of today\'s picture below to fill it in, then download the finished masterpiece to keep or share.', link: '#kids-colouring', cta: 'Colour today\'s picture', panel: 'kids-colouring' },
-      5: { name: 'Friday', title: 'Take the quiz', text: 'Today is quiz day. Answer the 8 Bible questions below together and earn stars — grown-ups may help, but no peeking!', link: '#kids-quiz', cta: 'Take today\'s quiz', panel: 'kids-quiz' },
-      0: { name: 'Weekend', title: 'Talk & pray', text: 'It\'s the weekend — time to talk and pray together. Ask today\'s question below at breakfast, in the car or at bedtime, listen well, then pray the short prayer together.', link: '#kids-parents', cta: 'Talk & pray together', panel: 'kids-parents' }
+      0: { name: 'Sunday', title: 'Talk & pray', text: 'Start the week talking and praying together. Ask the question below at breakfast, in the car or at bedtime, listen well, then pray the short prayer together.', link: '#kids-parents', cta: 'Talk & pray together', panel: 'kids-parents' },
+      1: { name: 'Monday', title: 'Read a story', text: 'Read a Bible story together. Read it aloud, ask what happened first, next and last, and let your child retell it in their own words.', link: '#stories', cta: 'Read a story', panel: null },
+      2: { name: 'Tuesday', title: 'Learn the verse', text: 'Verse day. Read the Memory Verse of the Day below aloud three times, then hide a few words at a time until your child can say it from memory.', link: '#kids-memory', cta: 'Learn the verse', panel: 'kids-memory' },
+      3: { name: 'Wednesday', title: 'Sing along', text: 'Singing day. Press play on the Song of the Day below, follow the lyrics together, and sing loudly — dance like David danced!', link: '#kids-singalong', cta: 'Sing along', panel: 'kids-singalong' },
+      4: { name: 'Thursday', title: "Colour today's picture", text: "Colouring day. Pick a colour and tap part of today's picture below to fill it in, then download the finished masterpiece to keep or share.", link: '#kids-colouring', cta: "Colour today's picture", panel: 'kids-colouring' },
+      5: { name: 'Friday', title: 'Take the quiz', text: 'Quiz day. Answer the 8 Bible questions below together and earn stars — grown-ups may help, but no peeking!', link: '#kids-quiz', cta: 'Take the quiz', panel: 'kids-quiz' },
+      6: { name: 'Saturday', title: 'Talk & pray', text: 'End the week talking and praying together. Ask the question below, listen well, then pray the short prayer together and thank God for the week.', link: '#kids-parents', cta: 'Talk & pray together', panel: 'kids-parents' }
     };
-    const today = new Date().getDay();
-    const key = (today === 0 || today === 6) ? 0 : today;
-    const day = days[key];
+    function selectKidsDay(key) {
+      const day = days[key];
+      $$('.day-chip[data-kids-day]').forEach(chip => {
+        const selected = Number(chip.dataset.kidsDay) === key;
+        chip.classList.toggle('today', selected);
+        chip.classList.toggle('active', selected);
+        chip.setAttribute('aria-selected', selected ? 'true' : 'false');
+      });
+      const detail = $('#kids-day-detail');
+      if (detail) detail.innerHTML = `<span class="badge badge-gold">${day.name}</span><h3 style="margin:10px 0 6px;">${day.title}</h3><p class="muted-text" style="margin:0 0 14px;">${day.text}</p><a href="${day.link}" class="btn btn-primary btn-sm">${day.cta}</a>`;
+      ['kids-memory','kids-quiz','kids-colouring','kids-singalong','kids-parents'].forEach(id => {
+        const panel = document.getElementById(id);
+        if (panel) panel.style.display = (day.panel === id) ? '' : 'none';
+      });
+    }
     $$('.day-chip[data-kids-day]').forEach(chip => {
-      const isToday = Number(chip.dataset.kidsDay) === key;
-      chip.classList.toggle('today', isToday);
-      chip.classList.toggle('active', isToday);
-      chip.setAttribute('aria-selected', isToday ? 'true' : 'false');
-      chip.disabled = !isToday;
-      if (!isToday) chip.title = 'Come back on this day';
+      chip.addEventListener('click', () => selectKidsDay(Number(chip.dataset.kidsDay)));
     });
-    const detail = $('#kids-day-detail');
-    if (detail) detail.innerHTML = `<span class="badge badge-gold">Today · ${day.name}</span><h3 style="margin:10px 0 6px;">${day.title}</h3><p class="muted-text" style="margin:0 0 14px;">${day.text}</p><a href="${day.link}" class="btn btn-primary btn-sm">${day.cta}</a>`;
-    ['kids-memory','kids-quiz','kids-colouring','kids-singalong','kids-parents'].forEach(id => {
-      const panel = document.getElementById(id);
-      if (panel) panel.style.display = (day.panel === id) ? '' : 'none';
-    });
+    selectKidsDay(0);
   })();
 
   renderPlansDirectory();
