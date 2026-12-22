@@ -2286,44 +2286,20 @@
   ];
   const songsEl = $('#kids-songs');
   if (songsEl) {
-    songsEl.innerHTML = kidsSongs.map(song => `
+    // One song for each day, changing automatically at midnight
+    const song = kidsSongs[(dayOfYear(new Date()) - 1) % kidsSongs.length];
+    songsEl.innerHTML = `
       <article class="story-card">
         <div>
-          <span class="badge badge-teal">Kids Christian song</span>
+          <span class="badge badge-teal">Song of the Day</span>
           <h3>${song.title}</h3>
-          <p class="muted-meta">${song.ref}</p>
-          <div class="lyrics-scroll" aria-label="Lyrics for ${song.title}">${song.lyrics.filter(l => l.trim()).map(l => `<div class="lyric-line">${l}</div>`).join('')}</div>
+          <p class="muted-meta">${song.ref} · a new song every day</p>
+          <p style="white-space:pre-line;line-height:1.8;font-size:1.05rem;">${song.lyrics.join('\n')}</p>
         </div>
         <audio controls preload="none" style="width:100%;" src="${song.audio}"></audio>
         <p class="muted-meta">${song.credit}</p>
-      </article>`).join('');
-    // Only one song plays at a time; lyrics scroll up karaoke-style as it plays
-    $$('audio', songsEl).forEach(player => {
-      const card = player.closest('.story-card');
-      const box = card.querySelector('.lyrics-scroll');
-      const lines = $$('.lyric-line', box);
-      let currentLine = -1;
-      player.addEventListener('play', () => {
-        $$('audio', songsEl).forEach(other => { if (other !== player) other.pause(); });
-      });
-      player.addEventListener('timeupdate', () => {
-        if (!player.duration || !lines.length) return;
-        const secondsPerLine = player.duration / lines.length;
-        const idx = Math.floor(player.currentTime / secondsPerLine) % lines.length;
-        if (idx === currentLine) return;
-        currentLine = idx;
-        lines.forEach((l, i) => l.classList.toggle('active', i === idx));
-        const line = lines[idx];
-        box.scrollTo({ top: line.offsetTop - box.clientHeight / 2 + line.clientHeight / 2, behavior: 'smooth' });
-      });
-      player.addEventListener('ended', () => {
-        currentLine = -1;
-        lines.forEach(l => l.classList.remove('active'));
-        box.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
+      </article>`;
   }
-
 
   renderPlansDirectory();
   renderActivePlan();
