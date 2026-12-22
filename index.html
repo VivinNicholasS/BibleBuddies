@@ -567,5 +567,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js?v=17"></script>
+<div class="snowfall" aria-hidden="true" id="snowfall"></div>
+<script>(function(){var c=document.getElementById('snowfall');if(!c)return;for(var i=0;i<70;i++){var f=document.createElement('i');var sz=2+Math.random()*5;f.style.width=sz+'px';f.style.height=sz+'px';f.style.left=(Math.random()*100)+'vw';f.style.opacity=(0.35+Math.random()*0.6).toFixed(2);f.style.setProperty('--drift',((Math.random()*90)-45)+'px');f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*14)+'s';c.appendChild(f);}})();</script>
 </body>
 </html>
