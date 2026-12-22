@@ -2268,16 +2268,18 @@
   }
   const songsEl = $('#kids-songs');
   if (songsEl) {
-    songsEl.innerHTML = kidsSongs.map((song, idx) => `
+    const idx = (dayOfYear(new Date()) - 1) % kidsSongs.length;
+    const song = kidsSongs[idx];
+    songsEl.innerHTML = `
       <article class="story-card">
         <div>
-          <span class="badge badge-teal">Kids Christian song</span>
+          <span class="badge badge-teal">Song of the Day</span>
           <h3>${song.title}</h3>
-          <p class="muted-meta">${song.ref}</p>
+          <p class="muted-meta">${song.ref} · a new song every day</p>
           <p style="white-space:pre-line;line-height:1.7;">${song.lyrics.join('\n')}</p>
         </div>
         <button type="button" class="btn btn-teal btn-sm play-song-btn" data-song="${idx}">▶ Play the music</button>
-      </article>`).join('');
+      </article>`;
     $$('.play-song-btn', songsEl).forEach(btn => {
       btn.addEventListener('click', () => playSong(Number(btn.dataset.song)));
     });
