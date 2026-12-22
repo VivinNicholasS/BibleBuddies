@@ -79,9 +79,35 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
+      id: 'joseph-earthly-father',
+      title: 'Joseph: Earthly Father of Jesus',
+      meta: '22 Dec 2026 · Just posted',
+      desc: 'Matthew 1–2 · Luke 2',
+      cat: 'christmas',
+      bg: '#0e223d',
+      accent: '#e4ba59',
+      tag: 'CHRISTMAS',
+      url: 'https://www.instagram.com/reel/DhQN8opvJvL/',
+      detail: [
+        'Joseph never speaks a single recorded word in the Bible — yet his quiet obedience changed history. This one-page Bible study looks at Joseph, the earthly father of Jesus, a righteous and obedient guardian in Matthew 1–2 and Luke 2.',
+        'His name comes from the Hebrew Yosef, meaning “May He Add” or “God Will Increase”. A descendant of King David (Matthew 1:1–16), Joseph was entrusted with raising the promised Messiah — a humble carpenter given an extraordinary responsibility (Matthew 13:55).',
+        'When he learned Mary was with child, Joseph was righteous yet merciful: unwilling to make her a public example, he planned to put her away quietly (Matthew 1:19). Then God spoke to him in a dream, and Joseph obeyed without delay — he took Mary as his wife and named the child Jesus (Matthew 1:20–25).',
+        'His obedience kept protecting the family. Warned in a dream, Joseph rose by night and fled with Mary and Jesus to Egypt, escaping Herod (Matthew 2:13–15), and later brought them back and settled in Nazareth (Matthew 2:19–23). He also led his family in worship, going up to Jerusalem for the Passover (Luke 2:41).',
+        'Joseph teaches us to let mercy guide justice, to obey God without delay or debate, to protect those entrusted to us, and to stay humble in unseen work. Quiet faithfulness, done day after day, is never small in God’s hands.'
+      ],
+      verse: '“Then Joseph being raised from sleep did as the angel of the Lord had bidden him, and took unto him his wife.” — Matthew 1:24 (KJV)',
+      question: 'Which lesson from Joseph speaks to you most — 1. mercy with justice, 2. prompt obedience, 3. protecting those entrusted to you, or 4. humility in unseen work?',
+      points: [
+        'Righteous and merciful — Joseph would not shame Mary (Matthew 1:19).',
+        'Prompt obedience — he did as the angel commanded (Matthew 1:24).',
+        'Protector and provider — he fled to Egypt and brought the family home safely (Matthew 2:13–23).',
+        'Humble and faithful — a carpenter who led his family in worship (Matthew 13:55; Luke 2:41).'
+      ]
+    },
+    {
       id: 'christmas-timeline',
       title: 'The First Christmas Timeline',
-      meta: '21 Dec 2026 · Just posted',
+      meta: '21 Dec 2026 · 3.4K views',
       desc: 'Luke 2 & Matthew 1',
       cat: 'christmas',
       bg: '#0e223d',
