@@ -83,7 +83,7 @@
       title: 'The First Christmas Timeline',
       meta: '21 Dec 2026 · Just posted',
       desc: 'Luke 2 & Matthew 1',
-      cat: 'study',
+      cat: 'christmas',
       bg: '#0e223d',
       accent: '#e4ba59',
       tag: 'CHRISTMAS',
@@ -134,7 +134,7 @@
       title: '4 Christmas Prophecies Fulfilled in Jesus',
       meta: '19 Dec 2026 · 433 views',
       desc: 'Genesis 3:15 · Isaiah 7:14 · Micah 5:2 · Isaiah 9:6',
-      cat: 'study',
+      cat: 'christmas',
       bg: '#0e223d',
       accent: '#e4ba59',
       tag: 'CHRISTMAS',
@@ -160,7 +160,7 @@
       title: 'God Walks You Through the Sea',
       meta: '17 Dec 2026 · 267 views',
       desc: 'Exodus 14 · Isaiah 43:19',
-      cat: 'encouragement',
+      cat: 'prayer',
       bg: '#144c63',
       accent: '#f7d58b',
       tag: 'HE PARTED IT',
@@ -206,7 +206,7 @@
       title: '6 Waiting Stories, One Faithful God',
       meta: '13 Dec 2026 · 284 views',
       desc: 'Psalm 130:5',
-      cat: 'encouragement',
+      cat: 'prayer',
       bg: '#1b3554',
       accent: '#e4ba59',
       tag: "GOD'S TIMING",
@@ -229,7 +229,7 @@
       title: 'The Same Jesus, Still Doing Miracles',
       meta: '11 Dec 2026 · 432 views',
       desc: 'He sees, He acts, He restores',
-      cat: 'encouragement',
+      cat: 'prayer',
       bg: '#f2ead9',
       accent: '#c45531',
       tag: 'JESUS MIRACLES',
@@ -342,7 +342,7 @@
       title: '9 Reasons to Keep Praying',
       meta: '1 Dec 2026 · 3.9K views',
       desc: 'God still answers',
-      cat: 'encouragement',
+      cat: 'prayer',
       bg: '#281d38',
       accent: '#f3cf7a',
       tag: 'KEEP PRAYING',
@@ -364,7 +364,7 @@
       title: 'Hello, December',
       meta: '30 Nov 2026 · 4K views',
       desc: 'A blessing for the new month',
-      cat: 'kids',
+      cat: 'christmas',
       bg: '#0e223d',
       accent: '#ffffff',
       tag: 'BLESSING',
@@ -379,6 +379,884 @@
       question: "What are you praying for this December — 1. peace, 2. family, 3. healing, or 4. a fresh start?",
       points: [
         'May December bring quiet wonder, peace around your family table, and fresh awe at Emmanuel — God with us.'
+      ]
+    }
+,
+    {
+      id: "women-of-bible",
+      title: "10 Women of the Bible",
+      meta: "29 Nov 2026 · 2.1K views",
+      desc: "Your season isn't wasted",
+      cat: "study",
+      bg: "#0e223d",
+      accent: "#e4ba59",
+      tag: "10 WOMEN",
+      url: "https://www.instagram.com/reel/DgVGiv7PJyM/",
+      detail: [
+        "Your season isn't wasted — God is still writing your testimony. This reel looks at ten women of the Bible whose stories show that God works through waiting, wilderness, and unlikely beginnings.",
+        "Sarah learned that nothing is too hard for the LORD when Isaac was born in her old age (Genesis 18:14; 21:1–2). Hagar met God in the wilderness and called Him the God who sees her (Genesis 16:13). Rahab's past did not disqualify her — she is named in the family line of Jesus (Joshua 2; Matthew 1:5).",
+        "Hannah poured out her soul in prayer and God answered with Samuel (1 Samuel 1). Ruth's loyalty led her to redemption (Ruth 1:16–17), Esther's courage saved her people (Esther 4:14), and Mary trusted God's word at the annunciation (Luke 1:38).",
+        "Whatever season you are in — waiting like Sarah, unseen like Hagar, or praying like Hannah — the same God is writing your story too."
+      ],
+      verse: "“Is any thing too hard for the LORD?” — Genesis 18:14 (KJV)",
+      question: "Which woman's story speaks to you — 1. Sarah, 2. Hagar, 3. Rahab, 4. Hannah, or 5. Ruth?",
+      points: [
+        "Sarah — nothing is too hard for God (Genesis 18:14).",
+        "Hagar — God sees you in the wilderness (Genesis 16:13).",
+        "Rahab — your past doesn't disqualify you (Matthew 1:5).",
+        "Hannah — God answers heartfelt prayer (1 Samuel 1)."
+      ]
+    },
+    {
+      id: "jeremiah-2911",
+      title: "God's Plans for You — Jeremiah 29:11",
+      meta: "27 Nov 2026 · 1.7K views",
+      desc: "Jeremiah 29:11 · Hope & future",
+      cat: "prayer",
+      bg: "#144c63",
+      accent: "#f7d58b",
+      tag: "HOPE & FUTURE",
+      url: "https://www.instagram.com/reel/DgRFk8rvU8f/",
+      detail: [
+        "Disappointment can make us wonder if God has forgotten us. Through the prophet Jeremiah, God spoke to His people in exile in Babylon — people who felt their story was over — and assured them it was not.",
+        "“For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end” (Jeremiah 29:11). Even in a place they never chose, God's plans for them were good.",
+        "God also invited them to seek Him with all their heart, promising, “ye shall find me” (Jeremiah 29:12–13). His plans unfold as we draw near to Him, even before circumstances change.",
+        "Your present chapter is not the whole book. The God who held Israel's future in exile holds yours too — plans of peace, hope, and a future."
+      ],
+      verse: "“For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.” — Jeremiah 29:11 (KJV)",
+      question: "What do you need most today — 1. peace, 2. hope, 3. direction, or 4. patience to wait?",
+      points: [
+        "God spoke hope to exiles in Babylon (Jeremiah 29).",
+        "His thoughts toward you are peace, not evil (v.11).",
+        "Seek Him with all your heart and find Him (v.13)."
+      ]
+    },
+    {
+      id: "biblical-feasts",
+      title: "The 7 Biblical Feasts",
+      meta: "27 Nov 2026 · 6.2K views",
+      desc: "Leviticus 23 · All point to Jesus",
+      cat: "study",
+      bg: "#13463d",
+      accent: "#f0c76e",
+      tag: "7 FEASTS",
+      url: "https://www.instagram.com/reel/DgP8-I9vPTS/",
+      detail: [
+        "In Leviticus 23, God gave Israel seven appointed feasts — and every one of them points to Jesus. This reel walks through all seven and where they are fulfilled.",
+        "The four spring feasts were fulfilled at Christ's first coming: Passover, when Jesus our Passover Lamb was sacrificed (1 Corinthians 5:7); Unleavened Bread, picturing His sinless burial; Firstfruits, fulfilled in His resurrection as “the firstfruits of them that slept” (1 Corinthians 15:20); and Pentecost, when the Holy Spirit was poured out (Acts 2).",
+        "The three autumn feasts still await their full fulfilment: Trumpets, the Day of Atonement, and Tabernacles — pointing ahead to Christ's return, final atonement, and God dwelling with His people forever (Revelation 21:3).",
+        "The feasts are not random rituals; they are God's calendar of redemption, written centuries in advance. Jesus is the centre of every one."
+      ],
+      verse: "“For even Christ our passover is sacrificed for us.” — 1 Corinthians 5:7 (KJV)",
+      question: "Which feast amazed you most — 1. Passover, 2. Firstfruits, 3. Pentecost, or 4. Tabernacles?",
+      points: [
+        "4 spring feasts fulfilled in Jesus (Leviticus 23).",
+        "Passover — Christ our Passover Lamb (1 Cor 5:7).",
+        "Firstfruits — His resurrection (1 Cor 15:20).",
+        "3 autumn feasts await fulfilment."
+      ]
+    },
+    {
+      id: "proverbs-3",
+      title: "Trust in the LORD — Proverbs 3:5–6",
+      meta: "25 Nov 2026 · 1.1K views",
+      desc: "Proverbs 3:5–6 · Trust Him fully",
+      cat: "prayer",
+      bg: "#281d38",
+      accent: "#f3cf7a",
+      tag: "TRUST HIM",
+      url: "https://www.instagram.com/reel/DgL7_kPvqI5/",
+      detail: [
+        "When the road ahead is unclear, Proverbs gives us one of the Bible's most loved promises: trust in the LORD with all your heart, and He will direct your paths.",
+        "“Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths” (Proverbs 3:5–6). Whole-hearted trust means not leaning on our own limited view of things.",
+        "Acknowledging God in all our ways — work, family, decisions, and delays — invites His guidance into every part of life, not just the spiritual parts.",
+        "You don't need to see the whole path today. Trust the Guide, acknowledge Him in the next step, and He will make the way straight."
+      ],
+      verse: "“Trust in the LORD with all thine heart; and lean not unto thine own understanding.” — Proverbs 3:5 (KJV)",
+      question: "Where do you need God's direction — 1. family, 2. work, 3. health, or 4. a big decision?",
+      points: [
+        "Trust with all your heart (Proverbs 3:5).",
+        "Don't lean on your own understanding.",
+        "Acknowledge Him in all your ways (v.6).",
+        "He shall direct your paths."
+      ]
+    },
+    {
+      id: "ten-commandments",
+      title: "The 10 Commandments",
+      meta: "25 Nov 2026 · 120K views",
+      desc: "Exodus 20 · God's timeless rules",
+      cat: "study",
+      bg: "#5c3c1e",
+      accent: "#f3d085",
+      tag: "EXODUS 20",
+      url: "https://www.instagram.com/reel/DgKzWB1v6SU/",
+      detail: [
+        "Are the Ten Commandments timeless rules — or a mirror for the heart? Given by God to Moses on Mount Sinai (Exodus 20), they show us both who God is and who we are.",
+        "The first four commandments teach us to love God: no other gods, no idols, honour His name, and remember the Sabbath (Exodus 20:3–11). The last six teach us to love others: honour parents, and do not murder, commit adultery, steal, lie, or covet (Exodus 20:12–17).",
+        "Jesus summed up the whole law in two commands — love God with all your heart, and love your neighbour as yourself (Matthew 22:37–40). The commandments are love, written in stone.",
+        "The law also shows us our need of a Saviour, for none of us has kept it perfectly (Romans 3:23; Galatians 3:24). That is why Jesus came — to fulfil the law and give us new hearts."
+      ],
+      verse: "“Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind.” — Matthew 22:37 (KJV)",
+      question: "Which commandment challenges you most — 1. putting God first, 2. honouring parents, 3. truthfulness, or 4. contentment?",
+      points: [
+        "1–4: loving God (Exodus 20:3–11).",
+        "5–10: loving others (Exodus 20:12–17).",
+        "Jesus summed them up in two loves (Matt 22:37–40).",
+        "The law mirrors our need of a Saviour."
+      ]
+    },
+    {
+      id: "twelve-tribes",
+      title: "The 12 Tribes of Israel",
+      meta: "23 Nov 2026 · 80K views",
+      desc: "Genesis 49 · Twelve tribes",
+      cat: "genesis",
+      bg: "#18304d",
+      accent: "#e4ba59",
+      tag: "12 TRIBES",
+      url: "https://www.instagram.com/reel/DgFgDiFv7e7/",
+      detail: [
+        "One family, twelve callings. On his deathbed, Jacob blessed his twelve sons, and each blessing became the destiny of a tribe of Israel (Genesis 49). Tap save — you'll want this list.",
+        "Reuben was the firstborn; Simeon was marked by zeal; Levi was set apart for the priesthood, serving in the temple (Numbers 18). Judah received the kingship — “the sceptre shall not depart from Judah” (Genesis 49:10) — and from Judah's line came King David, and ultimately Jesus.",
+        "Dan would judge his people, Naphtali was like a deer let loose, Gad would overcome, Asher would bring royal dainties, Issachar was strong for labour, and Zebulun dwelt by the sea (Genesis 49:13–21).",
+        "Joseph was a fruitful bough by a well, blessed above all (Genesis 49:22–26), and Benjamin, the youngest, was a ravenous wolf (Genesis 49:27). Twelve different sons, twelve different callings — one covenant family."
+      ],
+      verse: "“The sceptre shall not depart from Judah, nor a lawgiver from between his feet, until Shiloh come.” — Genesis 49:10 (KJV)",
+      question: "Which tribe's blessing speaks to you — 1. Judah, 2. Levi, 3. Joseph, or 4. Benjamin?",
+      points: [
+        "Jacob blessed 12 sons in Genesis 49.",
+        "Levi — priesthood; Judah — kingship and Jesus' line.",
+        "Joseph — fruitfulness; Benjamin — the youngest.",
+        "One family, twelve callings."
+      ]
+    },
+    {
+      id: "lost-sheep",
+      title: "He Left the 99 — The Lost Sheep",
+      meta: "21 Nov 2026 · 507 views",
+      desc: "Luke 15:1–7 · He seeks the one",
+      cat: "prayer",
+      bg: "#f7efd9",
+      accent: "#0e223d",
+      tag: "HE LEFT THE 99",
+      url: "https://www.instagram.com/reel/DgAWf1WPld2/",
+      detail: [
+        "What kind of shepherd leaves ninety-nine sheep to search for one? The kind Jesus described in Luke 15 — because to Him, the one who is lost matters.",
+        "“What man of you, having an hundred sheep, if he lose one of them, doth not leave the ninety and nine in the wilderness, and go after that which is lost, until he find it?” (Luke 15:4). He searches until He finds — He does not give up.",
+        "And when He finds it, He lays it on His shoulders rejoicing, and calls His friends to celebrate (Luke 15:5–6). Heaven rejoices over one sinner who repents (Luke 15:7).",
+        "If you feel far from God today, this parable is for you. The Good Shepherd is seeking you, and He will carry you home."
+      ],
+      verse: "“Likewise joy shall be in heaven over one sinner that repenteth, more than over ninety and nine just persons, which need no repentance.” — Luke 15:7 (KJV)",
+      question: "Who needs this reminder — 1. me, 2. a family member, 3. a friend, or 4. someone who drifted away?",
+      points: [
+        "The shepherd seeks the one lost sheep (Luke 15:4).",
+        "He searches until He finds it.",
+        "He carries it home rejoicing (v.5).",
+        "Heaven rejoices over one who repents (v.7)."
+      ]
+    },
+    {
+      id: "isaac-rebekah",
+      title: "Isaac & Rebekah — A Love Story God Wrote",
+      meta: "20 Nov 2026 · 554 views",
+      desc: "Genesis 24 · God guides the way",
+      cat: "genesis",
+      bg: "#f2ead9",
+      accent: "#c45531",
+      tag: "GENESIS 24",
+      url: "https://www.instagram.com/reel/Df9xsSJvnqy/",
+      detail: [
+        "Some love stories are written by God Himself. Genesis 24 tells how Abraham sent his servant to find a wife for Isaac — and how God guided every step.",
+        "The servant prayed for a sign at the well: the right woman would offer water to him and his camels (Genesis 24:12–14). Before he finished praying, Rebekah came and did exactly that (Genesis 24:15–20).",
+        "Rebekah chose to go, saying “I will go” (Genesis 24:58), and Isaac met her in the field at evening. He took her as his wife, loved her, and was comforted after his mother Sarah's death (Genesis 24:67).",
+        "God still guides those who seek Him in prayer. The servant's testimony stands: “I being in the way, the LORD led me” (Genesis 24:27)."
+      ],
+      verse: "“I being in the way, the LORD led me to the house of my master's brethren.” — Genesis 24:27 (KJV)",
+      question: "What do you love most here — 1. the servant's prayer, 2. Rebekah's kindness, 3. her courage to go, or 4. God's timing?",
+      points: [
+        "Abraham's servant prayed at the well (Gen 24:12–14).",
+        "Rebekah offered water to man and camels (v.15–20).",
+        "“I will go” — her courageous yes (v.58).",
+        "Isaac loved her and was comforted (v.67)."
+      ]
+    },
+    {
+      id: "inri",
+      title: "What Does INRI Mean?",
+      meta: "19 Nov 2026 · 38K views",
+      desc: "John 19:19–22 · Jesus, King",
+      cat: "study",
+      bg: "#0e223d",
+      accent: "#e4ba59",
+      tag: "INRI",
+      url: "https://www.instagram.com/reel/Df7M3Ucv5vl/",
+      detail: [
+        "You've seen these four letters above the cross in paintings and churches — INRI. But what do they actually mean?",
+        "When Jesus was crucified, Pilate wrote a title and put it on the cross: “JESUS OF NAZARETH THE KING OF THE JEWS” (John 19:19). It was written in Hebrew, Greek, and Latin, so everyone could read it (John 19:20).",
+        "INRI is the Latin abbreviation: Iesus Nazarenus Rex Iudaeorum — Jesus of Nazareth, King of the Jews. The chief priests asked Pilate to change it, but he refused: “What I have written I have written” (John 19:22).",
+        "Meant as mockery, the sign told the truth. The crucified Jesus truly is the King — not only of the Jews, but of all who believe."
+      ],
+      verse: "“And Pilate wrote a title, and put it on the cross. And the writing was, JESUS OF NAZARETH THE KING OF THE JEWS.” — John 19:19 (KJV)",
+      question: "Did you know INRI's meaning — 1. yes, 2. partly, or 3. this is new to me?",
+      points: [
+        "INRI = Iesus Nazarenus Rex Iudaeorum.",
+        "“Jesus of Nazareth, King of the Jews” (John 19:19).",
+        "Written in Hebrew, Greek and Latin (v.20).",
+        "Pilate refused to change it (v.22)."
+      ]
+    },
+    {
+      id: "sarah-legacy",
+      title: "Sarah's Legacy — Genesis 23",
+      meta: "18 Nov 2026 · 480 views",
+      desc: "Genesis 23 · A life of faith",
+      cat: "genesis",
+      bg: "#144c63",
+      accent: "#f7d58b",
+      tag: "GENESIS 23",
+      url: "https://www.instagram.com/reel/Df4oBooPo6o/",
+      detail: [
+        "Sarah lived 127 years — the only woman in the Bible whose age at death is recorded (Genesis 23:1). Her life was a journey of faith from Ur to Canaan, through waiting, laughter, and promise fulfilled.",
+        "When Sarah died at Hebron, Abraham mourned and wept for her (Genesis 23:2). Then he purchased the cave of Machpelah from Ephron the Hittite as a burial place — the first piece of the promised land Abraham actually owned (Genesis 23:16–20).",
+        "That cave became the family tomb: Abraham, Isaac, Rebekah, Leah, and Jacob were all buried there (Genesis 49:31). Sarah's burial place was a down payment on God's promise of the land.",
+        "Hebrews remembers her faith: “Through faith also Sara herself received strength to conceive seed… because she judged him faithful who had promised” (Hebrews 11:11). Her legacy is faith that outlives her."
+      ],
+      verse: "“Through faith also Sara herself received strength to conceive seed, and was delivered of a child when she was past age, because she judged him faithful who had promised.” — Hebrews 11:11 (KJV)",
+      question: "What stands out — 1. her 127 years, 2. Abraham's love, 3. the cave of Machpelah, or 4. her faith?",
+      points: [
+        "Sarah died at 127 years (Genesis 23:1).",
+        "Abraham bought the cave of Machpelah (v.16–20).",
+        "First owned piece of the promised land.",
+        "Remembered for faith (Hebrews 11:11)."
+      ]
+    },
+    {
+      id: "abraham-isaac-test",
+      title: "Abraham & Isaac — The Ultimate Test",
+      meta: "16 Nov 2026 · 454 views",
+      desc: "Genesis 22 · God will provide",
+      cat: "genesis",
+      bg: "#13463d",
+      accent: "#f0c76e",
+      tag: "GENESIS 22",
+      url: "https://www.instagram.com/reel/Dfzeem-PSJ9/",
+      detail: [
+        "It is one of the hardest chapters in the Bible. God asked Abraham to offer Isaac — the son of promise, waited for over decades — as a burnt offering on Mount Moriah (Genesis 22:1–2).",
+        "Abraham obeyed, telling his servants, “I and the lad will go yonder and worship, and come again to you” (Genesis 22:5). When Isaac asked where the lamb was, Abraham answered in faith: “My son, God will provide himself a lamb” (Genesis 22:8).",
+        "At the last moment, the angel of the LORD stopped Abraham's hand, and a ram was found caught in a thicket — offered in Isaac's place (Genesis 22:11–13). Abraham called the place Jehovah-jireh: “In the mount of the LORD it shall be seen” (Genesis 22:14).",
+        "This story points forward to another Father who gave His only Son, and another Lamb God provided — Jesus (John 1:29). God will provide."
+      ],
+      verse: "“And Abraham said, My son, God will provide himself a lamb for a burnt offering.” — Genesis 22:8 (KJV)",
+      question: "What speaks to you — 1. Abraham's obedience, 2. Isaac's trust, 3. God's provision, or 4. the picture of Jesus?",
+      points: [
+        "God tested Abraham with Isaac (Genesis 22:1–2).",
+        "“God will provide himself a lamb” (v.8).",
+        "A ram in the thicket instead (v.13).",
+        "Jehovah-jireh — the LORD will provide (v.14)."
+      ]
+    },
+    {
+      id: "men-of-god",
+      title: "Men of God — From Adam to Paul",
+      meta: "15 Nov 2026 · 778 views",
+      desc: "12 men, one faithful God",
+      cat: "study",
+      bg: "#281d38",
+      accent: "#f3cf7a",
+      tag: "MEN OF GOD",
+      url: "https://www.instagram.com/reel/Dfw5oX9vfhC/",
+      detail: [
+        "From Adam to Paul, the Bible tells the story of ordinary men used by an extraordinary God. This reel journeys through twelve of them.",
+        "Adam, Noah who built the ark by faith (Hebrews 11:7), Abraham the father of faith, Isaac, Jacob, and Joseph who forgave his brothers. Moses who led Israel out of Egypt, Joshua who led them in, and David, a man after God's own heart (Acts 13:22).",
+        "Solomon asked for wisdom, Daniel stood firm in exile, and Paul — once a persecutor — became the apostle to the Gentiles by grace (1 Corinthians 15:10).",
+        "None of them was perfect. All of them were used. The same God who worked through them is at work in your life today."
+      ],
+      verse: "“I have found David the son of Jesse, a man after mine own heart, which shall fulfil all my will.” — Acts 13:22 (KJV)",
+      question: "Whose story inspires you — 1. Noah, 2. Abraham, 3. Moses, 4. David, or 5. Paul?",
+      points: [
+        "Adam to Paul — 12 men of God.",
+        "Noah built by faith (Hebrews 11:7).",
+        "David, a man after God's heart (Acts 13:22).",
+        "Paul, transformed by grace (1 Cor 15:10)."
+      ]
+    },
+    {
+      id: "trinity",
+      title: "The Trinity — One God, Three Persons",
+      meta: "14 Nov 2026 · 3.9K views",
+      desc: "Father, Son & Holy Spirit",
+      cat: "study",
+      bg: "#5c3c1e",
+      accent: "#f3d085",
+      tag: "THE TRINITY",
+      url: "https://www.instagram.com/reel/DfuU57NvUlk/",
+      detail: [
+        "One God, three Persons — Father, Son, and Holy Spirit. The Trinity is a mystery, but Scripture reveals it clearly from beginning to end.",
+        "At creation, God said, “Let us make man in our image” (Genesis 1:26), and the Spirit of God moved upon the waters (Genesis 1:2). At Jesus' baptism, the Son stood in the Jordan, the Spirit descended like a dove, and the Father's voice spoke from heaven (Matthew 3:16–17).",
+        "Jesus commanded baptism “in the name of the Father, and of the Son, and of the Holy Ghost” (Matthew 28:19) — one name, three Persons. And He promised the Spirit would come to dwell in believers (John 14:16–17).",
+        "The Trinity means God is love within Himself, and invites us into that love: the Father sends the Son, the Son saves us, and the Spirit lives in us."
+      ],
+      verse: "“Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost.” — Matthew 28:19 (KJV)",
+      question: "Where do you see the Trinity clearest — 1. creation, 2. Jesus' baptism, 3. the Great Commission, or 4. Pentecost?",
+      points: [
+        "“Let us make man in our image” (Gen 1:26).",
+        "Father, Son and Spirit at Jesus' baptism (Matt 3:16–17).",
+        "One name: Father, Son, Holy Ghost (Matt 28:19).",
+        "The Spirit dwells in believers (John 14:16–17)."
+      ]
+    },
+    {
+      id: "genesis-21",
+      title: "Genesis 21 — God Keeps His Promise",
+      meta: "13 Nov 2026 · 1.9K views",
+      desc: "Genesis 21 · Isaac is born",
+      cat: "genesis",
+      bg: "#18304d",
+      accent: "#e4ba59",
+      tag: "GENESIS 21",
+      url: "https://www.instagram.com/reel/DfrwCr_vq7p/",
+      detail: [
+        "After decades of waiting, Genesis 21 opens with one of the happiest sentences in Scripture: “the LORD visited Sarah as he had said, and the LORD did unto Sarah as he had spoken” (Genesis 21:1). Isaac, the promised son, was born.",
+        "Sarah laughed with joy this time: “God hath made me to laugh, so that all that hear will laugh with me” (Genesis 21:6). God's promises may take time, but they never fail.",
+        "The chapter also shows God's care for Hagar and Ishmael in the wilderness — He opened her eyes to a well of water and promised to make Ishmael a great nation (Genesis 21:17–20). God sees the forgotten too.",
+        "It ends with Abraham's treaty with Abimelech at Beersheba, where Abraham planted a grove and called on the name of the LORD, the everlasting God (Genesis 21:33). Promise kept, people cared for, God worshipped."
+      ],
+      verse: "“And Sarah said, God hath made me to laugh, so that all that hear will laugh with me.” — Genesis 21:6 (KJV)",
+      question: "What encourages you — 1. Isaac's birth, 2. Sarah's laughter, 3. God's care for Hagar, or 4. the Beersheba treaty?",
+      points: [
+        "Isaac born as God promised (Genesis 21:1–2).",
+        "Sarah's laughter of joy (v.6).",
+        "God provided a well for Hagar (v.19).",
+        "Abraham worshipped at Beersheba (v.33)."
+      ]
+    },
+    {
+      id: "names-of-god",
+      title: "The Names of God",
+      meta: "12 Nov 2026 · 321K views",
+      desc: "Jehovah-Jireh · Rapha · Shalom",
+      cat: "study",
+      bg: "#f7efd9",
+      accent: "#0e223d",
+      tag: "NAMES OF GOD",
+      url: "https://www.instagram.com/reel/DfpKvbrPuSr/",
+      detail: [
+        "God reveals who He is through His names. Each name in Scripture is a promise for a different need — save this list for the day you need it.",
+        "He is Jehovah-Jireh, the LORD who provides (Genesis 22:14); Jehovah-Rapha, the LORD who heals (Exodus 15:26); Jehovah-Shalom, the LORD our peace (Judges 6:24); and Jehovah-Shammah, the LORD who is there (Ezekiel 48:35).",
+        "He is Jehovah-Nissi, our banner of victory (Exodus 17:15); Jehovah-Raah, our Shepherd (Psalm 23:1); and Jehovah-Tsidkenu, the LORD our righteousness (Jeremiah 23:6).",
+        "He is Elohim, the Creator (Genesis 1:1); El Shaddai, God Almighty (Genesis 17:1); and Adonai, our Lord and Master. Whatever you face today, God has a name for it — call on Him."
+      ],
+      verse: "“The LORD is my shepherd; I shall not want.” — Psalm 23:1 (KJV)",
+      question: "Which name do you need today — 1. Jireh (provider), 2. Rapha (healer), 3. Shalom (peace), or 4. Raah (shepherd)?",
+      points: [
+        "Jehovah-Jireh — provider (Gen 22:14).",
+        "Jehovah-Rapha — healer (Exodus 15:26).",
+        "Jehovah-Shalom — peace (Judges 6:24).",
+        "El Shaddai — God Almighty (Gen 17:1)."
+      ]
+    },
+    {
+      id: "sodom-escape",
+      title: "Escape from Sodom — Don't Look Back",
+      meta: "9 Nov 2026 · 581 views",
+      desc: "Genesis 19 · Don't look back",
+      cat: "genesis",
+      bg: "#f2ead9",
+      accent: "#c45531",
+      tag: "GENESIS 19",
+      url: "https://www.instagram.com/reel/Dfh91tpvCtH/",
+      detail: [
+        "When God judged Sodom, He sent angels to rescue Lot and his family — but the rescue came with a command: “Escape for thy life; look not behind thee” (Genesis 19:17).",
+        "Lot lingered, so the angels took him by the hand and brought him out, “the LORD being merciful unto him” (Genesis 19:16). God's mercy pulls us out of places we are too attached to leave.",
+        "But Lot's wife looked back, and became a pillar of salt (Genesis 19:26). Jesus Himself warned, “Remember Lot's wife” (Luke 17:32) — a warning against longing for the life God rescued us from.",
+        "If God has brought you out, don't look back. Your future with Him is better than anything behind you."
+      ],
+      verse: "“Escape for thy life; look not behind thee, neither stay thou in all the plain; escape to the mountain, lest thou be consumed.” — Genesis 19:17 (KJV)",
+      question: "What do you need to leave behind — 1. an old habit, 2. a place, 3. a relationship, or 4. regret?",
+      points: [
+        "Angels rescued Lot from Sodom (Gen 19:15–16).",
+        "“Look not behind thee” (v.17).",
+        "Lot's wife looked back (v.26).",
+        "“Remember Lot's wife” (Luke 17:32)."
+      ]
+    },
+    {
+      id: "genesis-18",
+      title: "Is Anything Too Hard for the LORD? — Genesis 18",
+      meta: "7 Nov 2026 · 469 views",
+      desc: "Genesis 18 · Nothing too hard",
+      cat: "genesis",
+      bg: "#0e223d",
+      accent: "#e4ba59",
+      tag: "GENESIS 18",
+      url: "https://www.instagram.com/reel/DfcWImFvvTM/",
+      detail: [
+        "Three visitors came to Abraham's tent, and one of them was the LORD Himself. They brought a promise that sounded impossible: Sarah, old and past childbearing, would have a son within the year (Genesis 18:10).",
+        "Sarah laughed within herself at the thought (Genesis 18:12). God's reply is one of the great questions of Scripture: “Is any thing too hard for the LORD?” (Genesis 18:14).",
+        "The same chapter shows Abraham interceding for Sodom, pleading with God again and again for the righteous in the city (Genesis 18:23–33) — a picture of bold, persistent prayer.",
+        "Your impossible situation is not impossible for God. Bring it to Him, and keep praying like Abraham."
+      ],
+      verse: "“Is any thing too hard for the LORD? At the time appointed I will return unto thee, according to the time of life, and Sarah shall have a son.” — Genesis 18:14 (KJV)",
+      question: "What feels impossible right now — 1. a promise delayed, 2. a family need, 3. healing, or 4. someone's salvation?",
+      points: [
+        "The LORD visited Abraham's tent (Gen 18:1–10).",
+        "Sarah laughed at the promise (v.12).",
+        "“Is any thing too hard for the LORD?” (v.14).",
+        "Abraham interceded for Sodom (v.23–33)."
+      ]
+    },
+    {
+      id: "genesis-17",
+      title: "New Names, New Promise — Genesis 17",
+      meta: "5 Nov 2026 · 341 views",
+      desc: "Genesis 17 · Abraham & Sarah",
+      cat: "genesis",
+      bg: "#144c63",
+      accent: "#f7d58b",
+      tag: "GENESIS 17",
+      url: "https://www.instagram.com/reel/DfXMkAyP3Bg/",
+      detail: [
+        "When Abram was ninety-nine years old, God appeared to him as El Shaddai, God Almighty, and renewed His covenant (Genesis 17:1–2). With the covenant came new names — and a new identity.",
+        "Abram became Abraham, “a father of many nations” (Genesis 17:5), and Sarai became Sarah, promised to be “a mother of nations” (Genesis 17:15–16) — before either of them saw any evidence. God names us by our destiny, not our past.",
+        "God promised that Sarah herself would bear a son, Isaac, through whom the covenant would continue (Genesis 17:19, 21). Abraham fell on his face and laughed — yet he obeyed.",
+        "Circumcision was given as the sign of the covenant (Genesis 17:11), and Abraham obeyed that very day (Genesis 17:23). Faith receives the promise, and obedience walks it out."
+      ],
+      verse: "“Neither shall thy name any more be called Abram, but thy name shall be Abraham; for a father of many nations have I made thee.” — Genesis 17:5 (KJV)",
+      question: "What speaks to you — 1. the new names, 2. Isaac promised, 3. El Shaddai, or 4. Abraham's obedience?",
+      points: [
+        "God appeared as El Shaddai (Gen 17:1).",
+        "Abram → Abraham, Sarai → Sarah (v.5, 15).",
+        "Isaac promised through Sarah (v.19).",
+        "Circumcision, the covenant sign (v.11)."
+      ]
+    },
+    {
+      id: "el-roi",
+      title: "El Roi — The God Who Sees Me",
+      meta: "3 Nov 2026 · 445 views",
+      desc: "Genesis 16 · Hagar",
+      cat: "prayer",
+      bg: "#13463d",
+      accent: "#f0c76e",
+      tag: "GOD SEES ME",
+      url: "https://www.instagram.com/reel/DfSDClgPRjj/",
+      detail: [
+        "Hagar was an Egyptian servant who fled into the wilderness, feeling used, overlooked and alone. There, by a spring of water, the angel of the LORD found her — God went looking for the one everyone else had pushed aside (Genesis 16:7).",
+        "God spoke to her by name, listened to her trouble, and gave her a promise about her son Ishmael, that he would become a great multitude (Genesis 16:10–11). In her amazement, Hagar gave God a name: El Roi, “Thou God seest me” (Genesis 16:13).",
+        "The place was called Beer-lahai-roi, the well of the living One who sees. Whatever wilderness you are in today, you are not invisible to God — He sees you, knows your name, and has not forgotten you."
+      ],
+      verse: "“Thou God seest me: for she said, Have I also here looked after him that seeth me?” — Genesis 16:13 (KJV)",
+      question: "When do you most need to remember God sees you — 1. when you feel forgotten, 2. when you are hurting, 3. when you are waiting, or 4. every day?",
+      points: [
+        "Hagar fled into the wilderness, feeling overlooked (Genesis 16:6–7).",
+        "God found her, called her by name, and gave her a promise (Genesis 16:8–11).",
+        "Hagar named Him El Roi — “Thou God seest me” (Genesis 16:13)."
+      ]
+    },
+    {
+      id: "count-the-stars",
+      title: "Count the Stars — Genesis 15",
+      meta: "1 Nov 2026 · 555 views",
+      desc: "Genesis 15 · God's covenant with Abram",
+      cat: "genesis",
+      bg: "#281d38",
+      accent: "#f3cf7a",
+      tag: "COUNT THE STARS",
+      url: "https://www.instagram.com/reel/DfM5aaoPr-r/",
+      detail: [
+        "Abram had God's promise, but still no child. Honestly, he brought his questions to God: what will You give me, seeing I go childless? (Genesis 15:2). God did not rebuke his honesty — He answered it.",
+        "God brought Abram outside and said, “Look now toward heaven, and tell the stars, if thou be able to number them… So shall thy seed be” (Genesis 15:5). Abram believed the LORD, and God counted it to him for righteousness (Genesis 15:6).",
+        "Then God made a covenant with Abram, promising the land to his descendants (Genesis 15:18). When the promise looks impossible, look up — the God who made the stars keeps His word."
+      ],
+      verse: "“And he believed in the LORD; and he counted it to him for righteousness.” — Genesis 15:6 (KJV)",
+      question: "What helps you trust God's promise — 1. remembering His past faithfulness, 2. His Word, 3. prayer, or 4. looking at creation?",
+      points: [
+        "Abram brought his honest questions to God (Genesis 15:2–3).",
+        "God promised descendants like the stars (Genesis 15:5).",
+        "Abram believed, and it was counted as righteousness (Genesis 15:6).",
+        "God sealed the covenant and promised the land (Genesis 15:18)."
+      ]
+    },
+    {
+      id: "abram-rescues-lot",
+      title: "Abram Rescues Lot — Genesis 14",
+      meta: "30 Oct 2026 · 403 views",
+      desc: "Genesis 14 · Rescue and Melchizedek",
+      cat: "genesis",
+      bg: "#5c3c1e",
+      accent: "#f3d085",
+      tag: "THE RESCUE",
+      url: "https://www.instagram.com/reel/DfHv0f1vC5m/",
+      detail: [
+        "When kings captured Sodom, Abram's nephew Lot was taken prisoner with all his goods (Genesis 14:12). Abram did not hesitate — he armed his 318 trained servants, pursued the kings by night, and brought back Lot, his goods, and all the people (Genesis 14:14–16).",
+        "On his return, Melchizedek, king of Salem and priest of the most high God, brought out bread and wine and blessed Abram: “Blessed be Abram of the most high God, possessor of heaven and earth” (Genesis 14:18–19). Abram gave him a tenth of all.",
+        "Then Abram refused the king of Sodom's offer of the spoils, so no one could say, “I have made Abram rich” (Genesis 14:22–23). Faith rescues others, honours God, and will not be bought."
+      ],
+      verse: "“Blessed be Abram of the most high God, possessor of heaven and earth.” — Genesis 14:19 (KJV)",
+      question: "Which part speaks to you — 1. Abram's courage, 2. Melchizedek's blessing, 3. Abram's generosity, or 4. refusing the spoils?",
+      points: [
+        "Lot was captured when Sodom fell (Genesis 14:12).",
+        "Abram rescued him with 318 trained men (Genesis 14:14–16).",
+        "Melchizedek blessed Abram, and Abram gave a tenth (Genesis 14:18–20).",
+        "Abram refused Sodom's spoils (Genesis 14:22–23)."
+      ]
+    },
+    {
+      id: "abram-lot-part-ways",
+      title: "Abram & Lot Part Ways — Genesis 13",
+      meta: "28 Oct 2026 · 543 views",
+      desc: "Genesis 13 · Sight versus faith",
+      cat: "genesis",
+      bg: "#18304d",
+      accent: "#e4ba59",
+      tag: "CHOOSE WISELY",
+      url: "https://www.instagram.com/reel/DfCmN8-Pris/",
+      detail: [
+        "Abram and Lot had both become so rich in livestock that the land could not support them together, and strife broke out between their herdsmen (Genesis 13:5–7). Abram, the elder, chose peace: “Let there be no strife… for we be brethren” (Genesis 13:8).",
+        "Generously, Abram let Lot choose first. Lot lifted up his eyes and chose the well-watered plain of Jordan by sight — but it led him toward Sodom, a city exceedingly wicked (Genesis 13:10–13).",
+        "After Lot departed, God told Abram to lift up his eyes in every direction: all the land he saw would be given to him and his seed forever, as numerous as the dust of the earth (Genesis 13:14–16). Abram built an altar to the LORD (Genesis 13:18). Choose by faith, not just by sight."
+      ],
+      verse: "“Let there be no strife, I pray thee, between me and thee… for we be brethren.” — Genesis 13:8 (KJV)",
+      question: "How do you make big choices — 1. by what looks best, 2. by prayer, 3. by God's Word, or 4. by wise counsel?",
+      points: [
+        "Strife grew between Abram's and Lot's herdsmen (Genesis 13:7).",
+        "Abram chose peace and let Lot choose first (Genesis 13:8–9).",
+        "Lot chose by sight, toward Sodom (Genesis 13:10–13).",
+        "God promised Abram the land and seed like dust (Genesis 13:14–16)."
+      ]
+    },
+    {
+      id: "call-of-abram",
+      title: "The Call of Abram — Genesis 12",
+      meta: "26 Oct 2026 · 231 views",
+      desc: "Genesis 12 · Leave and follow",
+      cat: "genesis",
+      bg: "#f7efd9",
+      accent: "#0e223d",
+      tag: "THE CALL",
+      url: "https://www.instagram.com/reel/De1xsMSPEe5/",
+      detail: [
+        "God called Abram to leave everything familiar: “Get thee out of thy country, and from thy kindred, and from thy father's house, unto a land that I will shew thee” (Genesis 12:1). With the call came a promise — a great nation, a great name, and blessing for all families of the earth (Genesis 12:2–3).",
+        "Abram obeyed and journeyed to Canaan. At Shechem and again near Bethel, he built altars and called on the name of the LORD (Genesis 12:6–8) — worship marked every step of the journey.",
+        "Yet even Abram stumbled: famine drove him to Egypt, where fear led him to say Sarai was his sister (Genesis 12:10–13). God still protected His promise. The journey of faith begins with one obedient step."
+      ],
+      verse: "“And I will make of thee a great nation, and I will bless thee, and make thy name great; and thou shalt be a blessing.” — Genesis 12:2 (KJV)",
+      question: "What is God asking you to leave behind — 1. comfort, 2. fear, 3. old habits, or 4. doubt?",
+      points: [
+        "God called Abram to leave the familiar (Genesis 12:1).",
+        "The promise: a great nation and blessing to all (Genesis 12:2–3).",
+        "Abram built altars and worshipped at Bethel (Genesis 12:8).",
+        "Famine and fear tested him in Egypt (Genesis 12:10–13)."
+      ]
+    },
+    {
+      id: "tower-of-babel",
+      title: "The Tower of Babel — Genesis 11",
+      meta: "24 Oct 2026 · 785 views",
+      desc: "Genesis 11 · Languages confused",
+      cat: "genesis",
+      bg: "#f2ead9",
+      accent: "#c45531",
+      tag: "BABEL",
+      url: "https://www.instagram.com/reel/De4XHVdEnBo/",
+      detail: [
+        "After the flood, the whole earth had one language. Settling in the plain of Shinar, people said, “Let us build us a city and a tower, whose top may reach unto heaven; and let us make us a name” (Genesis 11:4). Pride wanted glory without God.",
+        "The LORD came down and confused their language, so they could not understand one another, and scattered them across the earth (Genesis 11:7–8). The city was called Babel, because there the LORD confounded the language of all the earth (Genesis 11:9).",
+        "Yet the chapter does not end in confusion. It closes with the family line of Shem, leading down to Abram (Genesis 11:10–32) — God's plan of blessing was still moving forward. Human pride scatters; God's purpose stands."
+      ],
+      verse: "“Therefore is the name of it called Babel; because the LORD did there confound the language of all the earth.” — Genesis 11:9 (KJV)",
+      question: "What does Babel warn us about — 1. pride, 2. building our own name, 3. ignoring God, or 4. all of these?",
+      points: [
+        "One language, one proud plan: a tower to heaven (Genesis 11:1–4).",
+        "God confused their language (Genesis 11:7).",
+        "The people were scattered over the earth (Genesis 11:8–9).",
+        "Shem's line leads onward to Abram (Genesis 11:10–32)."
+      ]
+    },
+    {
+      id: "table-of-nations",
+      title: "Table of Nations — Genesis 10",
+      meta: "22 Oct 2026 · 3K views",
+      desc: "Genesis 10 · Shem, Ham and Japheth",
+      cat: "genesis",
+      bg: "#0e223d",
+      accent: "#e4ba59",
+      tag: "THE NATIONS",
+      url: "https://www.instagram.com/reel/DezOpBVkjmZ/",
+      detail: [
+        "Genesis 10 is often called the Table of Nations. It traces how the families of Noah's three sons — Shem, Ham and Japheth — spread out and filled the earth after the flood (Genesis 10:1, 32).",
+        "Japheth's descendants settled toward the coastlands, Ham's line included Cush, Egypt and Canaan, and from Shem came the line that would lead to Abraham (Genesis 10:2–31). Every nation on earth traces back to one family.",
+        "This chapter reminds us that all peoples share one origin and one Creator. As Paul later said, God “hath made of one blood all nations of men for to dwell on all the face of the earth” (Acts 17:26)."
+      ],
+      verse: "“These are the families of the sons of Noah, after their generations, in their nations: and by these were the nations divided in the earth after the flood.” — Genesis 10:32 (KJV)",
+      question: "Which son's line would you like to explore — 1. Shem, 2. Ham, 3. Japheth, or 4. all three?",
+      points: [
+        "Noah's sons: Shem, Ham and Japheth (Genesis 10:1).",
+        "Their families spread into the nations (Genesis 10:32).",
+        "Shem's line leads toward Abraham (Genesis 10:21–31).",
+        "All nations share one origin (Acts 17:26)."
+      ]
+    },
+    {
+      id: "rainbow-covenant",
+      title: "The Rainbow Covenant — Genesis 9",
+      meta: "20 Oct 2026 · 392 views",
+      desc: "Genesis 9 · God's covenant sign",
+      cat: "genesis",
+      bg: "#144c63",
+      accent: "#f7d58b",
+      tag: "RAINBOW PROMISE",
+      url: "https://www.instagram.com/reel/DeuFECBEmrR/",
+      detail: [
+        "After the flood, God blessed Noah and his sons and made a covenant — not only with them, but with every living creature that came out of the ark (Genesis 9:1, 9–10).",
+        "God promised that never again would a flood destroy the earth, and He set His bow in the cloud as the sign of the covenant: “I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth” (Genesis 9:13).",
+        "Every rainbow is a reminder that God remembers His promise. When storms pass and colours fill the sky, heaven is preaching: God keeps His word."
+      ],
+      verse: "“I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth.” — Genesis 9:13 (KJV)",
+      question: "What does the rainbow remind you of — 1. God's promise, 2. His mercy, 3. a fresh start, or 4. His faithfulness?",
+      points: [
+        "God blessed Noah and his sons (Genesis 9:1).",
+        "The covenant includes every living creature (Genesis 9:9–10).",
+        "Never again a flood to destroy the earth (Genesis 9:11).",
+        "The rainbow is the covenant sign (Genesis 9:13)."
+      ]
+    },
+    {
+      id: "god-remembered-noah",
+      title: "God Remembered Noah — Genesis 8",
+      meta: "18 Oct 2026 · 648 views",
+      desc: "Genesis 8 · Waters recede",
+      cat: "genesis",
+      bg: "#13463d",
+      accent: "#f0c76e",
+      tag: "GOD REMEMBERED",
+      url: "https://www.instagram.com/reel/Deo7ci4kp03/",
+      detail: [
+        "“And God remembered Noah” (Genesis 8:1). After months inside the ark, God sent a wind over the earth and the waters began to recede. The waiting was not forgotten waiting — God was at work.",
+        "Noah sent out a raven, then a dove. The dove returned with an olive leaf in her mouth, a small green sign that dry ground and new life were near (Genesis 8:8–11). Patiently, Noah waited until God told him to come out (Genesis 8:15–16).",
+        "Noah's first act on dry ground was worship: he built an altar and offered sacrifices, and God promised that seedtime and harvest would not cease (Genesis 8:20–22). After every storm, gratitude is the right first step."
+      ],
+      verse: "“And God remembered Noah, and every living thing, and all the cattle that was with him in the ark.” — Genesis 8:1 (KJV)",
+      question: "Which moment encourages you — 1. God remembered Noah, 2. the olive leaf, 3. waiting for God's word, or 4. the altar of thanks?",
+      points: [
+        "God remembered Noah and sent a wind (Genesis 8:1).",
+        "The dove returned with an olive leaf (Genesis 8:11).",
+        "Noah waited for God's instruction to leave (Genesis 8:15–16).",
+        "He built an altar and worshipped (Genesis 8:20)."
+      ]
+    },
+    {
+      id: "the-great-flood",
+      title: "The Great Flood — Genesis 7",
+      meta: "15 Oct 2026 · 2.7K views",
+      desc: "Genesis 7 · Two by two",
+      cat: "genesis",
+      bg: "#281d38",
+      accent: "#f3cf7a",
+      tag: "TWO BY TWO",
+      url: "https://www.instagram.com/reel/DehL9okkpHy/",
+      detail: [
+        "When the ark was ready, God told Noah to bring his family and the animals inside — two by two, male and female, of every kind, so life would be preserved on the earth (Genesis 7:1–3, 8–9). Imagine the sound of all those animals marching in!",
+        "Then the rain fell for forty days and forty nights, and the fountains of the deep broke open (Genesis 7:11–12). But inside the ark, Noah's family was safe — because the LORD Himself shut the door (Genesis 7:16).",
+        "The flood shows both God's judgement on evil and His mercy to those who trust Him. The same God who shut Noah in still keeps His people safe today."
+      ],
+      verse: "“And they went in unto Noah into the ark, two and two of all flesh, wherein is the breath of life.” — Genesis 7:15 (KJV)",
+      question: "Which part do you love most — 1. the animals two by two, 2. God shutting the door, 3. Noah's obedience, or 4. God's protection?",
+      points: [
+        "Animals came two by two into the ark (Genesis 7:8–9, 15).",
+        "Rain fell forty days and forty nights (Genesis 7:12).",
+        "The LORD shut Noah in (Genesis 7:16).",
+        "God preserved life through the flood (Genesis 7:23)."
+      ]
+    },
+    {
+      id: "noah-and-the-ark",
+      title: "Noah & the Ark — Genesis 6",
+      meta: "14 Oct 2026 · 877 views",
+      desc: "Genesis 6 · Build the ark",
+      cat: "genesis",
+      bg: "#5c3c1e",
+      accent: "#f3d085",
+      tag: "BUILD THE ARK",
+      url: "https://www.instagram.com/reel/DeevCvsz4xt/",
+      detail: [
+        "By Noah's time, the wickedness of man was great in the earth, and every imagination of the heart was only evil continually (Genesis 6:5). God grieved over what humanity had become — yet in the darkness, one man stood out.",
+        "“But Noah found grace in the eyes of the LORD.” Noah was a just man, perfect in his generations, and he walked with God (Genesis 6:8–9). God told him to build an ark of gopher wood, with rooms, a window and a door, to save his family and the animals (Genesis 6:14–21).",
+        "Noah did everything God commanded, even though he had never seen such a flood (Genesis 6:22). Obedience before understanding — that is the faith God honours."
+      ],
+      verse: "“But Noah found grace in the eyes of the LORD.” — Genesis 6:8 (KJV)",
+      question: "What stands out to you — 1. Noah found grace, 2. Noah walked with God, 3. building by faith, or 4. complete obedience?",
+      points: [
+        "Human wickedness grieved God (Genesis 6:5–6).",
+        "Noah found grace and walked with God (Genesis 6:8–9).",
+        "God gave the ark's design and purpose (Genesis 6:14–21).",
+        "Noah obeyed all God commanded (Genesis 6:22)."
+      ]
+    },
+    {
+      id: "adam-to-noah",
+      title: "Adam to Noah — Genesis 5 Family Tree",
+      meta: "12 Oct 2026 · 366K views",
+      desc: "Genesis 5 · Ten generations",
+      cat: "genesis",
+      bg: "#18304d",
+      accent: "#e4ba59",
+      tag: "FAMILY TREE",
+      url: "https://www.instagram.com/reel/DeZeqnIkgoL/",
+      detail: [
+        "Genesis 5 traces ten generations from Adam to Noah: Adam, Seth, Enosh, Kenan, Mahalalel, Jared, Enoch, Methuselah, Lamech and Noah. Each name carries a story, and together they show God's promise passing from father to son.",
+        "Enoch stands out in the list: “Enoch walked with God: and he was not; for God took him” (Genesis 5:24). His son Methuselah lived 969 years — the longest life recorded in the Bible (Genesis 5:27).",
+        "The chapter ends with Lamech naming his son Noah, saying, “This same shall comfort us concerning our work and toil of our hands” (Genesis 5:29). Behind every family tree, God is quietly writing His plan of salvation."
+      ],
+      verse: "“And Enoch walked with God: and he was not; for God took him.” — Genesis 5:24 (KJV)",
+      question: "Who fascinates you most — 1. Adam, 2. Enoch, 3. Methuselah, or 4. Noah?",
+      points: [
+        "Ten generations from Adam to Noah (Genesis 5).",
+        "Enoch walked with God and was taken (Genesis 5:24).",
+        "Methuselah lived 969 years (Genesis 5:27).",
+        "Noah was named in hope of comfort (Genesis 5:29)."
+      ]
+    },
+    {
+      id: "cain-and-abel",
+      title: "Cain & Abel — Genesis 4",
+      meta: "10 Oct 2026 · 1.4K views",
+      desc: "Genesis 4 · Two offerings",
+      cat: "genesis",
+      bg: "#f7efd9",
+      accent: "#0e223d",
+      tag: "TWO BROTHERS",
+      url: "https://www.instagram.com/reel/DePLd7UEh-H/",
+      detail: [
+        "Adam and Eve's sons brought offerings to God: Cain from the fruit of the ground, and Abel the firstlings of his flock (Genesis 4:3–4). God respected Abel and his offering, but not Cain's — and Cain became very angry.",
+        "God lovingly warned Cain: “Sin lieth at the door. And unto thee shall be his desire, and thou shalt rule over him” (Genesis 4:7). But Cain ignored the warning, rose up against Abel in the field, and killed him (Genesis 4:8).",
+        "When God asked, “Where is Abel thy brother?” Cain answered, “Am I my brother's keeper?” (Genesis 4:9). Yet grace still spoke: God later gave Adam and Eve another son, Seth, and in his days people began to call on the name of the LORD (Genesis 4:25–26)."
+      ],
+      verse: "“If thou doest well, shalt thou not be accepted? and if thou doest not well, sin lieth at the door.” — Genesis 4:7 (KJV)",
+      question: "What lesson hits you — 1. give God your best, 2. master your anger, 3. heed God's warning, or 4. care for your brother?",
+      points: [
+        "Cain and Abel brought different offerings (Genesis 4:3–5).",
+        "God warned Cain that sin was crouching (Genesis 4:7).",
+        "Cain killed Abel and asked, “Am I my brother's keeper?” (Genesis 4:8–9).",
+        "Seth was born, and people called on the LORD (Genesis 4:25–26)."
+      ]
+    },
+    {
+      id: "the-fall",
+      title: "The Fall — Genesis 3",
+      meta: "8 Oct 2026 · 917 views",
+      desc: "Genesis 3 · The promise in the garden",
+      cat: "genesis",
+      bg: "#f2ead9",
+      accent: "#c45531",
+      tag: "THE FALL",
+      url: "https://www.instagram.com/reel/DeMmp8Hks-B/",
+      detail: [
+        "In the garden, the serpent questioned God's word — “Yea, hath God said…?” (Genesis 3:1). Eve saw that the forbidden fruit looked good, took it, ate, and gave to Adam, who also ate (Genesis 3:6). In that moment, sin and death entered the world.",
+        "Shame and hiding followed, and God pronounced consequences for the serpent, the woman and the man (Genesis 3:14–19). Yet even in judgement, God spoke hope: the seed of the woman would bruise the serpent's head (Genesis 3:15) — the first promise of a Saviour.",
+        "Then God made coats of skins and clothed Adam and Eve (Genesis 3:21) — mercy covering their shame. The story of redemption begins right where humanity fell."
+      ],
+      verse: "“And I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel.” — Genesis 3:15 (KJV)",
+      question: "What speaks to you — 1. the serpent's lie, 2. the consequences, 3. God's promise, or 4. God's mercy in clothing them?",
+      points: [
+        "The serpent questioned God's word (Genesis 3:1–5).",
+        "Adam and Eve ate and hid in shame (Genesis 3:6–8).",
+        "God promised the seed who would crush evil (Genesis 3:15).",
+        "God clothed them with coats of skins (Genesis 3:21)."
+      ]
+    },
+    {
+      id: "in-the-garden",
+      title: "In the Garden — Genesis 2",
+      meta: "6 Oct 2026 · 713 views",
+      desc: "Genesis 2 · Eden and the helper",
+      cat: "genesis",
+      bg: "#0e223d",
+      accent: "#e4ba59",
+      tag: "EDEN",
+      url: "https://www.instagram.com/reel/DeKB3TuEmF1/",
+      detail: [
+        "God formed man from the dust of the ground and breathed into his nostrils the breath of life, and man became a living soul (Genesis 2:7). We are dust, yet filled with God's own breath — made for fellowship with Him.",
+        "God planted a garden in Eden and placed the man there to dress it and keep it, with freedom to eat of every tree except the tree of the knowledge of good and evil (Genesis 2:8–17). Work, worship and trust belonged together from the beginning.",
+        "Seeing that it was not good for man to be alone, God made a helper suitable for him, and Adam joyfully named her Woman (Genesis 2:18–23). Marriage was God's good gift before sin ever entered the world."
+      ],
+      verse: "“And the LORD God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul.” — Genesis 2:7 (KJV)",
+      question: "Which part do you love — 1. the breath of life, 2. the garden of Eden, 3. the tree of life, or 4. the helper God made?",
+      points: [
+        "Man was formed from dust and God's breath (Genesis 2:7).",
+        "God planted Eden and gave man its care (Genesis 2:8–15).",
+        "One tree was forbidden (Genesis 2:16–17).",
+        "God made a helper suitable for Adam (Genesis 2:18–23)."
+      ]
+    },
+    {
+      id: "walking-with-jesus-kids",
+      title: "Walking with Jesus — Kids Sing-Along",
+      meta: "23 Jul 2026 · 397 views",
+      desc: "Kids worship sing-along",
+      cat: "kids",
+      bg: "#144c63",
+      accent: "#f7d58b",
+      tag: "KIDS SING-ALONG",
+      url: "https://www.instagram.com/reel/DbKfzBkzES6/",
+      detail: [
+        "Sing along, kids! This joyful song is all about walking with Jesus every day — at home, at school, and wherever you go. Jesus loves to be with you, and He is the best friend you will ever have.",
+        "The Bible says, “Enoch walked with God” (Genesis 5:24), and Jesus promised His friends, “Lo, I am with you alway, even unto the end of the world” (Matthew 28:20). That means Jesus walks with you too!",
+        "So clap your hands, sing out loud, and remember: every step you take, Jesus is right beside you. Share this song with a friend who needs a smile today."
+      ],
+      verse: "“Lo, I am with you alway, even unto the end of the world.” — Matthew 28:20 (KJV)",
+      question: "Where will you walk with Jesus today — 1. at home, 2. at school, 3. with friends, or 4. everywhere?",
+      points: [
+        "A joyful sing-along about walking with Jesus.",
+        "Enoch walked with God (Genesis 5:24).",
+        "Jesus promises to be with us always (Matthew 28:20)."
+      ]
+    },
+    {
+      id: "kids-worship-song",
+      title: "Bible Buddies Kids Worship Song",
+      meta: "13 Jul 2026 · 369 views",
+      desc: "Kids praise sing-along",
+      cat: "kids",
+      bg: "#13463d",
+      accent: "#f0c76e",
+      tag: "KIDS WORSHIP",
+      url: "https://www.instagram.com/reel/Dauy777zWN5/",
+      detail: [
+        "It's praise time, Bible Buddies! This sing-along worship song helps kids lift their voices and thank Jesus with happy hearts. Sing it loud, sing it proud — God loves to hear children praise Him.",
+        "The Bible says, “Out of the mouth of babes and sucklings thou hast perfected praise” (Matthew 21:16). Your song matters to God, no matter how small you are.",
+        "Gather the family, press play, and worship together. “Let every thing that hath breath praise the LORD” (Psalm 150:6) — that includes you!"
+      ],
+      verse: "“Let every thing that hath breath praise the LORD. Praise ye the LORD.” — Psalm 150:6 (KJV)",
+      question: "How will you praise Jesus today — 1. singing, 2. clapping, 3. dancing, or 4. all of these?",
+      points: [
+        "A happy sing-along praise song for kids.",
+        "God delights in children's praise (Matthew 21:16).",
+        "Everything that has breath should praise the LORD (Psalm 150:6)."
+      ]
+    },
+    {
+      id: "kids-bible-sing-along",
+      title: "Kids Bible Sing-Along",
+      meta: "5 Jul 2026 · 291 views",
+      desc: "Animated kids Bible song",
+      cat: "kids",
+      bg: "#281d38",
+      accent: "#f3cf7a",
+      tag: "SING-ALONG",
+      url: "https://www.instagram.com/reel/DaZ5Tviz6ox/",
+      detail: [
+        "Welcome to Bible Buddies, kids! This animated sing-along is a fun way to learn about God through music. Sing the words, watch the pictures, and let the Bible come alive in your heart.",
+        "Songs help us remember God's truth. The Bible tells us to sing to the LORD a new song and declare His glory (Psalm 96:1–3) — and that's exactly what this little song does.",
+        "Parents, sing along with your children and talk about the Bible story afterwards. Little songs can plant big seeds of faith that grow for a lifetime."
+      ],
+      verse: "“O sing unto the LORD a new song: sing unto the LORD, all the earth.” — Psalm 96:1 (KJV)",
+      question: "What do you like best — 1. the singing, 2. the animation, 3. the Bible story, or 4. singing with family?",
+      points: [
+        "An animated Bible sing-along for young kids.",
+        "Singing helps children remember God's truth.",
+        "Sing unto the LORD a new song (Psalm 96:1)."
       ]
     }
   ];
@@ -437,35 +1315,50 @@
   $('#open-featured-reel-notes').addEventListener('click', () => openReelModal(reels[0]));
   $('#featured-reel-thumb').addEventListener('click', () => openReelModal(reels[0]));
 
-  let activeReelCat = 'all';
+  const reelCategories = [
+    { id: 'study', name: 'Study Guides', blurb: 'One question, one complete list, scripture for every point — save these for study night.' },
+    { id: 'genesis', name: 'Genesis', blurb: 'From creation to Joseph — the family stories where it all began.' },
+    { id: 'christmas', name: 'Christmas', blurb: 'Prophecies, timelines and the wonder of Emmanuel — God with us.' },
+    { id: 'prayer', name: 'Prayer & Hope', blurb: 'For waiting seasons, hard days and anyone who needs to keep praying.' },
+    { id: 'kids', name: 'Kids', blurb: 'Sing-alongs and worship songs for little hearts.' }
+  ];
+  let activeReelCat = null;
   let reelQuery = '';
 
-  function renderReels() {
-    const filtered = reels.filter(r => {
-      const catOk = activeReelCat === 'all' || r.cat === activeReelCat;
-      const q = reelQuery.trim().toLowerCase();
-      const qOk = !q || r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q);
-      return catOk && qOk;
-    });
-
-    $('#reel-count-label').textContent = `Showing ${filtered.length} of ${reels.length} featured reels — newest first`;
-    const grid = $('#reels-grid');
-    if (!filtered.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1;padding:30px;text-align:center;background:var(--surface);border-radius:16px;border:1px solid var(--border);">No reels matched "${reelQuery}". Try "Moses", "Abraham", or "Christmas".</div>`;
-      return;
-    }
-    grid.innerHTML = filtered.map(r => `
+  function reelCard(r) {
+    return `
       <article class="reel-card" data-reel-id="${r.id}">
         <div class="reel-card-cover">${makeCoverSvg(r)}</div>
         <div class="reel-card-body">
           <div class="reel-meta">${r.meta}</div>
           <h3>${r.title}</h3>
           <p>${r.desc}</p>
-          <span class="reel-link">Read notes &amp; watch ↗</span>
+          <span class="reel-link">Read description &amp; watch ↗</span>
         </div>
-      </article>
-    `).join('');
+      </article>`;
+  }
 
+  function renderReels() {
+    const q = reelQuery.trim().toLowerCase();
+    const matches = r => !q || r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q);
+    const cats = reelCategories.filter(c => !activeReelCat || c.id === activeReelCat);
+    let shown = 0;
+    const sections = cats.map(c => {
+      const items = reels.filter(r => r.cat === c.id && matches(r));
+      shown += items.length;
+      if (!items.length) return '';
+      return `
+        <div class="reel-category" data-category="${c.id}" style="grid-column:1/-1;">
+          <h3 style="color:var(--heading);margin:26px 0 4px;font-size:24px;">${c.name} <span style="color:var(--teal);font-size:15px;font-weight:700;">· ${items.length} reel${items.length === 1 ? '' : 's'}</span></h3>
+          <p style="color:var(--ink);margin:0 0 14px;">${c.blurb}</p>
+          <div class="reels-grid">${items.map(reelCard).join('')}</div>
+        </div>`;
+    }).join('');
+    $('#reel-count-label').textContent = activeReelCat
+      ? `Showing ${shown} reel${shown === 1 ? '' : 's'} in ${reelCategories.find(c => c.id === activeReelCat).name} — tap the category again to see every section`
+      : `${reels.length} reels in ${reelCategories.length} categories — newest first in each`;
+    const grid = $('#reels-grid');
+    grid.innerHTML = sections || `<div style="grid-column:1/-1;padding:30px;text-align:center;background:var(--surface);border-radius:16px;border:1px solid var(--border);">No reels matched "${reelQuery}". Try "Moses", "Abraham", or "Christmas".</div>`;
     $$('.reel-card', grid).forEach(card => {
       card.addEventListener('click', () => {
         const reel = reels.find(r => r.id === card.dataset.reelId);
@@ -476,9 +1369,10 @@
 
   $$('#reel-filter-pills .pill').forEach(btn => {
     btn.addEventListener('click', () => {
+      const wasActive = btn.classList.contains('active');
       $$('#reel-filter-pills .pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeReelCat = btn.dataset.filter;
+      if (wasActive) { activeReelCat = null; }
+      else { btn.classList.add('active'); activeReelCat = btn.dataset.filter; }
       renderReels();
     });
   });
