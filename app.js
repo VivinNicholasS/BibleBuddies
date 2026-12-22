@@ -2417,6 +2417,40 @@
     selectKidsDay(todayKidsDay);
   })();
 
+
+  // Daily verse scrolling ticker at the top
+  (function verseTicker() {
+    const track = $('#verse-ticker-track');
+    if (!track) return;
+    function sync() {
+      const t = $('#daily-verse-text'), r = $('#daily-verse-ref');
+      if (t && r) track.textContent = '✦ Daily Bible Verse: ' + t.textContent + ' — ' + r.textContent + ' ✦';
+    }
+    sync(); setInterval(sync, 2000);
+  })();
+  // Top-right Menu dropdown
+  (function topMenu() {
+    const btn = $('#top-menu-btn'), panel = $('#top-menu-panel');
+    if (!btn || !panel) return;
+    btn.addEventListener('click', (e) => { e.stopPropagation(); panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', String(!panel.hidden)); });
+    panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { panel.hidden = true; }));
+    document.addEventListener('click', (e) => { if (!panel.contains(e.target)) panel.hidden = true; });
+  })();
+  // 7-Day Christmas Plan popup
+  (function christmasPlanPopup() {
+    const link = $('#christmas-plan-link'), modal = $('#christmas-plan-modal');
+    if (!link || !modal) return;
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const src = $('#christmas-plan-list'), dst = $('#christmas-plan-modal-list');
+      if (src && dst) dst.innerHTML = src.innerHTML;
+      modal.hidden = false;
+    });
+    $('#christmas-plan-close').addEventListener('click', () => { modal.hidden = true; });
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.hidden = true; });
+  })();
+
   renderPlansDirectory();
   renderActivePlan();
 })();

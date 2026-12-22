@@ -9,9 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
+  <div class="verse-ticker" aria-label="Daily Bible verse"><div class="verse-ticker-track" id="verse-ticker-track">Daily Bible Verse</div></div>
 
   <!-- Header -->
   <header class="site-header">
@@ -33,13 +34,20 @@
           <li><a href="#christmas">Christmas</a></li>
           <li><a href="#stories">Stories</a></li>
           <li><a href="#kids-corner">Kids Corner</a></li>
-          <li><a href="#reading-plan">Study Guides</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="#all-reading-plans">Study Guides</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
         <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm nav-ig-cta" id="nav-instagram-cta">Follow on Instagram</a>
+        <div class="top-menu">
+          <button type="button" class="btn btn-outline btn-sm" id="top-menu-btn" aria-expanded="false" aria-haspopup="true">Menu ▾</button>
+          <div class="top-menu-panel" id="top-menu-panel" hidden>
+            <a href="#quick-paths">Quick paths</a>
+            <a href="#family-tree">Bible Family Tree</a>
+            <a href="#about">About</a>
+          </div>
+        </div>
         <button type="button" class="menu-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
       </div>
     </div>
@@ -50,7 +58,9 @@
       <a href="#christmas">Christmas</a>
       <a href="#stories">Stories</a>
       <a href="#kids-corner">Kids Corner</a>
-      <a href="#reading-plan">Study Guides</a>
+      <a href="#all-reading-plans">Study Guides</a>
+      <a href="#quick-paths">Quick paths</a>
+      <a href="#family-tree">Bible Family Tree</a>
       <a href="#about">About</a>
       <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" style="margin-top:12px;width:100%;">Follow @bible_buddies.official ↗</a>
     </div>
@@ -154,7 +164,7 @@
     </section>
 
     <!-- 3 Feature Pillars -->
-    <section class="section section-cream">
+    <section class="section section-cream" id="quick-paths">
       <div class="container">
         <div class="pillars-grid">
           <article class="pillar-card">
@@ -172,7 +182,7 @@
               <h3>Study Guides</h3>
               <p>Guided reading plans for every season — seven days to Bethlehem, Genesis in 21 days, Psalms, Proverbs and more, one portion a day.</p>
             </div>
-            <a href="#reading-plan" class="reel-link teal-link">See the Study Guides →</a>
+            <a href="#all-reading-plans" class="reel-link teal-link">See the Study Guides →</a>
           </article>
 
           <article class="pillar-card">
@@ -365,7 +375,7 @@
               <p>You don't need a lesson plan. Ask today's question at breakfast, in the car or at bedtime, listen well, then pray the short prayer together.</p>
               <div class="flex-actions">
                 <a href="#stories" class="btn btn-gold btn-sm">Read a bedtime story</a>
-                <a href="#reading-plan" class="btn btn-outline btn-sm light-outline">14-day bedtime Study Guide</a>
+                <a href="#all-reading-plans" class="btn btn-outline btn-sm light-outline">14-day bedtime Study Guide</a>
               </div>
             </div>
             <div class="parents-prompt-card">
@@ -395,7 +405,7 @@
     </section>
 
     <!-- Study Guides: 7-Day Christmas Plan -->
-    <section class="section section-dark" id="reading-plan">
+    <section class="section section-dark" id="reading-plan" hidden>
       <div class="container">
         <span class="eyebrow">Study Guides · 7-Day Christmas Plan</span>
         <h2>Walk to Bethlehem <span class="serif-accent">in seven days</span></h2>
@@ -418,6 +428,7 @@
       <div class="container">
         <span class="eyebrow">Study Guides</span>
         <h2>10 Study Guides <span class="serif-accent">to choose from</span></h2>
+        <p class="lead"><a href="#" id="christmas-plan-link" style="color:var(--gold);font-weight:700;text-decoration:underline;">Study Guides · 7-Day Christmas Plan — Walk to Bethlehem in seven days</a></p>
         <p class="lead">Finished this season's seven days, or starting somewhere else entirely? Pick a plan by the time you have and the theme on your heart — open it, read one portion a day, and mark each one off as you go.</p>
 
         <div class="pills" id="plan-filter-pills">
@@ -498,7 +509,7 @@
             <p class="muted-text">Whether you're reading to your kids at bedtime, leading a family devotion, or studying on your own with a cup of tea, there's a seat for you here. Come as you are — bring your questions.</p>
             <div class="flex-actions">
               <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Follow @bible_buddies.official</a>
-              <a href="#reading-plan" class="btn btn-outline btn-sm">Start a Study Guide</a>
+              <a href="#all-reading-plans" class="btn btn-outline btn-sm">Start a Study Guide</a>
             </div>
           </div>
 
@@ -569,7 +580,16 @@
         <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Follow @bible_buddies.official ↗</a>
       </div>
     </section>
-  </main>
+    <div class="plan-modal" id="christmas-plan-modal" hidden role="dialog" aria-modal="true" aria-label="Study Guides 7-Day Christmas Plan">
+    <div class="plan-modal-card">
+      <button type="button" class="plan-modal-close" id="christmas-plan-close" aria-label="Close">✕</button>
+      <span class="eyebrow">Study Guides · 7-Day Christmas Plan</span>
+      <h3>Walk to Bethlehem in seven days</h3>
+      <p class="muted-text">One short reading a day for the week of Christmas — perfect for family devotion around the table.</p>
+      <div id="christmas-plan-modal-list"></div>
+    </div>
+  </div>
+</main>
 
   <!-- Footer -->
   <footer class="site-footer">
@@ -585,7 +605,7 @@
           <a href="#christmas">Christmas</a>
               <a href="#stories">Stories</a>
           <a href="#kids-corner">Kids Corner</a>
-          <a href="#reading-plan">Study Guides</a>
+          <a href="#all-reading-plans">Study Guides</a>
           <a href="https://www.instagram.com/bible_buddies.official/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
         </div>
       </div>
@@ -604,6 +624,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

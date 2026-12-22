@@ -1531,3 +1531,15 @@ html, body {
 .day-chip.today{outline:2px solid var(--gold);background:rgba(228,186,89,.16)}
 .day-chip.today strong{color:var(--gold)}
 .kids-day-detail{margin:18px 0 4px;padding:20px 22px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface)}
+
+.verse-ticker{background:var(--navy,#0e223d);color:#f5d98b;overflow:hidden;white-space:nowrap;padding:8px 0;font-size:14px;font-weight:600}
+.verse-ticker-track{display:inline-block;padding-left:100%;animation:verse-scroll 30s linear infinite}
+@keyframes verse-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.top-menu{position:relative}
+.top-menu-panel{position:absolute;right:0;top:calc(100% + 8px);background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-sm);min-width:200px;padding:8px;z-index:60}
+.top-menu-panel a{display:block;padding:10px 12px;border-radius:8px;color:var(--heading);text-decoration:none;font-weight:600}
+.top-menu-panel a:hover{background:rgba(228,186,89,.15)}
+.plan-modal{position:fixed;inset:0;background:rgba(6,17,32,.72);z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
+.plan-modal[hidden]{display:none}
+.plan-modal-card{background:var(--surface);color:var(--heading);border-radius:18px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:28px;position:relative}
+.plan-modal-close{position:absolute;top:14px;right:14px;border:1px solid var(--border);background:transparent;border-radius:50%;width:36px;height:36px;cursor:pointer;color:var(--heading)}
