@@ -79,9 +79,35 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
+      id: 'mary-mother-of-jesus',
+      title: 'Mary: Mother of Jesus',
+      meta: '23 Dec 2026 · Just posted',
+      desc: 'Luke 1–2 · John 2 & 19',
+      cat: 'christmas',
+      bg: '#0e223d',
+      accent: '#e4ba59',
+      tag: 'CHRISTMAS',
+      url: 'https://www.instagram.com/reel/DhSyxlWPYCL/',
+      detail: [
+        'Mary said “yes” before she had all the answers — and history changed forever. This one-page Bible study follows Mary, the mother of Jesus, from a quiet village in Nazareth to standing courageously at the foot of the cross (Luke 1–2; John 2 & 19).',
+        'When the angel Gabriel announced that she would conceive and bear a son named Jesus, Mary asked how this could be, then answered in humble obedience: “I am the Lord’s servant. May your word to me be fulfilled” (Luke 1:26–38). Her song of praise, the Magnificat, magnifies God for His mercy and faithfulness (Luke 1:46–55).',
+        'Mary treasured what she saw and heard, pondering it in her heart — after the shepherds visited the newborn Jesus (Luke 2:19) and again when the twelve-year-old Jesus was found in the temple (Luke 2:51). Hers was a reflective faith that stored up God’s word in every season.',
+        'At the wedding in Cana, Mary brought the need to Jesus and told the servants, “Do whatever he tells you” (John 2:3–5) — trusting His word even before the miracle. And at the cross, she stood near Jesus in His suffering, where He entrusted her to the beloved disciple’s care (John 19:25–27).',
+        'Humble obedience, reflective faith, steadfast love and trust in God’s word: Mary’s life shows what it looks like to believe God in the announcement, in the waiting, and in the sorrow. Which lesson speaks to you most today?'
+      ],
+      verse: '“I am the Lord’s servant. May your word to me be fulfilled.” — Luke 1:38 (NIV)',
+      question: 'Which lesson from Mary speaks to you most — 1. humble obedience, 2. reflective faith, 3. steadfast love, or 4. trusting God’s word?',
+      points: [
+        'Humble obedience: “May your word to me be fulfilled” (Luke 1:38).',
+        'Reflective faith: Mary treasured and pondered these things in her heart (Luke 2:19, 51).',
+        'Trusting God’s word: “Do whatever he tells you” (John 2:5).',
+        'Steadfast love: Mary stood near the cross of Jesus (John 19:25).'
+      ]
+    },
+    {
       id: 'two-days-until-christmas',
       title: '2 Days Until Christmas!',
-      meta: '23 Dec 2026 · Just posted',
+      meta: '23 Dec 2026 · 725 views',
       desc: 'Luke 2:11',
       cat: 'christmas',
       bg: '#0e223d',
