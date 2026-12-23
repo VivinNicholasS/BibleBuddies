@@ -79,9 +79,35 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
+      id: 'two-days-until-christmas',
+      title: '2 Days Until Christmas!',
+      meta: '23 Dec 2026 · Just posted',
+      desc: 'Luke 2:11',
+      cat: 'christmas',
+      bg: '#0e223d',
+      accent: '#e4ba59',
+      tag: 'CHRISTMAS',
+      url: 'https://www.instagram.com/reel/DhRj6deObtL/',
+      detail: [
+        'With two days to go until Christmas, this short countdown reel points us back to the heart of the season: the greatest gift was not placed under a tree — He was laid in a manger (Luke 2:7).',
+        'On the night Jesus was born, an angel brought the shepherds “good tidings of great joy, which shall be to all people” (Luke 2:10). The good news was not for a select few; it was for all people, then and now.',
+        'The angel’s message is the verse at the centre of this reel: “For unto you is born this day in the city of David a Saviour, which is Christ the Lord” (Luke 2:11). Jesus was born in Bethlehem, the city of David, just as Micah had foretold centuries earlier (Micah 5:2).',
+        'He is called Saviour because He came to save His people from their sins (Matthew 1:21), and Christ the Lord because He is God’s promised, anointed King. The baby in the manger is both a gift to receive and a Lord to worship.',
+        'As Christmas draws near, may your home be filled with His peace, your heart with His joy, and your family with His love. Take a moment today to thank God for the gift of Jesus.'
+      ],
+      verse: '“For unto you is born this day in the city of David a Saviour, which is Christ the Lord.” — Luke 2:11 (KJV)',
+      question: 'What are you most thankful for this Christmas — 1. Jesus, our Saviour, 2. family together, 3. God’s provision, or 4. peace in your heart?',
+      points: [
+        'The greatest gift was laid in a manger, not placed under a tree (Luke 2:7).',
+        'The angel’s good tidings of great joy are for all people (Luke 2:10).',
+        'Jesus was born in Bethlehem, the city of David (Luke 2:11; Micah 5:2).',
+        'He is Saviour and Christ the Lord (Luke 2:11; Matthew 1:21).'
+      ]
+    },
+    {
       id: 'joseph-earthly-father',
       title: 'Joseph: Earthly Father of Jesus',
-      meta: '22 Dec 2026 · Just posted',
+      meta: '22 Dec 2026 · 310 views',
       desc: 'Matthew 1–2 · Luke 2',
       cat: 'christmas',
       bg: '#0e223d',
