@@ -2558,3 +2558,6 @@
   renderPlansDirectory();
   renderActivePlan();
 })();
+
+// Parables tracker filter
+(function(){var btns=document.querySelectorAll('[data-tracker-filter]');if(!btns.length)return;btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.classList.toggle('is-active',x===b)});var f=b.getAttribute('data-tracker-filter');document.querySelectorAll('.tracker-row').forEach(function(r){r.hidden=f!=='all'&&r.getAttribute('data-status')!==f});});});})();
