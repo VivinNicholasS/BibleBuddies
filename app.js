@@ -92,9 +92,60 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
+      id: 'bethlehem-house-of-bread',
+      title: 'Bethlehem: House of Bread',
+      meta: '24 Dec 2026 · Just posted',
+      desc: 'Micah 5:2 · Luke 2',
+      cat: 'christmas',
+      bg: '#0e223d',
+      accent: '#e4ba59',
+      tag: 'CHRISTMAS',
+      url: 'https://www.instagram.com/reel/DhVXmCSPqMG/',
+      detail: [
+        'Bethlehem means “House of Bread” — and it is the town where Jesus, the Bread of Life, was born. This one-page Bible study traces how a small Judean village was woven into God’s redemption story long before the angels sang over the manger (Micah 5:2; Luke 2).',
+        'Bethlehem appears early in Scripture: Rachel was buried on the way to Ephrath, that is, Bethlehem (Genesis 35:19). Generations later, Ruth and Boaz met in Bethlehem’s fields, and from their family line came Obed, Jesse, and King David (Ruth 1–4).',
+        'Bethlehem became known as the city of David, the town where Samuel anointed David as king (1 Samuel 16:1–13). When Joseph and Mary travelled there for the census, Jesus was born in David’s town, just as the angel announced to the shepherds (Luke 2:4–11).',
+        'Centuries before, the prophet Micah had named this little town: “But you, Bethlehem Ephrathah... out of you will come for me one who will be ruler over Israel” (Micah 5:2). God kept that promise in a humble place, not a palace.',
+        'Jesus later said, “I am the bread of life” (John 6:35). The Bread of Life born in the House of Bread reminds us that God loves to launch His greatest plans in humble places — and that He Himself is the nourishment our souls need.'
+      ],
+      verse: '“But you, Bethlehem Ephrathah, though you are small among the clans of Judah, out of you will come for me one who will be ruler over Israel.” — Micah 5:2 (NIV)',
+      question: 'Which lesson from Bethlehem speaks to you most — 1. God uses humble places, 2. Jesus the Bread of Life, 3. God’s promise in Micah 5:2, or 4. Bethlehem’s story from Ruth to David?',
+      points: [
+        'Bethlehem means “House of Bread” (Micah 5:2).',
+        'From Ruth and Boaz in Bethlehem came the line of David (Ruth 4:17–22).',
+        'Jesus was born in Bethlehem, the city of David (Luke 2:4–11).',
+        'Jesus is the Bread of Life (John 6:35).'
+      ]
+    },
+    {
+      id: 'amen-god-bless-you-abundantly',
+      title: 'Amen! God Bless You Abundantly',
+      meta: '24 Dec 2026 · Christmas Eve post',
+      desc: 'Christmas Eve blessing',
+      cat: 'christmas',
+      bg: '#0e223d',
+      accent: '#e4ba59',
+      tag: 'CHRISTMAS',
+      url: 'https://www.instagram.com/p/DhUkgzDzfNK/',
+      detail: [
+        'On Christmas Eve, this short Bible Buddies post says it simply: “Amen! God bless you abundantly.” It is a blessing spoken over every reader as we wait to celebrate the birth of Jesus.',
+        '“Amen” means “so be it” — a word of agreement and trust. When God’s promises are declared, His people answer Amen, resting in the truth that He keeps His word (2 Corinthians 1:20).',
+        'The greatest blessing of Christmas is Jesus Himself, born in Bethlehem as Saviour, Christ the Lord (Luke 2:11). Through Him, God’s grace and peace come to all who receive Him (John 1:16–17).',
+        'So receive this Christmas Eve blessing with faith: may the Lord bless you and keep you, and fill your home with His peace this Christmas (Numbers 6:24–26).'
+      ],
+      verse: '“The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you.” — Numbers 6:24–25 (NIV)',
+      question: 'What blessing are you thanking God for this Christmas Eve — 1. Jesus our Saviour, 2. family, 3. God’s provision, or 4. peace in your heart?',
+      points: [
+        'Amen: God’s promises are “Yes” in Christ (2 Corinthians 1:20).',
+        'Jesus is born: a Saviour, Christ the Lord (Luke 2:11).',
+        'Grace upon grace through Jesus Christ (John 1:16).',
+        'The Lord bless you and keep you (Numbers 6:24).'
+      ]
+    },
+    {
       id: 'this-is-christmas-this-is-the-reason',
       title: 'This is Christmas. This is the Reason.',
-      meta: '24 Dec 2026 · Just posted',
+      meta: '24 Dec 2026 · ~77 views',
       desc: 'Luke 2:11',
       cat: 'christmas',
       bg: '#0e223d',
