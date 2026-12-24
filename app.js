@@ -39,6 +39,19 @@
     menuBtn.setAttribute('aria-expanded', 'false');
   }));
 
+  // Daily verse date: always today's date in IST, updating at midnight
+  (function dailyDatePill() {
+    const pill = $('#daily-date-pill');
+    if (!pill) return;
+    function update() {
+      const today = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      }).format(new Date());
+      pill.textContent = 'Today · ' + today;
+    }
+    update(); setInterval(update, 60000);
+  })();
+
   // Daily Verse Translations (KJV, NIV, ESV)
   const dailyVerseVersions = {
     KJV: {
