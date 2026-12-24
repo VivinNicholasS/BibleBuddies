@@ -92,9 +92,35 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
+      id: 'this-is-christmas-this-is-the-reason',
+      title: 'This is Christmas. This is the Reason.',
+      meta: '24 Dec 2026 · Just posted',
+      desc: 'Luke 2:11',
+      cat: 'christmas',
+      bg: '#0e223d',
+      accent: '#e4ba59',
+      tag: 'CHRISTMAS',
+      url: 'https://www.instagram.com/reel/DhUb8g6uRsC/',
+      detail: [
+        'This is Christmas — and this is the reason. Behind the lights, the tree and the celebration stands a Saviour: “For there is born to you this day a Savior, who is Christ the Lord” (Luke 2:11).',
+        'The angel’s announcement to the shepherds was not about a festival, but about a person. The child born in Bethlehem is Christ the Lord — God’s promised King and rescuer, come to save His people (Luke 2:8–14; Matthew 1:21).',
+        'That is why the cross stands beside the tree in this reel. Jesus was not only born; He was born to save us. The baby in the manger grew up to give His life for our sins and rise again, so that we could have peace with God (John 3:16; Romans 5:1, 8).',
+        'Christmas joy is real because God’s love is real. The tree reminds us of the party, but the cross reminds us why we celebrate: light has come into the darkness, and His name is Jesus (John 1:4–5, 14).',
+        'Share this message with someone who needs light this Christmas, and let the reason for the season fill your home with peace, gratitude and hope.'
+      ],
+      verse: '“For there is born to you this day a Savior, who is Christ the Lord.” — Luke 2:11',
+      question: 'What does Christmas mean to you most — 1. Jesus our Saviour, 2. peace, 3. family, or 4. giving?',
+      points: [
+        'A Saviour is born: Christ the Lord (Luke 2:11).',
+        'Born to save: “He will save his people from their sins” (Matthew 1:21).',
+        'The cross is the reason: God shows His love for us in Christ’s death (Romans 5:8).',
+        'Light in the darkness: the Word became flesh and dwelt among us (John 1:14).'
+      ]
+    },
+    {
       id: 'mary-mother-of-jesus',
       title: 'Mary: Mother of Jesus',
-      meta: '23 Dec 2026 · Just posted',
+      meta: '23 Dec 2026 · ~508 views',
       desc: 'Luke 1–2 · John 2 & 19',
       cat: 'christmas',
       bg: '#0e223d',
