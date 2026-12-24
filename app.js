@@ -92,32 +92,6 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
-      id: 'merry-christmas-love-health-peace-hope-faith',
-      title: 'Merry Christmas! Love • Health • Peace • Hope • Faith',
-      meta: '25 Dec 2026 · Just posted',
-      desc: 'Christmas Day blessing · Luke 2:11',
-      cat: 'christmas',
-      bg: '#0e223d',
-      accent: '#e4ba59',
-      tag: 'CHRISTMAS',
-      url: 'https://www.instagram.com/reel/DhV2gBQvHlj/',
-      detail: [
-        'Merry Christmas! This Christmas Day reel is a blessing spoken over you and your family: love, health, peace, hope and faith — the beautiful things God has given us.',
-        'Christmas begins with God’s love. “For God so loved the world that he gave his one and only Son” (John 3:16), and the angel announced the birth of “a Savior, who is Christ the Lord” (Luke 2:11). Every other blessing flows from Jesus.',
-        'Peace was part of the angels’ song over Bethlehem: “Glory to God in the highest heaven, and on earth peace to those on whom his favour rests” (Luke 2:14). In Christ, we have peace with God and a peace that guards our hearts (Romans 5:1; Philippians 4:7).',
-        'Hope and faith look to the God who keeps His promises. The child in the manger is Immanuel, God with us (Matthew 1:23), and through Him we have a living hope that does not disappoint (1 Peter 1:3; Romans 5:5).',
-        'So receive this blessing today, and share it with someone you love: may love fill your home, health strengthen you, peace rest on you, hope lift you and faith anchor you this Christmas and always.'
-      ],
-      verse: '“For there is born to you this day a Savior, who is Christ the Lord.” — Luke 2:11',
-      question: 'Which blessing are you praying for most this Christmas — 1. love, 2. health, 3. peace, 4. hope, or 5. faith?',
-      points: [
-        'Love: God so loved the world that He gave His Son (John 3:16).',
-        'Peace: “on earth peace to those on whom his favour rests” (Luke 2:14).',
-        'Hope: a living hope through Jesus Christ (1 Peter 1:3).',
-        'Faith: Immanuel — God with us (Matthew 1:23).'
-      ]
-    },
-    {
       id: 'amen-god-bless-you-abundantly',
       title: 'Amen! God Bless You Abundantly',
       meta: '24 Dec 2026 · Christmas Eve post',
