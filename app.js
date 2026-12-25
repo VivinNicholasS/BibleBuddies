@@ -92,9 +92,34 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
+      id: 'why-jesus-born-bethlehem-2026',
+      title: 'Why was Jesus born in Bethlehem?',
+      meta: '25 Dec 2026 · Just posted',
+      desc: 'The Birth of Jesus · Luke 2:1–20',
+      cat: 'christmas',
+      bg: '#0e223d',
+      accent: '#e4ba59',
+      tag: 'CHRISTMAS',
+      url: 'https://www.instagram.com/reel/DhX8YMUvPin/',
+      detail: [
+        'Why was Jesus born in Bethlehem? The name itself is a clue: Bethlehem means “House of Bread” — and the One born there would later say, “I am the bread of life” (John 6:35). This one-page study walks through the birth of Jesus in Luke 2:1–20.',
+        'Mary and Joseph travelled from Nazareth to Bethlehem for the census, and there Jesus was born and laid in a manger, because there was no guest room available for them (Luke 2:4–7). God kept His promise in a humble, unexpected way — just as Micah had foretold that the ruler would come from Bethlehem (Micah 5:2).',
+        'Nearby, shepherds heard the angel’s good news of great joy for all the people: “Today in the town of David a Saviour has been born to you; he is the Messiah, the Lord” (Luke 2:10–11). They hurried to find the baby, then returned glorifying and praising God (Luke 2:16, 20).',
+        'The reel invites us to slow down from the holiday rush, make room for Jesus, and share His love and peace today — beginning with the angels’ song: “Glory to God in the highest heaven, and on earth peace to those on whom his favor rests” (Luke 2:14).'
+      ],
+      verse: '“Glory to God in the highest heaven, and on earth peace to those on whom his favor rests.” — Luke 2:14 (NIV)',
+      question: 'Which speaks to you most — 1. God keeps His promises in humble ways, 2. the good news is for all people, 3. Bethlehem, House of Bread, points to Jesus the Bread of Life, or 4. slowing down to worship Him?',
+      points: [
+        'Bethlehem means “House of Bread” (John 6:35).',
+        'Jesus was born and laid in a manger (Luke 2:7).',
+        'Good news of great joy for all the people (Luke 2:10–11).',
+        'Glory to God, and peace on earth (Luke 2:14).'
+      ]
+    },
+    {
       id: 'merry-christmas-everyone-2026',
       title: 'Merry Christmas Everyone!',
-      meta: '25 Dec 2026 · Just posted',
+      meta: '25 Dec 2026 · 297 Views',
       desc: 'Christmas Day reel · Luke 2:11',
       cat: 'christmas',
       bg: '#0e223d',
