@@ -92,6 +92,31 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
+      id: 'merry-christmas-2026',
+      title: 'Merry Christmas!',
+      meta: '25 Dec 2026 · Christmas Day post',
+      desc: 'Luke 2:10–11',
+      cat: 'christmas',
+      bg: '#0e223d',
+      accent: '#e4ba59',
+      tag: 'CHRISTMAS',
+      url: 'https://www.instagram.com/p/DhWYvbxyA4A/',
+      detail: [
+        'Merry Christmas from Bible Buddies! This Christmas Day post carries a simple wish: “May the magic of Christmas fill every heart with love and every home with happiness.”',
+        'Behind the wonder of the season is the angel’s good news to the shepherds: “I bring you good news of great joy that will be for all the people. Today in the town of David a Saviour has been born to you; he is the Messiah, the Lord” (Luke 2:10–11). Christmas joy begins with Jesus.',
+        'The love we celebrate at Christmas is God’s love shown first to us: “This is love: not that we loved God, but that he loved us and sent his Son as an atoning sacrifice for our sins” (1 John 4:10). That love fills hearts and then overflows into our homes and to our neighbours (1 John 4:11, 19).',
+        'So today, receive His peace and share His joy: may the God of hope fill you with all joy and peace as you trust in Him this Christmas (Romans 15:13). Merry Christmas!'
+      ],
+      verse: '“I bring you good news of great joy that will be for all the people. Today in the town of David a Saviour has been born to you; he is the Messiah, the Lord.” — Luke 2:10–11 (NIV)',
+      question: 'What are you praying for most this Christmas — 1. love in your heart, 2. happiness at home, 3. peace, or 4. hope?',
+      points: [
+        'Good news of great joy for all the people (Luke 2:10).',
+        'A Saviour is born: the Messiah, the Lord (Luke 2:11).',
+        'God loved us first and sent His Son (1 John 4:10).',
+        'Joy and peace from the God of hope (Romans 15:13).'
+      ]
+    },
+    {
       id: 'amen-god-bless-you-abundantly',
       title: 'Amen! God Bless You Abundantly',
       meta: '24 Dec 2026 · Christmas Eve post',
@@ -119,7 +144,7 @@
     {
       id: 'this-is-christmas-this-is-the-reason',
       title: 'This is Christmas. This is the Reason.',
-      meta: '24 Dec 2026 · ~77 views',
+      meta: '24 Dec 2026 · ~147 views',
       desc: 'Luke 2:11',
       cat: 'christmas',
       bg: '#0e223d',
