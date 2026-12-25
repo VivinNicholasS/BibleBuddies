@@ -92,6 +92,31 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
+      id: 'merry-christmas-everyone-2026',
+      title: 'Merry Christmas Everyone!',
+      meta: '25 Dec 2026 · Just posted',
+      desc: 'Christmas Day reel · Luke 2:11',
+      cat: 'christmas',
+      bg: '#0e223d',
+      accent: '#e4ba59',
+      tag: 'CHRISTMAS',
+      url: 'https://www.instagram.com/reel/DhWlzKGSL3w/',
+      detail: [
+        'Merry Christmas everyone! This joyful animated reel opens with fireworks bursting into a sparkling Christmas tree, then Santa and his reindeer flying over a snowy village — a bright Christmas greeting from Bible Buddies to you and your family.',
+        'Its caption carries the wish: “Woven in gold, wrapped in silver, illuminated by Christmas magic. May your Christmas sparkle with love, peace and joy.” Behind every light and decoration, the true light of Christmas is Jesus: “The true light that gives light to everyone was coming into the world” (John 1:9).',
+        'That is why we celebrate: “Today in the town of David a Saviour has been born to you; he is the Messiah, the Lord” (Luke 2:11). The love, peace and joy we wish one another flow from Him — love shown first by God (1 John 4:10) and joy and peace given as we trust in Him (Romans 15:13).',
+        'So wherever you are watching from, receive this greeting with faith: Merry Christmas! May your home sparkle with His love, your heart rest in His peace, and your family overflow with His joy today and always.'
+      ],
+      verse: '“Today in the town of David a Saviour has been born to you; he is the Messiah, the Lord.” — Luke 2:11 (NIV)',
+      question: 'What does Christmas sparkle with most for you — 1. love, 2. peace, 3. joy, or 4. hope?',
+      points: [
+        'Jesus is the true light of Christmas (John 1:9).',
+        'A Saviour is born: the Messiah, the Lord (Luke 2:11).',
+        'God loved us first (1 John 4:10).',
+        'Joy and peace as we trust in Him (Romans 15:13).'
+      ]
+    },
+    {
       id: 'merry-christmas-2026',
       title: 'Merry Christmas!',
       meta: '25 Dec 2026 · Christmas Day post',
