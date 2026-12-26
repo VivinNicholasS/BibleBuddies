@@ -92,9 +92,34 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
+      id: 'psalm-4-peace-in-the-night-day-1',
+      title: 'Psalm 4: Peace in the Night — Morning Psalm Day 1',
+      meta: '26 Dec 2026 · Just posted',
+      desc: 'Morning Psalm + Hymn · Psalm 4:8',
+      cat: 'prayer',
+      bg: '#07332f',
+      accent: '#e4ba59',
+      tag: 'PSALMS',
+      url: 'https://www.instagram.com/reel/DhXTDBEszPH/',
+      detail: [
+        'Day 1 of Morning Psalms opens with Psalm 4, a night prayer for peace and restful sleep when we feel stressed. David calls on God as his righteous defender and asks Him to hear his prayer (Psalm 4:1).',
+        'The psalm reminds us that the Lord has set apart the godly for Himself and hears when we call to Him (Psalm 4:3). Instead of letting anger or worry rule the night, David tells us to search our hearts, be silent, offer right sacrifices and trust in the Lord (Psalm 4:4–5).',
+        'God fills the heart with greater gladness than harvest abundance (Psalm 4:7). That gladness does not depend on circumstances; it comes from knowing the Lord is near and faithful.',
+        'The reel closes with the promise of Psalm 4:8: “I will both lay me down in peace, and sleep: for thou, Lord, only makest me dwell in safety.” Name your worries in prayer, leave them with Him, and rest in His peace. Tomorrow is Day 2, Psalm 16.'
+      ],
+      verse: '“I will both lay me down in peace, and sleep: for thou, Lord, only makest me dwell in safety.” — Psalm 4:8 (KJV)',
+      question: 'What do you need most tonight — 1. peace, 2. restful sleep, 3. gladness, or 4. safety?',
+      points: [
+        'God hears when we call (Psalm 4:3).',
+        'Search your heart and trust in the Lord (Psalm 4:4–5).',
+        'God fills the heart with gladness (Psalm 4:7).',
+        'He alone makes us dwell in safety (Psalm 4:8).'
+      ]
+    },
+    {
       id: 'why-jesus-born-bethlehem-2026',
       title: 'Why was Jesus born in Bethlehem?',
-      meta: '25 Dec 2026 · Just posted',
+      meta: '25 Dec 2026 · 207 views',
       desc: 'The Birth of Jesus · Luke 2:1–20',
       cat: 'christmas',
       bg: '#0e223d',
