@@ -1641,6 +1641,7 @@
       <span class="badge badge-gold">${reel.meta}</span>
       <h2 id="modal-title" style="color:var(--heading);">${reel.title}</h2>
       <p style="color:var(--teal);font-weight:700;font-size:14px;">${reel.desc}</p>
+      <p style="margin:10px 0 4px;"><a href="${reel.url || 'https://www.instagram.com/bible_buddies.official/'}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">▶ Watch this reel on Instagram ↗</a></p>
       ${(reel.detail || []).map(par => `<p style="color:var(--ink);line-height:1.65;margin:12px 0;">${par}</p>`).join('')}
       ${reel.verse ? `<div style="background:var(--bg);border-left:4px solid var(--gold, #e4ba59);border-radius:10px;padding:14px 16px;margin:16px 0;color:var(--ink);font-style:italic;">${reel.verse}</div>` : ''}
       <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0;">
@@ -1674,17 +1675,17 @@
     return !q || r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q);
   }
 
-  function reelCard(r, i) {
+  // Inside a category popup each reel is a heading; tapping the heading
+  // opens that reel's study notes, with the link to the reel itself.
+  function reelHeadingItem(r, i) {
     return `
-      <article class="reel-card reel-card-pop" data-reel-id="${r.id}" style="--pop-delay:${Math.min(i || 0, 14) * 55}ms" tabindex="0" role="button" aria-label="Open notes for ${r.title}">
-        <div class="reel-card-cover">${makeCoverSvg(r)}</div>
-        <div class="reel-card-body">
-          <div class="reel-meta">${r.meta}</div>
-          <h3>${r.title}</h3>
-          <p>${r.desc}</p>
-          <span class="reel-link">Read description &amp; watch ↗</span>
-        </div>
-      </article>`;
+      <button type="button" class="reel-heading-item reel-heading-pop" data-reel-id="${r.id}" style="--pop-delay:${Math.min(i || 0, 14) * 55}ms" aria-haspopup="dialog">
+        <span class="reel-heading-main">
+          <span class="reel-heading-title">${r.title}</span>
+          <span class="reel-heading-meta">${r.meta} · ${r.desc}</span>
+        </span>
+        <span class="reel-category-arrow" aria-hidden="true">›</span>
+      </button>`;
   }
 
   // Reels stay hidden until a category heading is tapped; the heading then
@@ -1727,17 +1728,13 @@
     if (trigger) trigger.setAttribute('aria-expanded', 'true');
     $('#reel-popup-title').textContent = cat.name;
     $('#reel-popup-blurb').textContent = cat.blurb;
-    $('#reel-popup-count').textContent = `${items.length} reel${items.length === 1 ? '' : 's'} — newest first. Tap a reel to read its notes.`;
-    const grid = $('#reel-popup-grid');
-    grid.innerHTML = items.map(reelCard).join('');
-    $$('.reel-card', grid).forEach(card => {
-      const open = () => {
-        const reel = reels.find(r => r.id === card.dataset.reelId);
+    $('#reel-popup-count').textContent = `${items.length} reel${items.length === 1 ? '' : 's'} — newest first. Tap a heading to read its study notes and open the reel.`;
+    const list = $('#reel-popup-list');
+    list.innerHTML = items.map(reelHeadingItem).join('');
+    $$('.reel-heading-item', list).forEach(item => {
+      item.addEventListener('click', () => {
+        const reel = reels.find(r => r.id === item.dataset.reelId);
         if (reel) openReelModal(reel);
-      };
-      card.addEventListener('click', open);
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
       });
     });
     clearTimeout(reelPopupCloseTimer);
