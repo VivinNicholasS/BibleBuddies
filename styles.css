@@ -1571,3 +1571,48 @@ h1,h2,h3{position:relative}
 .christmas-wishes-verse{font-family:var(--font-serif);font-style:italic;font-size:clamp(1.05rem,2.8vw,1.3rem);color:#f7d988;max-width:620px;margin:0 auto 16px}
 .christmas-wishes-verse cite{display:block;margin-top:8px;font-family:var(--font-sans);font-style:normal;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .christmas-wishes-sign{color:#f3f6fc;font-weight:600;margin:0 0 20px}
+
+/* Reels category headings + pop-up (27 Dec 2026)
+   Reels stay hidden until a category heading is tapped; that category's
+   reels then pop onto the screen inside a popup, staggered one by one. */
+.reel-tap-hint{margin:0;font-weight:700;color:var(--heading);font-size:14.5px}
+.reel-category-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:6px 0 18px}
+.reel-category-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;cursor:pointer;font:inherit;background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--gold);border-radius:var(--radius-md);padding:20px 22px;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.reel-category-heading:hover,.reel-category-heading:focus-visible{transform:translateY(-3px) scale(1.01);box-shadow:var(--shadow-md);border-color:var(--gold);outline:none}
+.reel-category-heading:active{transform:scale(.985)}
+.reel-category-heading-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.reel-category-name{font-family:var(--font-serif);font-size:25px;font-weight:700;line-height:1.15;color:var(--heading)}
+.reel-category-count{font-size:13px;font-weight:800;color:var(--teal);white-space:nowrap}
+.reel-category-blurb{flex-basis:100%;font-size:14px;line-height:1.5;color:var(--muted)}
+.reel-category-arrow{flex:0 0 auto;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--gold-bg);color:var(--gold);font-size:30px;font-weight:700;line-height:1;transition:transform .2s ease,background .2s ease}
+.reel-category-heading:hover .reel-category-arrow,.reel-category-heading:focus-visible .reel-category-arrow{transform:translateX(3px) scale(1.12);background:var(--gold);color:var(--navy)}
+.reel-no-matches{grid-column:1/-1;padding:30px;text-align:center;background:var(--surface);border-radius:16px;border:1px solid var(--border);color:var(--ink)}
+
+.reel-popup-backdrop{position:fixed;inset:0;z-index:90;background:rgba(10,22,40,.68);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .2s ease}
+.reel-popup-backdrop[hidden]{display:none}
+.reel-popup-backdrop.open{opacity:1}
+.reel-popup-backdrop.closing{opacity:0}
+.reel-popup-dialog{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:var(--radius-lg);max-width:980px;width:100%;max-height:90vh;overflow-y:auto;padding:28px 30px 32px;box-shadow:var(--shadow-lg);position:relative}
+.reel-popup-backdrop.open .reel-popup-dialog{animation:reel-popup-pop .42s cubic-bezier(.2,1.35,.3,1) both}
+.reel-popup-backdrop.closing .reel-popup-dialog{animation:reel-popup-out .18s ease-in both}
+.reel-popup-dialog h2{margin:4px 48px 6px 0;color:var(--heading)}
+.reel-popup-blurb{margin:0 48px 4px 0;color:var(--ink);line-height:1.55}
+.reel-popup-close{position:absolute;top:18px;right:18px;float:none}
+.reel-popup-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}
+.reel-card-pop{animation:reel-card-pop .5s cubic-bezier(.2,1.35,.3,1) both;animation-delay:var(--pop-delay,0ms)}
+.reel-card-pop:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@keyframes reel-popup-pop{0%{opacity:0;transform:translateY(34px) scale(.86)}60%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes reel-popup-out{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(18px) scale(.92)}}
+@keyframes reel-card-pop{0%{opacity:0;transform:translateY(26px) scale(.8)}60%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
+
+@media (max-width:1024px){.reel-popup-grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:720px){
+  .reel-category-list{grid-template-columns:1fr}
+  .reel-popup-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .reel-popup-dialog{padding:22px 16px 24px}
+  .reel-category-name{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .reel-popup-backdrop.open .reel-popup-dialog,.reel-popup-backdrop.closing .reel-popup-dialog,.reel-card-pop{animation:none}
+  .reel-category-heading,.reel-category-arrow{transition:none}
+}

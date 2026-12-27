@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
 </head>
 <body>
   <div class="verse-ticker" aria-label="Daily Bible verse"><div class="verse-ticker-track" id="verse-ticker-track">Daily Bible Verse</div></div>
@@ -140,7 +140,7 @@
       <div class="container">
         <span class="eyebrow">Watch · @bible_buddies.official</span>
         <h2>Our reels, <span class="serif-accent">by category</span></h2>
-        <p class="lead">Every Bible Buddies reel and post in one place — 62 and counting, organised by category below, newest first in each. Tap any reel to read its detailed description or watch it on Instagram.</p>
+        <p class="lead">Every Bible Buddies reel and post in one place — 62 and counting, organised by category below. Tap a category heading and its reels will pop up, newest first. Tap any reel inside to read its detailed description or watch it on Instagram.</p>
 
         <article class="featured-reel" id="featured-reel-card">
           <div class="reel-thumb-frame" id="featured-reel-thumb" title="Preview reel notes"></div>
@@ -159,23 +159,16 @@
         </article>
 
         <div class="filter-bar">
-          <div class="pills" role="tablist" aria-label="Filter reels by category" id="reel-filter-pills">
-            <button type="button" class="pill active" data-filter="study">Study Guides</button>
-            <button type="button" class="pill" data-filter="genesis">Genesis</button>
-            <button type="button" class="pill" data-filter="christmas">Christmas</button>
-            <button type="button" class="pill" data-filter="psalms-morning">Psalms - Morning</button>
-            <button type="button" class="pill" data-filter="prayer">Prayer &amp; Hope</button>
-            <button type="button" class="pill" data-filter="kids">Kids</button>
-          </div>
+          <p class="reel-tap-hint">👆 Tap a heading below to pop its reels open</p>
           <div class="search-box">
             <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input type="search" id="reel-search-input" placeholder='Search reels — try "Moses"...' aria-label="Search reels" />
           </div>
         </div>
 
-        <p class="muted-meta" id="reel-count-label">62 posts in 6 categories — newest first in each</p>
-        <div class="reels-grid" id="reels-grid"></div>
-        <p class="muted-meta">List last updated 27 Dec 2026. Study Guides is selected — tap another category to switch, or search by title or scripture.</p>
+        <p class="muted-meta" id="reel-count-label">62 posts in 6 categories — tap a heading to pop its reels open</p>
+        <div class="reel-category-list" id="reel-category-list"></div>
+        <p class="muted-meta">List last updated 27 Dec 2026. Reels stay tucked away until you tap their category heading — or search by title or scripture first, then tap a heading.</p>
       </div>
     </section>
 
@@ -584,6 +577,17 @@
   </footer>
 
   <!-- Shared Modal -->
+  <div class="reel-popup-backdrop" id="reel-category-modal" role="dialog" aria-modal="true" aria-labelledby="reel-popup-title" hidden>
+    <div class="reel-popup-dialog">
+      <button type="button" class="modal-close reel-popup-close" id="reel-popup-close-btn" aria-label="Close reels popup">✕</button>
+      <span class="eyebrow">Bible Buddies reels</span>
+      <h2 id="reel-popup-title"></h2>
+      <p class="reel-popup-blurb" id="reel-popup-blurb"></p>
+      <p class="muted-meta" id="reel-popup-count"></p>
+      <div class="reel-popup-grid" id="reel-popup-grid"></div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
       <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
@@ -594,6 +598,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=21"></script>
+  <script src="app.js?v=22"></script>
 </body>
 </html>

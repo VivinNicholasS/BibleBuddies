@@ -1665,12 +1665,18 @@
     { id: 'prayer', name: 'Prayer & Hope', blurb: 'For waiting seasons, hard days and anyone who needs to keep praying.' },
     { id: 'kids', name: 'Kids', blurb: 'Sing-alongs and worship songs for little hearts.' }
   ];
-  let activeReelCat = 'study';
   let reelQuery = '';
+  let reelPopupTrigger = null;
+  let reelPopupCloseTimer = null;
 
-  function reelCard(r) {
+  function reelMatches(r) {
+    const q = reelQuery.trim().toLowerCase();
+    return !q || r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q);
+  }
+
+  function reelCard(r, i) {
     return `
-      <article class="reel-card" data-reel-id="${r.id}">
+      <article class="reel-card reel-card-pop" data-reel-id="${r.id}" style="--pop-delay:${Math.min(i || 0, 14) * 55}ms" tabindex="0" role="button" aria-label="Open notes for ${r.title}">
         <div class="reel-card-cover">${makeCoverSvg(r)}</div>
         <div class="reel-card-body">
           <div class="reel-meta">${r.meta}</div>
@@ -1681,49 +1687,106 @@
       </article>`;
   }
 
-  function renderReels() {
-    const q = reelQuery.trim().toLowerCase();
-    const matches = r => !q || r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q);
-    const cats = reelCategories.filter(c => !activeReelCat || c.id === activeReelCat);
+  // Reels stay hidden until a category heading is tapped; the heading then
+  // pops open a popup showing only that category's reels.
+  function renderReelCategories() {
+    const list = $('#reel-category-list');
+    if (!list) return;
     let shown = 0;
-    const sections = cats.map(c => {
-      const items = reels.filter(r => r.cat === c.id && matches(r));
-      shown += items.length;
+    let catsShown = 0;
+    const headings = reelCategories.map(c => {
+      const items = reels.filter(r => r.cat === c.id && reelMatches(r));
       if (!items.length) return '';
+      shown += items.length;
+      catsShown += 1;
       return `
-        <div class="reel-category" data-category="${c.id}" style="grid-column:1/-1;">
-          <h3 style="color:var(--heading);margin:26px 0 4px;font-size:24px;">${c.name} <span style="color:var(--teal);font-size:15px;font-weight:700;">· ${items.length} reel${items.length === 1 ? '' : 's'}</span></h3>
-          <p style="color:var(--ink);margin:0 0 14px;">${c.blurb}</p>
-          <div class="reels-grid">${items.map(reelCard).join('')}</div>
-        </div>`;
+        <button type="button" class="reel-category-heading" data-category="${c.id}" aria-haspopup="dialog" aria-expanded="false">
+          <span class="reel-category-heading-main">
+            <span class="reel-category-name">${c.name}</span>
+            <span class="reel-category-count">${items.length} reel${items.length === 1 ? '' : 's'}</span>
+            <span class="reel-category-blurb">${c.blurb}</span>
+          </span>
+          <span class="reel-category-arrow" aria-hidden="true">›</span>
+        </button>`;
     }).join('');
-    $('#reel-count-label').textContent = activeReelCat
-      ? `Showing ${shown} reel${shown === 1 ? '' : 's'} in ${reelCategories.find(c => c.id === activeReelCat).name} — tap another category to switch`
-      : `${reels.length} reels in ${reelCategories.length} categories — newest first in each`;
-    const grid = $('#reels-grid');
-    grid.innerHTML = sections || `<div style="grid-column:1/-1;padding:30px;text-align:center;background:var(--surface);border-radius:16px;border:1px solid var(--border);">No reels matched "${reelQuery}". Try "Moses", "Abraham", or "Christmas".</div>`;
-    $$('.reel-card', grid).forEach(card => {
-      card.addEventListener('click', () => {
-        const reel = reels.find(r => r.id === card.dataset.reelId);
-        if (reel) openReelModal(reel);
-      });
+    $('#reel-count-label').textContent = reelQuery.trim()
+      ? `${shown} matching reel${shown === 1 ? '' : 's'} in ${catsShown} categor${catsShown === 1 ? 'y' : 'ies'} — tap a heading to pop them open`
+      : `${reels.length} posts in ${reelCategories.length} categories — tap a heading to pop its reels open`;
+    list.innerHTML = headings || `<div class="reel-no-matches">No reels matched "${reelQuery}". Try "Moses", "Abraham", or "Christmas".</div>`;
+    $$('.reel-category-heading', list).forEach(btn => {
+      btn.addEventListener('click', () => openReelCategory(btn.dataset.category, btn));
     });
   }
 
-  $$('#reel-filter-pills .pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      $$('#reel-filter-pills .pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active'); activeReelCat = btn.dataset.filter;
-      renderReels();
+  function openReelCategory(catId, trigger) {
+    const cat = reelCategories.find(c => c.id === catId);
+    const modal = $('#reel-category-modal');
+    if (!cat || !modal) return;
+    const items = reels.filter(r => r.cat === cat.id && reelMatches(r));
+    reelPopupTrigger = trigger || null;
+    if (trigger) trigger.setAttribute('aria-expanded', 'true');
+    $('#reel-popup-title').textContent = cat.name;
+    $('#reel-popup-blurb').textContent = cat.blurb;
+    $('#reel-popup-count').textContent = `${items.length} reel${items.length === 1 ? '' : 's'} — newest first. Tap a reel to read its notes.`;
+    const grid = $('#reel-popup-grid');
+    grid.innerHTML = items.map(reelCard).join('');
+    $$('.reel-card', grid).forEach(card => {
+      const open = () => {
+        const reel = reels.find(r => r.id === card.dataset.reelId);
+        if (reel) openReelModal(reel);
+      };
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
     });
+    clearTimeout(reelPopupCloseTimer);
+    modal.hidden = false;
+    // Restart the pop animation even if the popup was just closed.
+    modal.classList.remove('open', 'closing');
+    void modal.offsetWidth;
+    modal.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+    $('#reel-popup-close-btn').focus();
+  }
+
+  function closeReelCategory() {
+    const modal = $('#reel-category-modal');
+    if (!modal || modal.hidden) return;
+    modal.classList.add('closing');
+    modal.classList.remove('open');
+    clearTimeout(reelPopupCloseTimer);
+    reelPopupCloseTimer = setTimeout(() => {
+      modal.hidden = true;
+      modal.classList.remove('closing');
+      document.documentElement.style.overflow = '';
+      if (reelPopupTrigger) {
+        reelPopupTrigger.setAttribute('aria-expanded', 'false');
+        reelPopupTrigger.focus();
+        reelPopupTrigger = null;
+      }
+    }, 180);
+  }
+
+  $('#reel-popup-close-btn').addEventListener('click', closeReelCategory);
+  $('#reel-category-modal').addEventListener('click', (e) => {
+    if (e.target === $('#reel-category-modal')) closeReelCategory();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if ($('#reader-modal').classList.contains('open')) {
+      $('#reader-modal').classList.remove('open');
+    } else {
+      closeReelCategory();
+    }
   });
 
   $('#reel-search-input').addEventListener('input', (e) => {
     reelQuery = e.target.value;
-    renderReels();
+    renderReelCategories();
   });
 
-  renderReels();
+  renderReelCategories();
 
   // Season Tabs
   const seasons = {
