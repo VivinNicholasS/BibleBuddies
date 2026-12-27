@@ -92,9 +92,34 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
+      id: 'sower-four-soils-parables-day-1',
+      title: 'The Sower and the Four Soils — Parables Day 1',
+      meta: '27 Dec 2026 · Just posted',
+      desc: 'Evening Parable · Matthew 13:19–23',
+      cat: 'parables-evening',
+      bg: '#2e2413',
+      accent: '#8fce62',
+      tag: 'PARABLES - EVENING',
+      url: 'https://www.instagram.com/reel/DhdF44VvTDQ/',
+      detail: [
+        'Day 1 of Parables of Jesus opens with the Sower and the Four Soils (Matthew 13). Same seed, four hearts — Jesus asks, which soil are you? The seed is God’s word; the soil is our heart.',
+        'On the path, the seed is snatched away before it can take root (Matthew 13:19). On rocky ground, it springs up with joy but has no root, and withers when trouble comes (Matthew 13:20–21). Among thorns, it is choked by the cares of this world and the deceitfulness of riches (Matthew 13:22).',
+        'But seed in good soil hears the word, understands it, and bears fruit — some a hundredfold, some sixty, some thirty (Matthew 13:23). The difference is never the seed; it is the heart that receives it.',
+        'Tend your heart daily: clear the thorns, break up the hard ground, and build deep roots through prayer and Scripture, so God’s word grows and bears fruit in you. Tomorrow is The Growing Seed.'
+      ],
+      verse: '“But he that received seed into the good ground is he that heareth the word, and understandeth it; which also beareth fruit, and bringeth forth, some an hundredfold, some sixty, some thirty.” — Matthew 13:23 (KJV)',
+      question: 'Which soil describes your heart today — 1. Path, 2. Rocky, 3. Thorny, or 4. Good soil?',
+      points: [
+        'The Path — seed snatched away (Matthew 13:19).',
+        'Rocky Ground — joy, but no root (Matthew 13:20–21).',
+        'Among Thorns — choked by worry and wealth (Matthew 13:22).',
+        'Good Soil — hears, understands, bears fruit (Matthew 13:23).'
+      ]
+    },
+    {
       id: 'psalm-16-security-joy-purpose-day-2',
       title: 'Psalm 16: Security, Joy & Purpose — Psalms Day 2',
-      meta: '27 Dec 2026 · Just posted',
+      meta: '27 Dec 2026',
       desc: 'Morning Psalm + Hymn · Psalm 16:11',
       cat: 'psalms-morning',
       bg: '#07332f',
@@ -1740,6 +1765,7 @@
     { id: 'genesis', name: 'Genesis', blurb: 'From creation to Joseph — the family stories where it all began.' },
     { id: 'christmas', name: 'Christmas', blurb: 'Prophecies, timelines and the wonder of Emmanuel — God with us.' },
     { id: 'psalms-morning', name: 'Psalms - Morning', blurb: 'Start the day in the Psalms — a morning psalm and hymn to carry into the day.' },
+    { id: 'parables-evening', name: 'Parables - Evening', blurb: 'End the day with a parable of Jesus — one story, one heart-check, every evening.' },
     { id: 'prayer', name: 'Prayer & Hope', blurb: 'For waiting seasons, hard days and anyone who needs to keep praying.' },
     { id: 'kids', name: 'Kids', blurb: 'Sing-alongs and worship songs for little hearts.' }
   ];
