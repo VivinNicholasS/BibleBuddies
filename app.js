@@ -1785,51 +1785,208 @@
 
   renderReelCategories();
 
-  // Season Tabs
-  const seasons = {
+  // Seasonal tab — updates itself automatically with the season (IST date),
+  // so nobody has to edit the site when Christmas ends or a new season begins.
+  //   Christmas      1-25 December
+  //   New Year       26 December - 31 January
+  //   Lent           Ash Wednesday - Holy Saturday (Easter computed by computus)
+  //   Easter         Easter Sunday - Pentecost
+  //   Life of Jesus  the rest of the year
+  const seasonContent = {
     christmas: {
-      eyebrow: 'Christmas at Bible Buddies',
-      heading: '4 prophecies written centuries before <span class="serif-accent">Jesus was born</span>',
-      lead: 'Hundreds of years before Bethlehem, God wrote the Christmas story in advance — and kept every single promise. Tap each prophecy to see where it was fulfilled.',
-      note: 'Now showing: Christmas · 1–25 December · New Year, New Beginning begins 26 December'
+      label: 'Christmas', emoji: '🎄', devotion: 'Start the Christmas devotion',
+      eyebrow: 'The Christmas Story in the Bible',
+      heading: 'The birth of Christ, <span class="serif-accent">step by step</span>',
+      lead: 'Christmas is not just a festival — it is the story of God keeping His promise. Here is how the Bible tells it, from the angel\'s announcement to the wise men\'s worship.',
+      note: 'Now showing automatically: Christmas · 1-25 December. This tab updates itself when the season changes.',
+      image: 'assets/nativity_bethlehem.jpg',
+      imageAlt: 'The birth of Christ — baby Jesus in the manger with Mary and Joseph under the star of Bethlehem',
+      verse: '“And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.”',
+      cite: 'JOHN 1:14 · KJV',
+      cards: [
+        ['1 · Luke 1:26–38', 'The angel visits Mary', 'God sent the angel Gabriel to a young woman named Mary in Nazareth: “Thou shalt conceive, and bring forth a son, and shalt call his name Jesus.” Mary answered in faith, “Be it unto me according to thy word.”'],
+        ['2 · Matthew 1:18–25', 'Joseph\'s dream', 'Joseph was troubled, but an angel appeared to him in a dream: “Fear not to take unto thee Mary thy wife… she shall bring forth a son, and thou shalt call his name Jesus: for he shall save his people from their sins.”'],
+        ['3 · Luke 2:1–5', 'The journey to Bethlehem', 'Caesar Augustus ordered a census, so Joseph and Mary travelled from Nazareth to Bethlehem, the city of David — exactly the little town Micah had named centuries before (Micah 5:2).'],
+        ['4 · Luke 2:6–7', 'Born in a manger', 'While they were in Bethlehem, Mary\'s baby was born. She wrapped Him in swaddling clothes and laid Him in a manger, because there was no room for them in the inn. The King of kings arrived in humility.'],
+        ['5 · Luke 2:8–20', 'Good news for shepherds', 'That night angels appeared to shepherds in the fields: “For unto you is born this day in the city of David a Saviour, which is Christ the Lord.” The shepherds hurried to see Jesus, then praised God and told everyone.'],
+        ['6 · Matthew 2:1–12', 'The wise men worship', 'Wise men from the east followed a star to the child, fell down and worshipped Him, and opened their treasures: gold for a King, frankincense for God, and myrrh pointing to His death for us.']
+      ],
+      bottom: [
+        ['His names', 'Jesus · Immanuel · Christ the Lord', 'Jesus means “the LORD saves” (Matthew 1:21). Immanuel means “God with us” (Matthew 1:23). Isaiah called Him Wonderful Counsellor, Mighty God, Everlasting Father, Prince of Peace (Isaiah 9:6).'],
+        ['Why He came', 'To save, to be with us, to bring peace', '“For God so loved the world, that he gave his only begotten Son” (John 3:16). Jesus came to save us from our sins, to dwell with us, and to bring peace on earth (Luke 2:14).'],
+        ['A Christmas prayer', 'Thank You, God, for Jesus', '“Father, thank You for sending Your Son at Christmas. Fill our home with His peace, help us trust Your promises, and let our lives shine with His love. In Jesus\' name, Amen.”']
+      ]
     },
     newyear: {
+      label: 'New Year', emoji: '✨', devotion: 'Start the New Year devotion',
       eyebrow: 'New Year, New Beginning',
       heading: 'Stepping into a new year <span class="serif-accent">with steady faith</span>',
-      lead: 'Behold, I will do a new thing (Isaiah 43:19). Reset your family prayer rhythms and start one of our 10 reading plans together.',
-      note: 'Previewing: New Year · Begins 26 December'
+      lead: 'Christmas has passed, and a new year is at the door. “Behold, I will do a new thing” (Isaiah 43:19) — thank God for the year behind you, and step into the year ahead with Him.',
+      note: 'Now showing automatically: New Year, New Beginning · 26 December - 31 January. This tab updates itself when the season changes.',
+      image: 'assets/hero_family_bible.jpg',
+      imageAlt: 'A family reading an open glowing Bible together at the start of a new year',
+      verse: '“Behold, I will do a new thing; now it shall spring forth; shall ye not know it?”',
+      cite: 'ISAIAH 43:19 · KJV',
+      cards: [
+        ['1 · Psalm 103:2', 'Thank God for last year', 'Before resolutions, gratitude: “Bless the LORD, O my soul, and forget not all his benefits.” Name the ways God carried your family this year — answered prayers, daily bread, and mercy in hard days.'],
+        ['2 · Lamentations 3:22–23', 'Remember His faithfulness', '“It is of the LORD\'s mercies that we are not consumed… great is thy faithfulness.” The God who was faithful in every month behind you will be faithful in every month ahead.'],
+        ['3 · 1 John 1:9', 'Start clean', 'A new year is a good time to confess and be forgiven: “If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.” Don\'t carry old guilt into a new year.'],
+        ['4 · Jeremiah 29:11', 'Trust His plan', '“For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.” You don\'t need the whole map — you need the Shepherd who holds it.'],
+        ['5 · Psalm 90:12', 'Number your days', '“So teach us to number our days, that we may apply our hearts unto wisdom.” Choose one small daily rhythm for this year — a morning psalm, a family verse, a prayer before bed — and keep it.'],
+        ['6 · 2 Corinthians 5:17', 'Walk in newness', '“If any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.” The new year\'s best beginning is not a new habit, but a new heart in Jesus.']
+      ],
+      bottom: [
+        ['His promise', 'I will do a new thing', 'God is not finished with your family\'s story. He makes a way in the wilderness and rivers in the desert (Isaiah 43:19) — watch for His new thing this year.'],
+        ['Our response', 'Seek first His kingdom', '“Seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you” (Matthew 6:33). Put Jesus first in the calendar, and the rest finds its place.'],
+        ['A New Year prayer', 'Lord, lead us this year', '“Father, thank You for the year behind us and for Your mercy every morning. Forgive us, guide our family, and teach us to number our days. We trust Your plan for this new year, in Jesus\' name, Amen.”']
+      ]
+    },
+    lent: {
+      label: 'Lent', emoji: '🕊️', devotion: 'Start the Lent devotion',
+      eyebrow: 'Quiet Reflection',
+      heading: 'Forty days of <span class="serif-accent">humble prayer</span>',
+      lead: 'Lent slows us down before the cross. Slow down the noise of the week with short family Psalms, honest prayer, and honest conversations around the dinner table.',
+      note: 'Now showing automatically: Lent · Ash Wednesday to Holy Saturday. This tab updates itself when the season changes.',
+      image: 'assets/hero_family_bible.jpg',
+      imageAlt: 'A family reading an open glowing Bible together in quiet reflection',
+      verse: '“Rend your heart, and not your garments, and turn unto the LORD your God: for he is gracious and merciful.”',
+      cite: 'JOEL 2:13 · KJV',
+      cards: [
+        ['1 · Joel 2:12–13', 'Return to the Lord', '“Turn ye even to me with all your heart.” Lent begins not with giving something up, but with coming back to God — who is gracious, merciful, and slow to anger.'],
+        ['2 · Matthew 6:6', 'Pray in secret', 'Jesus taught us to pray to the Father who sees in secret. Set aside a quiet corner and a few unhurried minutes each day this Lent.'],
+        ['3 · Matthew 6:16–18', 'Fast with a glad heart', 'Fasting is not for show. Give up something small, and let every hunger pang turn your heart toward Jesus, the Bread of Life.'],
+        ['4 · Matthew 6:3–4', 'Give quietly', '“Let not thy left hand know what thy right hand doeth.” Lent is a season to bless someone in secret — a meal, a visit, an encouraging word.'],
+        ['5 · Psalm 51:10', 'Create in me a clean heart', 'David\'s prayer is ours: “Create in me a clean heart, O God; and renew a right spirit within me.” Confession is the doorway to joy restored.'],
+        ['6 · Luke 9:23', 'Take up your cross daily', '“If any man will come after me, let him deny himself, and take up his cross daily, and follow me.” Lent walks with Jesus toward Jerusalem — one faithful day at a time.']
+      ],
+      bottom: [
+        ['Why forty days?', 'Jesus in the wilderness', 'Jesus fasted forty days before beginning His ministry (Matthew 4:2). Lent mirrors His journey and prepares our hearts for Easter.'],
+        ['Our response', 'Less noise, more Jesus', 'Turn down the noise — fewer screens, slower meals, shorter prayers said slowly. Make room, and He fills it.'],
+        ['A Lent prayer', 'Search me, O God', '“Father, search my heart and show me what needs to change. Give me a clean heart and a willing spirit, and lead me to the cross of Jesus. Amen.”']
+      ]
+    },
+    easter: {
+      label: 'Easter', emoji: '🌅', devotion: 'Start the Easter devotion',
+      eyebrow: 'He Is Risen',
+      heading: 'The empty tomb changes <span class="serif-accent">every ending</span>',
+      lead: 'From Good Friday to Resurrection morning, explore how the cross and the empty tomb fulfill every promise from Genesis onward. He is risen indeed!',
+      note: 'Now showing automatically: Easter · Easter Sunday to Pentecost. This tab updates itself when the season changes.',
+      image: 'assets/hero_family_bible.jpg',
+      imageAlt: 'A family reading an open glowing Bible together on Easter morning',
+      verse: '“He is not here: for he is risen, as he said. Come, see the place where the Lord lay.”',
+      cite: 'MATTHEW 28:6 · KJV',
+      cards: [
+        ['1 · Matthew 28:1–6', 'The empty tomb', 'Early on the first day of the week, Mary Magdalene and the other Mary came to the tomb — and heard the angel\'s words: “He is not here: for he is risen, as he said.”'],
+        ['2 · John 20:11–18', 'Mary hears her name', 'Weeping outside the tomb, Mary turned at the sound of her name: “Mary.” The risen Jesus knows His own by name — and He knows yours.'],
+        ['3 · Luke 24:13–35', 'The road to Emmaus', 'Two disciples walked home sad, and a Stranger opened the Scriptures to them. Their hearts burned within them — and at the breaking of bread, they knew Him.'],
+        ['4 · John 20:24–29', 'Thomas believes', '“My Lord and my God!” said Thomas. Jesus answered, “Blessed are they that have not seen, and yet have believed.” That blessing is for us.'],
+        ['5 · Matthew 28:18–20', 'The Great Commission', '“Go ye therefore, and teach all nations… and, lo, I am with you alway, even unto the end of the world.” Easter sends us out with His presence.'],
+        ['6 · Acts 1:8', 'Power is coming', '“Ye shall receive power, after that the Holy Ghost is come upon you.” Easter looks forward to Pentecost — the risen Jesus still gives His Spirit today.']
+      ],
+      bottom: [
+        ['His promise', 'I am the resurrection', '“I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live” (John 11:25). Death is not the end of the story.'],
+        ['Our response', 'Tell someone today', 'Mary ran to tell the disciples. Easter faith is news to share — tell one person today: “Jesus is alive, and He loves you.”'],
+        ['An Easter prayer', 'Thank You, risen Lord', '“Lord Jesus, thank You for the cross and the empty tomb. Fill our home with resurrection joy, and help us live as people of the new morning. Amen.”']
+      ]
     },
     jesus: {
+      label: 'Life of Jesus', emoji: '✝️', devotion: 'Start the Life of Jesus devotion',
       eyebrow: 'The Life of Jesus',
       heading: 'Every miracle, parable <span class="serif-accent">&amp; gentle word</span>',
       lead: 'Walk through the Gospels with your children — from the wedding at Cana to feeding five thousand with five loaves and two fish.',
-      note: 'Previewing: Life of Jesus · Winter Teaching Series'
-    },
-    lent: {
-      eyebrow: 'Quiet Reflection',
-      heading: 'Forty days of <span class="serif-accent">humble prayer</span>',
-      lead: 'Slow down the noise of the week with short family Psalms and honest conversations around the dinner table.',
-      note: 'Previewing: Lenten Devotional Series'
-    },
-    easter: {
-      eyebrow: 'He Is Risen',
-      heading: 'The empty tomb changes <span class="serif-accent">every ending</span>',
-      lead: 'From Good Friday (“INRI”) to Resurrection morning, explore how the cross and the empty tomb fulfill every promise from Genesis onward.',
-      note: 'Previewing: Easter Resurrection Series'
+      note: 'Now showing automatically: The Life of Jesus. This tab updates itself when the season changes.',
+      image: 'assets/hero_family_bible.jpg',
+      imageAlt: 'A family reading an open glowing Bible together, walking through the Gospels',
+      verse: '“I am come that they might have life, and that they might have it more abundantly.”',
+      cite: 'JOHN 10:10 · KJV',
+      cards: [
+        ['1 · Matthew 3:13–17', 'The baptism of Jesus', 'Jesus was baptised in the Jordan, the heavens opened, and the Father\'s voice said, “This is my beloved Son, in whom I am well pleased.”'],
+        ['2 · Matthew 4:18–22', 'Calling the disciples', '“Follow me, and I will make you fishers of men.” Ordinary fishermen left their nets — Jesus still calls ordinary people today.'],
+        ['3 · Matthew 5–7', 'The Sermon on the Mount', 'Blessed are the poor in spirit, the meek, the merciful, the peacemakers. Jesus\' greatest sermon shows us the upside-down kingdom of heaven.'],
+        ['4 · John 2:1–11', 'Water into wine', 'At a wedding in Cana, Jesus turned water into wine — His first miracle, showing His glory and His care for everyday joy.'],
+        ['5 · Matthew 14:13–21', 'Feeding the five thousand', 'Five loaves and two fish, placed in Jesus\' hands, fed a multitude with baskets to spare. Little becomes much when He blesses it.'],
+        ['6 · Luke 15:11–32', 'The prodigal son', 'A lost son, a waiting father, a running embrace. Jesus\' parable shows us the Father\'s heart for every wanderer who comes home.']
+      ],
+      bottom: [
+        ['His words', 'Never man spake like this man', 'The officers sent to arrest Jesus came back empty-handed: “Never man spake like this man” (John 7:46). His words still carry life.'],
+        ['His compassion', 'Moved with compassion', 'Again and again the Gospels say Jesus was “moved with compassion” — for the hungry, the sick, the lost. That is the heart we follow.'],
+        ['A family prayer', 'Jesus, walk with us', '“Lord Jesus, walk with our family through the Gospels this season. Teach us Your words, show us Your heart, and make us more like You. Amen.”']
+      ]
     }
   };
 
-  $$('#season-tabs .pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      $$('#season-tabs .pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const s = seasons[btn.dataset.season];
-      $('#season-eyebrow').textContent = s.eyebrow;
-      $('#season-heading').innerHTML = s.heading;
-      $('#season-lead').textContent = s.lead;
-      $('#season-bar-note').textContent = s.note;
-    });
-  });
+  function easterSunday(year) {
+    // Anonymous Gregorian computus
+    const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+    const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4), k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31);
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+    return Date.UTC(year, month - 1, day);
+  }
+
+  // istDate is 'YYYY-MM-DD' in Asia/Kolkata
+  function seasonForDate(istDate) {
+    const [y, mo, d] = istDate.split('-').map(Number);
+    const t = Date.UTC(y, mo - 1, d);
+    const DAY = 86400000;
+    if (mo === 12 && d <= 25) return 'christmas';
+    if ((mo === 12 && d >= 26) || mo === 1) return 'newyear';
+    const easter = easterSunday(y);
+    if (t >= easter - 46 * DAY && t < easter) return 'lent';
+    if (t >= easter && t <= easter + 49 * DAY) return 'easter';
+    return 'jesus';
+  }
+
+  function istToday() {
+    const p = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+    return `${p.year}-${p.month}-${p.day}`;
+  }
+
+  function applySeason() {
+    const today = istToday();
+    const id = seasonForDate(today);
+    const s = seasonContent[id];
+    if (!s) return;
+    const [y, mo] = today.split('-').map(Number);
+    const seasonYear = id === 'newyear' && mo === 12 ? y + 1 : y;
+    $$('[data-season-nav]').forEach(a => { a.textContent = s.label; });
+    const emoji = $('#season-emoji');
+    if (emoji) emoji.textContent = s.emoji;
+    const heroBtn = $('#hero-devotion-btn');
+    if (heroBtn) heroBtn.textContent = s.devotion;
+    const eyebrow = $('#season-eyebrow');
+    if (eyebrow) eyebrow.textContent = id === 'newyear' ? `${s.eyebrow} · ${seasonYear}` : s.eyebrow;
+    const heading = $('#season-heading');
+    if (heading) heading.innerHTML = s.heading;
+    const lead = $('#season-lead');
+    if (lead) lead.textContent = s.lead;
+    const cardHtml = (list, badgeClass) => list.map(c => `
+      <article class="story-card"><span class="badge ${badgeClass}">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p></article>`).join('');
+    const cards = $('#season-cards');
+    if (cards) cards.innerHTML = cardHtml(s.cards, 'badge-gold');
+    const bottom = $('#season-bottom-cards');
+    if (bottom) bottom.innerHTML = cardHtml(s.bottom, 'badge-teal');
+    const img = $('#season-image');
+    if (img) { img.src = s.image; img.alt = s.imageAlt; }
+    const verse = $('#season-verse');
+    if (verse) verse.textContent = s.verse;
+    const cite = $('#season-verse-cite');
+    if (cite) cite.textContent = s.cite;
+    const note = $('#season-note');
+    if (note) note.textContent = s.note;
+    document.documentElement.dataset.season = id;
+  }
+
+  applySeason();
+  setInterval(applySeason, 60000);
+  window.BibleBuddiesSeason = { seasonForDate, applySeason };
 
   // Prophecy Poll
   const pollCounts = [42, 31, 38, 54];
