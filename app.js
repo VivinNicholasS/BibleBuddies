@@ -92,14 +92,64 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
-      id: 'psalm-4-peace-in-the-night-day-1',
-      title: 'Psalm 4: Peace in the Night — Morning Psalm Day 1',
-      meta: '26 Dec 2026 · Just posted',
-      desc: 'Morning Psalm + Hymn · Psalm 4:8',
-      cat: 'prayer',
+      id: 'psalm-16-security-joy-purpose-day-2',
+      title: 'Psalm 16: Security, Joy & Purpose — Psalms Day 2',
+      meta: '27 Dec 2026 · Just posted',
+      desc: 'Morning Psalm + Hymn · Psalm 16:11',
+      cat: 'psalms-morning',
       bg: '#07332f',
       accent: '#e4ba59',
-      tag: 'PSALMS',
+      tag: 'PSALMS - MORNING',
+      url: 'https://www.instagram.com/reel/DhXUPecMF1b/',
+      detail: [
+        'Day 2 of Morning Psalms opens with Psalm 16, a morning prayer for security, joy and purpose in God’s presence. David begins, “Preserve me, O God: for in thee do I put my trust” (Psalm 16:1), and calls the Lord his portion and his cup (Psalm 16:5).',
+        'The psalm turns away from empty idols and sorrows multiplied by chasing other gods (Psalm 16:4). Instead, David sets the Lord always before him; because He is at his right hand, he shall not be moved (Psalm 16:8).',
+        'That nearness fills the heart with gladness and the whole being with rejoicing (Psalm 16:9). Security does not come from having every answer, but from knowing the Lord is near and faithful.',
+        'The reel closes with the promise of Psalm 16:11: “Thou wilt shew me the path of life: in thy presence is fulness of joy; at thy right hand there are pleasures for evermore.” Set the Lord before you today, refuse empty idols, and walk His path of life with joy. Tomorrow is Psalm 23.'
+      ],
+      verse: '“Thou wilt shew me the path of life: in thy presence is fulness of joy; at thy right hand there are pleasures for evermore.” — Psalm 16:11 (KJV)',
+      question: 'What do you need most this morning — 1. security, 2. joy, 3. purpose, or 4. guidance?',
+      points: [
+        'God is our refuge and portion (Psalm 16:1, 5).',
+        'Turn away from empty idols (Psalm 16:4).',
+        'Set the Lord always before you (Psalm 16:8).',
+        'In His presence is fulness of joy (Psalm 16:11).'
+      ]
+    },
+    {
+      id: 'from-manger-to-empty-tomb-2026',
+      title: 'From Manger to Empty Tomb',
+      meta: '26 Dec 2026',
+      desc: 'The Life of Jesus · Christmas Timeline',
+      cat: 'christmas',
+      bg: '#0e223d',
+      accent: '#e4ba59',
+      tag: 'CHRISTMAS',
+      url: 'https://www.instagram.com/reel/DhX8Xl1vwgW/',
+      detail: [
+        'This Christmas week, pause before the manger — and trace the entire life of Jesus in a few seconds. From the Birth to the Resurrection, every step in this timeline tells one unbroken story of love, sacrifice and hope.',
+        'The journey begins with the Birth, the Baptism and the Calling of the Disciples, then moves through the Sermon on the Mount and the Healing of the Sick — Jesus teaching, calling and restoring as He went.',
+        'Then the road turns toward Jerusalem: the Triumphal Entry, the Last Supper, Gethsemane, Via Golgotha and the Crucifixion. The manger was never the end of the story; it was the beginning of grace.',
+        'It ends where our hope begins — the Resurrection and the empty tomb. Save this visual to revisit in your quiet time, and send it to one person who needs this reminder today.'
+      ],
+      verse: '“I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live.” — John 11:25 (KJV)',
+      question: 'Which of these 11 moments speaks to your heart most right now — the Birth, the Baptism, Calling Disciples, Sermon on the Mount, Healing the Sick, Triumphal Entry, Last Supper, Gethsemane, Via Golgotha, Crucifixion, or Resurrection?',
+      points: [
+        'The Birth, Baptism and Calling Disciples.',
+        'Sermon on the Mount and Healing the Sick.',
+        'Triumphal Entry, Last Supper and Gethsemane.',
+        'Via Golgotha, the Crucifixion and the Resurrection.'
+      ]
+    },
+    {
+      id: 'psalm-4-peace-in-the-night-day-1',
+      title: 'Psalm 4: Peace in the Night — Morning Psalm Day 1',
+      meta: '26 Dec 2026',
+      desc: 'Morning Psalm + Hymn · Psalm 4:8',
+      cat: 'psalms-morning',
+      bg: '#07332f',
+      accent: '#e4ba59',
+      tag: 'PSALMS - MORNING',
       url: 'https://www.instagram.com/reel/DhXTDBEszPH/',
       detail: [
         'Day 1 of Morning Psalms opens with Psalm 4, a night prayer for peace and restful sleep when we feel stressed. David calls on God as his righteous defender and asks Him to hear his prayer (Psalm 4:1).',
@@ -1611,6 +1661,7 @@
     { id: 'study', name: 'Study Guides', blurb: 'One question, one complete list, scripture for every point — save these for study night.' },
     { id: 'genesis', name: 'Genesis', blurb: 'From creation to Joseph — the family stories where it all began.' },
     { id: 'christmas', name: 'Christmas', blurb: 'Prophecies, timelines and the wonder of Emmanuel — God with us.' },
+    { id: 'psalms-morning', name: 'Psalms - Morning', blurb: 'Start the day in the Psalms — a morning psalm and hymn to carry into the day.' },
     { id: 'prayer', name: 'Prayer & Hope', blurb: 'For waiting seasons, hard days and anyone who needs to keep praying.' },
     { id: 'kids', name: 'Kids', blurb: 'Sing-alongs and worship songs for little hearts.' }
   ];
