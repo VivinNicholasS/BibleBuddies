@@ -1636,6 +1636,83 @@
     if (e.target === $('#reader-modal')) $('#reader-modal').classList.remove('open');
   });
 
+  // Animated detail popup — site-wide pattern (27 Dec 2026): when a folder,
+  // heading or card has more details, they pop up here instead of expanding
+  // inline or scrolling the page down to a panel below.
+  let detailPopupState = null;
+  function openDetailPopup(opts) {
+    const backdrop = $('#detail-popup');
+    const dialog = $('#detail-popup-dialog');
+    const body = $('#detail-popup-body');
+    if (!backdrop || !body) return;
+    if (detailPopupState) closeDetailPopup({ instant: true, restoreFocus: false });
+    const inner = document.createElement('div');
+    inner.className = 'detail-popup-body-inner';
+    if (opts.headerHtml) {
+      const header = document.createElement('div');
+      header.innerHTML = opts.headerHtml;
+      inner.appendChild(header);
+    }
+    let placeholder = null;
+    if (opts.node) {
+      placeholder = document.createComment('detail-popup-placeholder');
+      opts.node.parentNode.insertBefore(placeholder, opts.node);
+      opts.node.hidden = false;
+      opts.node.style.display = '';
+      inner.appendChild(opts.node);
+    }
+    if (opts.html) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = opts.html;
+      inner.appendChild(wrap);
+    }
+    body.innerHTML = '';
+    body.appendChild(inner);
+    dialog.classList.toggle('wide', !!opts.wide);
+    detailPopupState = { node: opts.node || null, placeholder, trigger: opts.trigger || null };
+    backdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => backdrop.classList.add('open'));
+    const closeBtn = $('#detail-popup-close-btn');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeDetailPopup(opts) {
+    opts = opts || {};
+    const backdrop = $('#detail-popup');
+    if (!backdrop || backdrop.hidden || !detailPopupState) return;
+    const state = detailPopupState;
+    detailPopupState = null;
+    const finish = () => {
+      backdrop.hidden = true;
+      backdrop.classList.remove('open', 'closing');
+      if (state.node && state.placeholder && state.placeholder.parentNode) {
+        state.node.hidden = true;
+        state.placeholder.parentNode.insertBefore(state.node, state.placeholder);
+        state.placeholder.remove();
+      }
+      $('#detail-popup-body').innerHTML = '';
+      if (!$('#reader-modal').classList.contains('open') && $('#reel-category-modal').hidden) {
+        document.body.style.overflow = '';
+      }
+      if (opts.restoreFocus !== false && state.trigger && document.contains(state.trigger)) state.trigger.focus();
+    };
+    if (opts.instant) { finish(); return; }
+    backdrop.classList.remove('open');
+    backdrop.classList.add('closing');
+    setTimeout(finish, 180);
+  }
+  $('#detail-popup-close-btn').addEventListener('click', () => closeDetailPopup());
+  $('#detail-popup').addEventListener('click', (e) => {
+    if (e.target === $('#detail-popup')) closeDetailPopup();
+    const link = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (link) closeDetailPopup({ instant: true, restoreFocus: false });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !$('#detail-popup').hidden && !$('#reader-modal').classList.contains('open')) {
+      closeDetailPopup();
+    }
+  });
+
   function openReelModal(reel) {
     openModal(`
       <span class="badge badge-gold">${reel.meta}</span>
@@ -2003,13 +2080,20 @@
     });
   });
 
-  // Accordions
+  // Accordions (FAQ) — answers pop up instead of expanding inline
   $$('.accordion').forEach(acc => {
     $$('.accordion-trigger', acc).forEach(trig => {
+      trig.setAttribute('aria-haspopup', 'dialog');
       trig.addEventListener('click', () => {
         const item = trig.closest('.accordion-item');
-        const isOpen = item.classList.toggle('open');
-        trig.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        const question = trig.querySelector('span') ? trig.querySelector('span').textContent.trim() : trig.textContent.trim();
+        const panel = item.querySelector('.accordion-panel');
+        openDetailPopup({
+          trigger: trig,
+          html: `<span class="eyebrow">Questions</span>
+            <h2 style="color:var(--heading);margin:6px 40px 12px 0;">${question}</h2>
+            <p style="font-size:16px;line-height:1.7;color:var(--ink);">${panel ? panel.innerHTML : ''}</p>`
+        });
       });
     });
   });
@@ -2417,6 +2501,15 @@
   ];
 
   let activeTreeIdx = familyLine.length - 1;
+  function treeDetailHtmlFor(idx) {
+    const cur = familyLine[idx];
+    return `
+      <span class="badge badge-gold">${cur.ref}</span>
+      <h2 style="font-size:1.8rem;color:var(--heading);margin:10px 40px 8px 0;">${cur.name}</h2>
+      <p style="margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.65;">${cur.text}</p>
+      <div style="display:grid;gap:10px;">${(cur.family || []).map((f, i) => `<div class="detail-popup-body-inner" style="animation-delay:${80 + i * 55}ms;border:1px solid var(--border);border-radius:12px;padding:12px 16px;background:var(--surface-soft);"><strong style="color:var(--heading);">${f.label}:</strong> <span style="color:var(--muted);">${f.value}</span></div>`).join('')}</div>
+    `;
+  }
   function renderTree() {
     const track = $('#family-tree-track');
     track.innerHTML = familyLine.map((n, idx) =>
@@ -2425,7 +2518,7 @@
     ).join('');
 
     const cur = familyLine[activeTreeIdx];
-    $('#family-tree-detail').innerHTML = `
+    const treeDetailHtml = `
       <span class="badge badge-gold">${cur.ref}</span>
       <h3 style="font-size:1.5rem;color:var(--heading);">${cur.name}</h3>
       <p style="margin:0 0 16px;color:var(--muted);font-size:15.5px;">${cur.text}</p>
@@ -2433,9 +2526,12 @@
     `;
 
     $$('.tree-node', track).forEach(btn => {
+      btn.setAttribute('aria-haspopup', 'dialog');
       btn.addEventListener('click', () => {
         activeTreeIdx = Number(btn.dataset.idx);
         renderTree();
+        const trigger = $$('.tree-node', track)[activeTreeIdx] || btn;
+        openDetailPopup({ trigger, html: treeDetailHtmlFor(activeTreeIdx) });
       });
     });
   }
@@ -2647,8 +2743,8 @@
             <h3>${p.title}</h3>
             <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">${p.desc}</p>
           </div>
-          <button type="button" class="btn ${isOpen ? 'btn-teal' : 'btn-outline'} btn-sm open-plan-btn" data-plan-id="${p.id}" style="align-self:flex-start;">
-            ${isOpen ? '✓ This plan is open below' : 'Open this plan'}
+          <button type="button" class="btn ${isOpen ? 'btn-teal' : 'btn-outline'} btn-sm open-plan-btn" data-plan-id="${p.id}" aria-haspopup="dialog" style="align-self:flex-start;">
+            ${isOpen ? '✓ Open this plan again' : 'Open this plan'}
           </button>
         </article>
       `;
@@ -2657,61 +2753,11 @@
     $$('.open-plan-btn', grid).forEach(btn => {
       btn.addEventListener('click', () => {
         openPlanId = btn.dataset.planId;
-        function renderActivePlan() {
-    const plan = allPlans.find(p => p.id === openPlanId) || allPlans[0];
-    const planIdx = allPlans.indexOf(plan) + 1;
-    const doneArr = planProgress[plan.id] || [];
-    $('#active-plan-eyebrow').textContent = `PLAN ${planIdx} OF ${allPlans.length} · ${plan.badge} · ${plan.meta.toUpperCase()}`;
-    $('#active-plan-title').textContent = plan.title;
-    $('#active-plan-progress-label').textContent = `${doneArr.length} of ${plan.days.length} portions read`;
-    $('#active-plan-progress-bar').style.width = `${Math.round((doneArr.length / plan.days.length) * 100)}%`;
-
-    const container = $('#active-plan-days');
-    container.innerHTML = plan.days.map(([title, ref], idx) => {
-      const isDone = doneArr.includes(idx);
-      return `
-        <div class="reading-day-row ${isDone ? 'completed' : ''}">
-          <div>
-            <span style="font-size:11.5px;font-weight:700;letter-spacing:0.08em;color:var(--teal);">PORTION ${idx + 1} · ${ref}</span>
-            <h4 style="margin:3px 0 0;font-size:1.05rem;color:var(--heading);">${title}</h4>
-          </div>
-          <button type="button" class="btn ${isDone ? 'btn-teal' : 'btn-outline'} btn-sm plan-day-toggle" data-idx="${idx}">
-            ${isDone ? '✓ Read' : 'Mark read'}
-          </button>
-        </div>
-      `;
-    }).join('');
-
-    $$('.plan-day-toggle', container).forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.idx);
-        const cur = planProgress[plan.id] || [];
-        planProgress[plan.id] = cur.includes(idx) ? cur.filter(x => x !== idx) : [...cur, idx];
-        localStorage.setItem('bb_plans_done', JSON.stringify(planProgress));
         renderActivePlan();
-      });
-    });
-  }
-
-  $('#copy-active-plan-btn').addEventListener('click', () => {
-    const plan = allPlans.find(p => p.id === openPlanId) || allPlans[0];
-    const txt = `${plan.title} (${plan.badge})\n` + plan.days.map(([t, r], i) => `${i + 1}. ${t} — ${r}`).join('\n');
-    copyText(txt, 'Reading plan copied!');
-  });
-
-  $$('#plan-filter-pills .pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      $$('#plan-filter-pills .pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activePlanFilter = btn.dataset.planCat;
-      renderPlansDirectory();
-    });
-  });
-
-
-  renderPlansDirectory();
-        renderActivePlan();
-        $('#active-plan-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        renderPlansDirectory();
+        // The plan details pop up instead of scrolling down to a panel below.
+        const trigger = $$('.open-plan-btn', grid).find(b => b.dataset.planId === openPlanId) || btn;
+        openDetailPopup({ trigger, node: $('#active-plan-panel'), wide: true });
       });
     });
   }
@@ -2729,7 +2775,7 @@
     container.innerHTML = plan.days.map(([title, ref], idx) => {
       const isDone = doneArr.includes(idx);
       return `
-        <div class="reading-day-row ${isDone ? 'completed' : ''}">
+        <div class="reading-day-row detail-popup-body-inner ${isDone ? 'completed' : ''}" style="animation-delay:${Math.min(idx, 14) * 55}ms">
           <div>
             <span style="font-size:11.5px;font-weight:700;letter-spacing:0.08em;color:var(--teal);">PORTION ${idx + 1} · ${ref}</span>
             <h4 style="margin:3px 0 0;font-size:1.05rem;color:var(--heading);">${title}</h4>
@@ -2897,7 +2943,7 @@
       6: { name:'Saturday', title:'Talk & pray — end of the week', panel:'kids-parents',
            body:`<p class="muted-text"><strong>Discuss together:</strong> ${weekTheme.satTalk}</p><p class="muted-text">Our story was <strong>${weekTheme.storyTitle}</strong> (${weekTheme.storyRef}) and our verse was “${weekTheme.verse}” (${weekTheme.ref}).</p><blockquote style="font-size:1.15rem;line-height:1.7;">“${weekTheme.satPrayer}”</blockquote>`, cta:'Talk & pray together', link:'#kids-parents' }
     };
-    function selectKidsDay(key) {
+    function selectKidsDay(key, openPopup, trigger) {
       const day = days[key];
       $$('.day-chip[data-kids-day]').forEach(chip => {
         const selected = Number(chip.dataset.kidsDay) === key;
@@ -2905,15 +2951,26 @@
         chip.classList.toggle('active', selected);
         chip.setAttribute('aria-selected', selected ? 'true' : 'false');
       });
+      const detailHtml = `<span class="badge badge-gold">${day.name} · ${weekTheme.theme}</span><h3 style="margin:10px 40px 6px 0;">${day.title}</h3>${day.body}` +
+        (day.panel ? '' : `<a href="${day.link}" class="btn btn-primary btn-sm">${day.cta}</a>`);
       const detail = $('#kids-day-detail');
-      if (detail) detail.innerHTML = `<span class="badge badge-gold">${day.name} · ${weekTheme.theme}</span><h3 style="margin:10px 0 6px;">${day.title}</h3>${day.body}<a href="${day.link}" class="btn btn-primary btn-sm">${day.cta}</a>`;
+      if (detail) detail.innerHTML = detailHtml;
+      // Activity panels stay hidden in the page; the chosen day pops up instead.
       ['kids-memory','kids-quiz','kids-colouring','kids-singalong','kids-parents'].forEach(id => {
         const panel = document.getElementById(id);
-        if (panel) panel.style.display = (day.panel === id) ? '' : 'none';
+        if (panel && !detailPopupState) panel.hidden = true;
       });
       const pq = $('#parent-prompt-q'), pp = $('#parent-prompt-prayer'), pr = $('#parent-prompt-ref');
       if (key === 0) { if(pq) pq.textContent = '“' + weekTheme.sunPrayer + '”'; if(pp) pp.innerHTML = '<strong>Theme of the week:</strong> ' + weekTheme.theme; if(pr) pr.textContent = 'Verse of the week: ' + weekTheme.ref; }
       if (key === 6) { if(pq) pq.textContent = '“' + weekTheme.satTalk + '”'; if(pp) pp.innerHTML = '<strong>Pray together:</strong> “' + weekTheme.satPrayer + '”'; if(pr) pr.textContent = 'Story: ' + weekTheme.storyRef + ' · Verse: ' + weekTheme.ref; }
+      if (openPopup) {
+        openDetailPopup({
+          trigger: trigger || null,
+          headerHtml: detailHtml,
+          node: day.panel ? document.getElementById(day.panel) : null,
+          wide: day.panel === 'kids-colouring' || day.panel === 'kids-parents'
+        });
+      }
     }
     const todayKidsDay = new Date().getDay();
     $$('.day-chip[data-kids-day]').forEach(chip => {
@@ -2922,7 +2979,8 @@
         chip.disabled = true;
         chip.title = 'Come back on this day';
       } else {
-        chip.addEventListener('click', () => selectKidsDay(chipDay));
+        chip.setAttribute('aria-haspopup', 'dialog');
+        chip.addEventListener('click', () => selectKidsDay(chipDay, true, chip));
       }
     });
     selectKidsDay(todayKidsDay);

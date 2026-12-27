@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="styles.css?v=26" />
 </head>
 <body>
   <div class="verse-ticker" aria-label="Daily Bible verse"><div class="verse-ticker-track" id="verse-ticker-track">Daily Bible Verse</div></div>
@@ -244,10 +244,10 @@
           <button type="button" class="day-chip" data-kids-day="5" role="tab" aria-selected="false"><strong>Fri</strong><span>Take the quiz</span></button>
           <button type="button" class="day-chip" data-kids-day="6" role="tab" aria-selected="false"><strong>Sat</strong><span>Talk &amp; pray</span></button>
         </div>
-        <div class="kids-day-detail" id="kids-day-detail"></div>
+        <div class="kids-day-detail" id="kids-day-detail" hidden></div>
 
         <!-- Memory Verse -->
-        <div class="kids-panel" id="kids-memory">
+        <div class="kids-panel" id="kids-memory" hidden>
           <span class="eyebrow teal-eyebrow">Memory Verse of the Day</span>
           <h3>Hide God's Word in your heart</h3>
           <p class="muted-text">A new verse every day. Read it aloud together, then hide a few words at a time until your child can say it all from memory.</p>
@@ -271,7 +271,7 @@
         </div>
 
         <!-- Bible Quiz -->
-        <div class="kids-panel" id="kids-quiz">
+        <div class="kids-panel" id="kids-quiz" hidden>
           <div class="panel-header-row">
             <div>
               <span class="eyebrow coral-eyebrow">Bible Quiz · 8 Questions</span>
@@ -297,7 +297,7 @@
         </div>
 
         <!-- Colouring Time -->
-        <div class="kids-panel" id="kids-colouring">
+        <div class="kids-panel" id="kids-colouring" hidden>
           <span class="badge badge-coral" id="colouring-badge">COLOURING TIME · NEW PICTURE EVERY DAY</span>
           <h3 id="colouring-title">Colour Noah's ark &amp; the rainbow</h3>
           <p class="muted-text">Pick a colour, then tap part of the picture to fill it in. When the masterpiece is finished, download it to keep or share with family.</p>
@@ -340,7 +340,7 @@
         </div>
 
         <!-- Sing & Worship -->
-        <div class="kids-panel" id="kids-singalong">
+        <div class="kids-panel" id="kids-singalong" hidden>
           <span class="eyebrow coral-eyebrow">Sing &amp; Worship</span>
           <h3>Song of the Day</h3>
           <p class="muted-text">Press play, sing loudly, and dance like David danced. One song for each day, with its lyrics — a real sung recording, freely licensed so there is no copyright issue.</p>
@@ -348,7 +348,7 @@
         </div>
 
         <!-- For Parents & Grandparents -->
-        <div class="kids-panel parents-banner" id="kids-parents">
+        <div class="kids-panel parents-banner" id="kids-parents" hidden>
           <div class="cards-2 align-center">
             <div>
               <span class="eyebrow gold-eyebrow">For Parents &amp; Grandparents</span>
@@ -378,10 +378,10 @@
       <div class="container">
         <span class="eyebrow">Bible Family Tree</span>
         <h2>One family line, <span class="serif-accent">from Adam to Jesus</span></h2>
-        <p class="lead">The Bible is not a pile of separate stories — it's one family story. Tap a name to see their place in the line that leads to Bethlehem.</p>
+        <p class="lead">The Bible is not a pile of separate stories — it's one family story. Tap a name and their details will pop up — their place in the line that leads to Bethlehem, their family, and where the line goes next.</p>
 
         <div class="tree-track" id="family-tree-track" role="tablist" aria-label="Biblical lineage from Adam to Jesus"></div>
-        <div class="tree-detail" id="family-tree-detail"></div>
+        <div class="tree-detail" id="family-tree-detail" hidden></div>
       </div>
     </section>
 
@@ -422,7 +422,7 @@
 
         <div class="plans-grid" id="plans-directory-grid"></div>
 
-        <div class="kids-panel active-plan-panel" id="active-plan-panel">
+        <div class="kids-panel active-plan-panel" id="active-plan-panel" hidden>
           <div class="panel-header-row">
             <div>
               <span class="eyebrow teal-eyebrow" id="active-plan-eyebrow">PLAN 1 OF 10 · 7 DAYS · 10 MINUTES A DAY</span>
@@ -580,6 +580,13 @@
     </div>
   </div>
 
+  <div class="detail-popup-backdrop" id="detail-popup" role="dialog" aria-modal="true" aria-label="Details" hidden>
+    <div class="detail-popup-dialog" id="detail-popup-dialog">
+      <button type="button" class="modal-close detail-popup-close" id="detail-popup-close-btn" aria-label="Close details">✕</button>
+      <div id="detail-popup-body"></div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
       <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
@@ -590,6 +597,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=24"></script>
+  <script src="app.js?v=25"></script>
 </body>
 </html>
