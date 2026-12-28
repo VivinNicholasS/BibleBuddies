@@ -1648,3 +1648,9 @@ h1,h2,h3{position:relative}
 .plan-modal:not([hidden]) .plan-modal-card{animation:reel-popup-pop .42s cubic-bezier(.2,1.35,.3,1) both}
 @media (max-width:720px){.detail-popup-dialog{padding:22px 16px 24px}}
 @media (prefers-reduced-motion:reduce){.detail-popup-backdrop.open .detail-popup-dialog,.detail-popup-backdrop.closing .detail-popup-dialog,.detail-popup-body-inner,.modal-backdrop.open .modal-dialog,.plan-modal:not([hidden]) .plan-modal-card{animation:none}}
+
+/* One menu button only on mobile/tablet: the mobile drawer already contains
+   the top-menu links, so hide the desktop "Menu ▾" dropdown there (28 Dec 2026) */
+@media (max-width: 1024px) {
+  .top-menu { display: none; }
+}
