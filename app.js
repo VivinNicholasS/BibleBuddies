@@ -92,9 +92,34 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
+      id: 'psalm-23-lord-is-my-shepherd-day-3',
+      title: 'Psalm 23: The Lord Is My Shepherd — Psalms Day 3',
+      meta: '28 Dec 2026 · Just posted',
+      desc: 'Morning Psalm + Hymn · Psalm 23:1',
+      cat: 'psalms-morning',
+      bg: '#123524',
+      accent: '#e4ba59',
+      tag: 'PSALMS - MORNING',
+      url: 'https://www.instagram.com/reel/DhdF8Mgvqgf/',
+      detail: [
+        'Day 3 of Morning Psalms opens with Psalm 23, the beloved song of the Shepherd: comfort and provision in every valley. David begins with quiet confidence — “The LORD is my shepherd; I shall not want” (Psalm 23:1).',
+        'The Shepherd gives rest in green pastures and beside still waters, and He restores our soul and leads us in the paths of righteousness for His name’s sake (Psalm 23:2–3). He does not only provide; He renews.',
+        'Even in the valley of the shadow of death, David fears no evil, for “thou art with me; thy rod and thy staff they comfort me” (Psalm 23:4). The Shepherd’s presence is the comfort, not the absence of the valley.',
+        'The psalm closes at a prepared table, with a cup running over, and this promise: “Surely goodness and mercy shall follow me all the days of my life” (Psalm 23:5–6). Trust the Shepherd today — His goodness and mercy follow you. The hymn is King of Love My Shepherd Is. Tomorrow is Psalm 27.'
+      ],
+      verse: '“The LORD is my shepherd; I shall not want.” — Psalm 23:1 (KJV)',
+      question: 'What do you need from the Shepherd today — 1. provision, 2. rest, 3. courage in the valley, or 4. comfort?',
+      points: [
+        'The Lord is my Shepherd; I shall not want (Psalm 23:1).',
+        'He gives rest and restores my soul (Psalm 23:2–3).',
+        'In every valley, He is with me (Psalm 23:4).',
+        'Goodness and mercy follow me all my days (Psalm 23:6).'
+      ]
+    },
+    {
       id: 'sower-four-soils-parables-day-1',
       title: 'The Sower and the Four Soils — Parables Day 1',
-      meta: '27 Dec 2026 · Just posted',
+      meta: '27 Dec 2026',
       desc: 'Evening Parable · Matthew 13:19–23',
       cat: 'parables-evening',
       bg: '#2e2413',
