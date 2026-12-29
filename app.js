@@ -52,41 +52,207 @@
     update(); setInterval(update, 60000);
   })();
 
-  // Daily Verse Translations (KJV, NIV, ESV)
-  const dailyVerseVersions = {
-    KJV: {
-      text: '“Trust in the LORD with all thine heart; and lean not unto thine own understanding.”',
-      ref: 'PROVERBS 3:5 · KJV'
-    },
-    NIV: {
-      text: '“Trust in the LORD with all your heart and lean not on your own understanding;”',
-      ref: 'PROVERBS 3:5 · NIV'
-    },
-    ESV: {
-      text: '“Trust in the LORD with all your heart, and do not lean on your own understanding.”',
-      ref: 'PROVERBS 3:5 · ESV'
-    }
-  };
+  // Daily Verse rotation (KJV, NIV, ESV) — 31 verses rotating by IST date,
+  // so a new verse really does appear every day (published 29 Dec 2026).
+  const dailyVerses = [
+    { ref: 'PROVERBS 3:5', theme: "When you can't see the whole road",
+      note: "A new verse every day — come back tomorrow for the next one, or share today's encouragement with someone walking through a big decision.",
+      KJV: 'Trust in the LORD with all thine heart; and lean not unto thine own understanding.',
+      NIV: 'Trust in the LORD with all your heart and lean not on your own understanding;',
+      ESV: 'Trust in the LORD with all your heart, and do not lean on your own understanding.' },
+    { ref: 'PSALM 23:1', theme: 'You are looked after',
+      note: 'Start today knowing the Shepherd is already ahead of you — share this with someone who feels they are carrying everything alone.',
+      KJV: 'The LORD is my shepherd; I shall not want.',
+      NIV: 'The LORD is my shepherd, I lack nothing.',
+      ESV: 'The LORD is my shepherd; I shall not want.' },
+    { ref: 'PHILIPPIANS 4:13', theme: 'Strength for today’s task',
+      note: 'Whatever is on your list today, you do not face it in your own strength.',
+      KJV: 'I can do all things through Christ which strengtheneth me.',
+      NIV: 'I can do all this through him who gives me strength.',
+      ESV: 'I can do all things through him who strengthens me.' },
+    { ref: 'PSALM 46:1', theme: 'A safe place in trouble',
+      note: 'God is not far away when things shake — He is very present. Send this to someone in a storm today.',
+      KJV: 'God is our refuge and strength, a very present help in trouble.',
+      NIV: 'God is our refuge and strength, an ever-present help in trouble.',
+      ESV: 'God is our refuge and strength, a very present help in trouble.' },
+    { ref: 'ISAIAH 43:19', theme: 'God is doing a new thing',
+      note: 'Do not only look back at last year — watch for the new thing God is springing forth.',
+      KJV: 'Behold, I will do a new thing; now it shall spring forth; shall ye not know it?',
+      NIV: 'See, I am doing a new thing! Now it springs up; do you not perceive it?',
+      ESV: 'Behold, I am doing a new thing; now it springs forth, do you not perceive it?' },
+    { ref: 'JOSHUA 1:9', theme: 'Be strong and courageous',
+      note: 'Courage today does not mean no fear — it means God goes with you into it.',
+      KJV: 'Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.',
+      NIV: 'Be strong and courageous. Do not be afraid; do not be discouraged, for the LORD your God will be with you wherever you go.',
+      ESV: 'Be strong and courageous. Do not be frightened, and do not be dismayed, for the LORD your God is with you wherever you go.' },
+    { ref: 'PSALM 118:24', theme: 'This is the day',
+      note: 'Before the day fills up, choose rejoicing — this day itself is God’s gift.',
+      KJV: 'This is the day which the LORD hath made; we will rejoice and be glad in it.',
+      NIV: 'The LORD has done it this very day; let us rejoice today and be glad.',
+      ESV: 'This is the day that the LORD has made; let us rejoice and be glad in it.' },
+    { ref: 'LAMENTATIONS 3:22–23', theme: 'Mercies new every morning',
+      note: 'Yesterday’s failures do not set today’s portion — His mercies are new this morning.',
+      KJV: 'It is of the LORD’s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.',
+      NIV: 'Because of the LORD’s great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness.',
+      ESV: 'The steadfast love of the LORD never ceases; his mercies never come to an end; they are new every morning; great is your faithfulness.' },
+    { ref: 'PSALM 19:14', theme: 'Words that please God',
+      note: 'A good prayer before meetings, messages and family conversations today.',
+      KJV: 'Let the words of my mouth, and the meditation of my heart, be acceptable in thy sight, O LORD, my strength, and my redeemer.',
+      NIV: 'May these words of my mouth and this meditation of my heart be pleasing in your sight, LORD, my Rock and my Redeemer.',
+      ESV: 'Let the words of my mouth and the meditation of my heart be acceptable in your sight, O LORD, my rock and my redeemer.' },
+    { ref: 'MATTHEW 11:28', theme: 'Rest for the weary',
+      note: 'Jesus’ invitation is not “try harder” — it is “come to me”. Share this with a tired heart.',
+      KJV: 'Come unto me, all ye that labour and are heavy laden, and I will give you rest.',
+      NIV: 'Come to me, all you who are weary and burdened, and I will give you rest.',
+      ESV: 'Come to me, all who labor and are heavy laden, and I will give you rest.' },
+    { ref: 'PSALM 121:1–2', theme: 'Help from the hills',
+      note: 'Lift your eyes above the problem today — your help comes from the Maker of heaven and earth.',
+      KJV: 'I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth.',
+      NIV: 'I lift up my eyes to the mountains — where does my help come from? My help comes from the LORD, the Maker of heaven and earth.',
+      ESV: 'I lift up my eyes to the hills. From where does my help come? My help comes from the LORD, who made heaven and earth.' },
+    { ref: 'ROMANS 8:28', theme: 'God works in all things',
+      note: 'Even the parts of this year you would not have chosen are not wasted in God’s hands.',
+      KJV: 'And we know that all things work together for good to them that love God, to them who are the called according to his purpose.',
+      NIV: 'And we know that in all things God works for the good of those who love him, who have been called according to his purpose.',
+      ESV: 'And we know that for those who love God all things work together for good, for those who are called according to his purpose.' },
+    { ref: 'PSALM 37:5', theme: 'Commit your way',
+      note: 'Hand today’s plans to the LORD first, then walk them out trusting Him.',
+      KJV: 'Commit thy way unto the LORD; trust also in him; and he shall bring it to pass.',
+      NIV: 'Commit your way to the LORD; trust in him and he will do this:',
+      ESV: 'Commit your way to the LORD; trust in him, and he will act.' },
+    { ref: 'JOHN 14:27', theme: 'Peace, not fear',
+      note: 'Jesus leaves His own peace with you today — a different kind from the world’s.',
+      KJV: 'Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.',
+      NIV: 'Peace I leave with you; my peace I give you. I do not give to you as the world gives. Do not let your hearts be troubled and do not be afraid.',
+      ESV: 'Peace I leave with you; my peace I give to you. Not as the world gives do I give to you. Let not your hearts be troubled, neither let them be afraid.' },
+    { ref: 'PSALM 90:12', theme: 'Number your days',
+      note: 'A wise prayer for the year ahead: teach us to use our days well.',
+      KJV: 'So teach us to number our days, that we may apply our hearts unto wisdom.',
+      NIV: 'Teach us to number our days, that we may gain a heart of wisdom.',
+      ESV: 'So teach us to number our days that we may get a heart of wisdom.' },
+    { ref: 'ISAIAH 41:10', theme: 'Fear not, I am with thee',
+      note: 'God’s right hand holds you today — you do not hold yourself up alone.',
+      KJV: 'Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.',
+      NIV: 'So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand.',
+      ESV: 'Fear not, for I am with you; be not dismayed, for I am your God; I will strengthen you, I will help you, I will uphold you with my righteous right hand.' },
+    { ref: 'PSALM 16:11', theme: 'Fullness of joy',
+      note: 'Joy is found in His presence first — make room for Him before the day rushes in.',
+      KJV: 'Thou wilt shew me the path of life: in thy presence is fulness of joy; at thy right hand there are pleasures for evermore.',
+      NIV: 'You make known to me the path of life; you will fill me with joy in your presence, with eternal pleasures at your right hand.',
+      ESV: 'You make known to me the path of life; in your presence there is fullness of joy; at your right hand are pleasures forevermore.' },
+    { ref: 'GALATIANS 5:22–23', theme: 'Fruit of the Spirit',
+      note: 'Pick one fruit to grow on purpose today — love, joy, peace, patience…',
+      KJV: 'But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance:',
+      NIV: 'But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness, gentleness and self-control.',
+      ESV: 'But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control;' },
+    { ref: 'PSALM 4:8', theme: 'Sleep in safety',
+      note: 'End today the way this verse does — lying down in peace, kept by God.',
+      KJV: 'I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.',
+      NIV: 'In peace I will lie down and sleep, for you alone, LORD, make me dwell in safety.',
+      ESV: 'In peace I will lie down and sleep; for you alone, O LORD, make me dwell in safety.' },
+    { ref: 'MATTHEW 6:33', theme: 'Seek first the kingdom',
+      note: 'Put God’s kingdom first today, and trust Him with the rest of the list.',
+      KJV: 'But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.',
+      NIV: 'But seek first his kingdom and his righteousness, and all these things will be given to you as well.',
+      ESV: 'But seek first the kingdom of God and his righteousness, and all these things will be added to you.' },
+    { ref: 'PSALM 55:22', theme: 'Cast your burden',
+      note: 'Name the burden, cast it on the LORD in prayer, and do not pick it back up.',
+      KJV: 'Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.',
+      NIV: 'Cast your cares on the LORD and he will sustain you; he will never let the righteous be shaken.',
+      ESV: 'Cast your burden on the LORD, and he will sustain you; he will never permit the righteous to be moved.' },
+    { ref: 'JEREMIAH 29:11', theme: 'Plans to give you hope',
+      note: 'God’s plans for you are not an accident — they carry a future and a hope.',
+      KJV: 'For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.',
+      NIV: 'For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you, plans to give you hope and a future.',
+      ESV: 'For I know the plans I have for you, declares the LORD, plans for welfare and not for evil, to give you a future and a hope.' },
+    { ref: 'PSALM 139:14', theme: 'Wonderfully made',
+      note: 'You were made carefully and on purpose — carry that into today with gratitude.',
+      KJV: 'I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well.',
+      NIV: 'I praise you because I am fearfully and wonderfully made; your works are wonderful, I know that full well.',
+      ESV: 'I praise you, for I am fearfully and wonderfully made. Wonderful are your works; my soul knows it very well.' },
+    { ref: 'HEBREWS 13:5', theme: 'Never left, never forsaken',
+      note: 'Contentment grows when we remember Who has promised never to leave.',
+      KJV: 'For he hath said, I will never leave thee, nor forsake thee.',
+      NIV: 'Because God has said, “Never will I leave you; never will I forsake you.”',
+      ESV: 'For he has said, “I will never leave you nor forsake you.”' },
+    { ref: 'PSALM 27:14', theme: 'Wait with courage',
+      note: 'Waiting is not wasting when the LORD is strengthening your heart in it.',
+      KJV: 'Wait on the LORD: be of good courage, and he shall strengthen thine heart: wait, I say, on the LORD.',
+      NIV: 'Wait for the LORD; be strong and take heart and wait for the LORD.',
+      ESV: 'Wait for the LORD; be strong, and let your heart take courage; wait for the LORD!' },
+    { ref: 'COLOSSIANS 3:23', theme: 'Work as unto the Lord',
+      note: 'Ordinary work today becomes worship when it is done heartily for Him.',
+      KJV: 'And whatsoever ye do, do it heartily, as to the Lord, and not unto men;',
+      NIV: 'Whatever you do, work at it with all your heart, as working for the Lord, not for human masters,',
+      ESV: 'Whatever you do, work heartily, as for the Lord and not for men,' },
+    { ref: 'PSALM 107:1', theme: 'Give thanks',
+      note: 'Start a gratitude list today — His mercy endureth for ever.',
+      KJV: 'O give thanks unto the LORD, for he is good: for his mercy endureth for ever.',
+      NIV: 'Give thanks to the LORD, for he is good; his love endures forever.',
+      ESV: 'Oh give thanks to the LORD, for he is good, for his steadfast love endures forever!' },
+    { ref: '1 THESSALONIANS 5:16–18', theme: 'Rejoice, pray, give thanks',
+      note: 'Three small rhythms for today: rejoice, pray, and give thanks in everything.',
+      KJV: 'Rejoice evermore. Pray without ceasing. In every thing give thanks: for this is the will of God in Christ Jesus concerning you.',
+      NIV: 'Rejoice always, pray continually, give thanks in all circumstances; for this is God’s will for you in Christ Jesus.',
+      ESV: 'Rejoice always, pray without ceasing, give thanks in all circumstances; for this is the will of God in Christ Jesus for you.' },
+    { ref: 'PSALM 119:105', theme: 'A lamp to my feet',
+      note: 'God’s Word lights the next step, even when it does not show the whole road.',
+      KJV: 'Thy word is a lamp unto my feet, and a light unto my path.',
+      NIV: 'Your word is a lamp for my feet, a light on my path.',
+      ESV: 'Your word is a lamp to my feet and a light to my path.' },
+    { ref: 'ZEPHANIAH 3:17', theme: 'He rejoices over you',
+      note: 'God does not merely tolerate you — He rejoices over you with singing.',
+      KJV: 'The LORD thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing.',
+      NIV: 'The LORD your God is with you, the Mighty Warrior who saves. He will take great delight in you; in his love he will no longer rebuke you, but will rejoice over you with singing.',
+      ESV: 'The LORD your God is in your midst, a mighty one who will save; he will rejoice over you with gladness; he will quiet you by his love; he will exult over you with loud singing.' },
+    { ref: 'NUMBERS 6:24–26', theme: 'The LORD bless thee',
+      note: 'Speak this blessing over your family today, name by name.',
+      KJV: 'The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace.',
+      NIV: 'The LORD bless you and keep you; the LORD make his face shine on you and be gracious to you; the LORD turn his face toward you and give you peace.',
+      ESV: 'The LORD bless you and keep you; the LORD make his face to shine upon you and be gracious to you; the LORD lift up his countenance upon you and give you peace.' }
+  ];
+
+  // Pick today's verse by IST date, so it changes at midnight IST for everyone.
+  function istDayOfYear(now) {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(now).reduce((acc, p) => { acc[p.type] = p.value; return acc; }, {});
+    const start = Date.UTC(Number(parts.year), 0, 0);
+    const today = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+    return Math.floor((today - start) / 86400000);
+  }
+  const todaysVerse = dailyVerses[(istDayOfYear(new Date()) - 1) % dailyVerses.length];
   let activeDailyVersion = 'KJV';
+
+  function renderDailyVerse() {
+    const textEl = $('#daily-verse-text');
+    const refEl = $('#daily-verse-ref');
+    if (textEl) textEl.textContent = '“' + todaysVerse[activeDailyVersion] + '”';
+    if (refEl) refEl.textContent = todaysVerse.ref + ' · ' + activeDailyVersion;
+    const themeEl = $('#daily-verse-theme');
+    const noteEl = $('#daily-verse-note');
+    if (themeEl) themeEl.textContent = todaysVerse.theme;
+    if (noteEl) noteEl.textContent = todaysVerse.note;
+  }
+  renderDailyVerse();
 
   $$('#daily-version-pills .version-pill').forEach(btn => {
     btn.addEventListener('click', () => {
       const ver = btn.dataset.version;
-      if (!dailyVerseVersions[ver]) return;
+      if (!todaysVerse[ver]) return;
       activeDailyVersion = ver;
       $$('#daily-version-pills .version-pill').forEach(b => {
         const isSel = b === btn;
         b.classList.toggle('active', isSel);
         b.setAttribute('aria-selected', isSel ? 'true' : 'false');
       });
-      $('#daily-verse-text').textContent = dailyVerseVersions[ver].text;
-      $('#daily-verse-ref').textContent = dailyVerseVersions[ver].ref;
+      renderDailyVerse();
     });
   });
 
   $('#copy-daily-verse-btn').addEventListener('click', () => {
-    const v = dailyVerseVersions[activeDailyVersion];
-    copyText(`${v.text} — ${v.ref}`, `Verse (${activeDailyVersion}) copied to clipboard`);
+    copyText('“' + todaysVerse[activeDailyVersion] + '” — ' + todaysVerse.ref + ' · ' + activeDailyVersion,
+      'Verse (' + activeDailyVersion + ') copied to clipboard');
   });
 
   // Reels Data & Cover SVGs
