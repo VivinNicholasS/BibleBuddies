@@ -258,9 +258,59 @@
   // Reels Data & Cover SVGs
   const reels = [
     {
+      id: 'psalm-27-fearless-courage-day-4',
+      title: 'Psalm 27: Fearless Courage — Psalms Day 4',
+      meta: '29 Dec 2026 · Just posted',
+      desc: 'Morning Psalm + Hymn · Psalm 27:1',
+      cat: 'psalms-morning',
+      bg: '#1c2a4a',
+      accent: '#e4ba59',
+      tag: 'PSALMS - MORNING',
+      url: 'https://www.instagram.com/reel/Dhg9K0evkTW/',
+      detail: [
+        'Day 4 of Morning Psalms opens with Psalm 27, a prayer for fearless courage when life feels uncertain. If you woke up carrying quiet anxiety or a heavy mind, David’s first words are for you: “The LORD is my light and my salvation; whom shall I fear?” (Psalm 27:1).',
+        'David’s one desire is to dwell in the house of the Lord and behold His beauty (Psalm 27:4). In the day of trouble, God hides him in His pavilion and sets him upon a rock (Psalm 27:5) — safety is found in God’s presence, not in the absence of enemies.',
+        'So seek His face first. When God says, “Seek ye my face,” David answers, “Thy face, LORD, will I seek” (Psalm 27:8). Courage grows where God’s face is sought before the day’s fears are faced.',
+        'The psalm closes with a command and a promise: “Wait on the LORD: be of good courage, and he shall strengthen thine heart” (Psalm 27:14). Wait on the Lord today — He strengthens your heart. The hymn is How Firm a Foundation. Tomorrow is Psalm 46.'
+      ],
+      verse: '“The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?” — Psalm 27:1 (KJV)',
+      question: 'Where do you need courage today — 1. at work, 2. at home, 3. in a decision, or 4. in uncertainty?',
+      points: [
+        'The Lord is my light and salvation (Psalm 27:1).',
+        'One thing I desire: dwell with the Lord (Psalm 27:4).',
+        'Seek His face first (Psalm 27:8).',
+        'Wait on the Lord; He strengthens your heart (Psalm 27:14).'
+      ]
+    },
+    {
+      id: 'growing-seed-parables-day-2',
+      title: 'The Growing Seed — Parables Day 2',
+      meta: '28 Dec 2026',
+      desc: 'Evening Parable · Mark 4:26–29',
+      cat: 'parables-evening',
+      bg: '#243314',
+      accent: '#a8d86e',
+      tag: 'PARABLES - EVENING',
+      url: 'https://www.instagram.com/reel/DhfqtzKvRB3/',
+      detail: [
+        'Day 2 of Parables of Jesus is the Growing Seed (Mark 4:26–29): God is working even when you cannot see it. A man scatters seed on the ground, and night and day, whether he sleeps or rises, the seed sprouts and grows — he knows not how (Mark 4:26–27).',
+        'The growth is quiet and ordered: first the stalk, then the head, then the full grain in the head (Mark 4:28). God’s kingdom often grows in stages we cannot rush or measure.',
+        'When the grain is ripe, the harvest comes and the sickle is put in (Mark 4:29). Hidden work is not absent work — the harvest proves what was happening underground all along.',
+        'Plant faithfully, pray patiently, and trust God with the growth you cannot force. Tomorrow is The Weeds Among the Wheat.'
+      ],
+      verse: '“And should sleep, and rise night and day, and the seed should spring and grow up, he knoweth not how.” — Mark 4:27 (KJV)',
+      question: 'Where do you need to trust God’s hidden work today — 1. my family, 2. my faith, 3. my future, or 4. a prayer I’m waiting on?',
+      points: [
+        'Seed scattered; night and day it grows (Mark 4:26–27).',
+        'Stalk, head, then full grain (Mark 4:28).',
+        'Harvest comes when the grain is ripe (Mark 4:29).',
+        'Plant faithfully; trust God with the growth.'
+      ]
+    },
+    {
       id: 'psalm-23-lord-is-my-shepherd-day-3',
       title: 'Psalm 23: The Lord Is My Shepherd — Psalms Day 3',
-      meta: '28 Dec 2026 · Just posted',
+      meta: '28 Dec 2026',
       desc: 'Morning Psalm + Hymn · Psalm 23:1',
       cat: 'psalms-morning',
       bg: '#123524',
